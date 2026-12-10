@@ -1,0 +1,20 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://his-one-backend.onrender.com/api/:path*"
+    },
+    {
+      "source": "/v3/:path*",
+      "destination": "https://his-one-backend.onrender.com/v3/:path*"
+    },
+    {
+      "source": "/swagger-ui/:path*",
+      "destination": "https://his-one-backend.onrender.com/swagger-ui/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
