@@ -543,3 +543,150 @@
   font-size: 12px;
   color: var(--his-muted);
 }
+
+/* Built-in live HIS analytics charts (automatic fallback when Grafana server is not running) */
+.live-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  margin: 12px 0 8px;
+}
+
+.live-chart-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--his-subtle);
+  border: 1px solid var(--his-line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.live-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.live-chart-head span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--his-ink);
+}
+
+.live-chart-head strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--his-blue);
+}
+
+.live-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.live-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.live-bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--his-ink);
+}
+
+.live-bar-row small {
+  font-size: 11px;
+  color: var(--his-muted);
+}
+
+.live-bar-track,
+.live-split-track {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--his-line);
+  overflow: hidden;
+  display: flex;
+}
+
+.live-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.live-bar-fill.fill-blue {
+  background: linear-gradient(90deg, #2563eb, #0ea5e9);
+}
+
+.live-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 6px 0;
+}
+
+.live-donut {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.live-donut-hole {
+  width: 74px;
+  height: 74px;
+  border-radius: 50%;
+  background: var(--his-subtle);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.live-donut-hole b {
+  font-size: 18px;
+  color: var(--his-ink);
+}
+
+.live-donut-hole small {
+  font-size: 11px;
+  color: var(--his-muted);
+}
+
+.live-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.live-legend > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--his-ink);
+}
+
+.live-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.live-legend b {
+  margin-left: auto;
+  font-weight: 700;
+}
