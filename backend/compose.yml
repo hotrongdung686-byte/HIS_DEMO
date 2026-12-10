@@ -1,0 +1,109 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: his
+      POSTGRES_USER: his
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports: ["127.0.0.1:15432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U his]
+      interval: 5s
+      retries: 20
+  redis:
+    image: redis:7-alpine
+    ports: ["127.0.0.1:16379:6379"]
+  rabbitmq:
+    image: rabbitmq:4-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: his
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:?Set RABBIT_PASSWORD}
+    ports: ["127.0.0.1:15672:15672", "127.0.0.1:15673:5672"]
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0.7
+    command: [start-dev, --import-realm]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?Set KEYCLOAK_ADMIN_PASSWORD}
+    volumes: [./infra/keycloak:/opt/keycloak/data/import:ro]
+    ports: ["127.0.0.1:8180:8080"]
+  backend:
+    build: .
+    environment:
+      SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: postgres,keycloak
+      DB_URL: jdbc:postgresql://postgres:5432/his
+      DB_PASSWORD: ${DB_PASSWORD}
+      KEYCLOAK_ISSUER: http://localhost:8180/realms/his
+      SPRING_SECURITY_OAUTH2_RESOURCESERVER_JWT_JWK_SET_URI: http://keycloak:8080/realms/his/protocol/openid-connect/certs
+      SPRING_DATA_REDIS_HOST: redis
+      HIS_REDIS_CACHE_ENABLED: 'true'
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_USERNAME: his
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD}
+      SPRING_RABBITMQ_PUBLISHER_CONFIRM_TYPE: correlated
+      HIS_INTEGRATIONS_ENABLED: 'true'
+      GRAFANA_URL: ${GRAFANA_URL:-http://grafana:3000}
+      GRAFANA_VIEWER_USER: ${GRAFANA_VIEWER_USER:-his-viewer}
+      GRAFANA_VIEWER_PASSWORD: ${GRAFANA_VIEWER_PASSWORD:-}
+      HIS_FRONTEND_URL: ${HIS_FRONTEND_URL:-http://localhost:8088}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      keycloak:
+        condition: service_started
+    ports: ["127.0.0.1:8090:8080"]
+  frontend:
+    build: ../frontend
+    ports: ["127.0.0.1:8088:80"]
+    depends_on: [backend]
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.0
+    profiles: [search]
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: 'false'
+      ES_JAVA_OPTS: -Xms512m -Xmx512m
+    ports: ["127.0.0.1:9200:9200"]
+    volumes: [esdata:/usr/share/elasticsearch/data]
+  prometheus:
+    image: prom/prometheus:v3.1.0
+    profiles: [monitoring]
+    volumes: [./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro, prometheusdata:/prometheus]
+    ports: ["127.0.0.1:9090:9090"]
+  grafana:
+    image: grafana/grafana:11.5.0
+    profiles: [monitoring]
+    ports: ["127.0.0.1:3300:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?Set GRAFANA_PASSWORD}
+      GF_SECURITY_ALLOW_EMBEDDING: 'true'
+      GF_AUTH_ANONYMOUS_ENABLED: 'false'
+      GF_USERS_ALLOW_SIGN_UP: 'false'
+      GF_SERVER_ROOT_URL: ${GF_SERVER_ROOT_URL:-http://localhost:8088/grafana/}
+      GF_SERVER_SERVE_FROM_SUB_PATH: 'true'
+      GF_ANALYTICS_REPORTING_ENABLED: 'false'
+      GF_ANALYTICS_CHECK_FOR_UPDATES: 'false'
+      GF_LIVE_MAX_CONNECTIONS: '0'
+      GF_DASHBOARDS_MIN_REFRESH_INTERVAL: 10s
+    volumes:
+      - grafanadata:/var/lib/grafana
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/var/lib/grafana/dashboards:ro
+  logstash:
+    image: docker.elastic.co/logstash/logstash:8.17.0
+    profiles: [logs]
+    volumes: [./infra/logstash.conf:/usr/share/logstash/pipeline/logstash.conf:ro]
+    ports: ["127.0.0.1:5044:5044"]
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.0
+    profiles: [logs]
+    environment:
+      ELASTICSEARCH_HOSTS: http://elasticsearch:9200
+    ports: ["127.0.0.1:5601:5601"]
+volumes:
+  pgdata:
+  esdata:
+  grafanadata:
+  prometheusdata:

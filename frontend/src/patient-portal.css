@@ -1,0 +1,391 @@
+.portal-shell {
+  background: #f3f5fa;
+  min-height: 100vh;
+}
+.portal-header {
+  display: flex;
+  align-items: center;
+  height: 78px;
+  padding: 0 max(28px, calc((100vw - 1240px) / 2));
+  background: white;
+  border-bottom: 1px solid #e6eaf2;
+  gap: 18px;
+}
+.portal-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #303c76;
+  white-space: nowrap;
+  font-weight: 800;
+  font-size: 23px;
+}
+.portal-brand span {
+  border-left: 1px solid #d9dfeb;
+  padding-left: 16px;
+  color: #63708a;
+  font-size: 14px;
+  font-weight: 500;
+}
+.patient-account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1.4;
+}
+.patient-avatar {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  color: #5a66a5;
+  background: #edf0fc;
+  font-size: 17px;
+  font-weight: 700;
+}
+.patient-account small {
+  display: block;
+  color: #8490a5;
+  font-size: 11px;
+}
+.patient-account strong {
+  color: #37415d;
+  font-size: 13px;
+  font-weight: 600;
+}
+.portal-content {
+  width: min(1240px, 100%);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 29px 28px 44px;
+}
+.portal-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8791a7;
+  font-size: 12px;
+  margin-bottom: 18px;
+  gap: 15px;
+}
+.portal-context b {
+  font-weight: 500;
+  color: #4f5b77;
+}
+.patient-dashboard {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  padding: 32px 34px 34px;
+  background: #2d386f;
+  box-shadow: 0 15px 35px #27366515;
+}
+.patient-dashboard::before {
+  content: "";
+  position: absolute;
+  width: 510px;
+  height: 510px;
+  right: -290px;
+  top: -300px;
+  border: 70px solid #ffffff04;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.patient-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 26px;
+  position: relative;
+}
+.patient-welcome .ant-typography {
+  color: #fff;
+  font-size: 27px;
+  letter-spacing: -0.7px;
+  margin: 7px 0 8px;
+  line-height: 1.3;
+}
+.patient-eyebrow {
+  color: #b2c2f1;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+.patient-welcome p {
+  color: #c1c9e5;
+  font-size: 13px;
+  margin: 0;
+}
+.patient-id {
+  color: #c4cce7;
+  border: 1px solid #ffffff23;
+  background: #ffffff08;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.patient-id strong {
+  display: block;
+  color: white;
+  font-size: 17px;
+  margin-top: 3px;
+  letter-spacing: 1px;
+}
+.patient-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 21px;
+  position: relative;
+}
+.patient-tile {
+  border: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  padding: 0;
+  background: white;
+  color: #2c365b;
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  box-shadow: 0 5px 12px #17204d24;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+.patient-tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px #18214b50;
+}
+.patient-tile:focus-visible {
+  outline: 3px solid #f6ce81;
+  outline-offset: 5px;
+}
+.patient-tile-art {
+  display: block;
+  background: #bce6ef;
+  height: 153px;
+  overflow: hidden;
+}
+.patient-tile:nth-child(2) .patient-tile-art {
+  background: #c1e7ed;
+}
+.patient-tile:nth-child(3) .patient-tile-art {
+  background: #b5dfec;
+}
+.patient-tile:nth-child(4) .patient-tile-art {
+  background: #c7e9e4;
+}
+.patient-tile:nth-child(5) .patient-tile-art {
+  background: #c9e4f1;
+}
+.patient-tile:nth-child(6) .patient-tile-art {
+  background: #c6dff0;
+}
+.patient-tile-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.patient-tile-footer {
+  display: flex;
+  padding: 14px 17px;
+  align-items: center;
+  gap: 8px;
+  min-height: 73px;
+}
+.patient-tile-copy {
+  min-width: 0;
+  flex: 1;
+}
+.patient-tile-copy strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 650;
+  margin-bottom: 4px;
+}
+.patient-tile-copy small {
+  display: block;
+  font-size: 11px;
+  color: #8590a4;
+  line-height: 1.4;
+}
+.patient-tile-arrow {
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  background: #fdf0f3;
+  color: #d77591;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+.patient-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 24px 0;
+}
+.patient-summary-item {
+  padding: 18px 20px;
+  border-radius: 14px;
+  border: 1px solid #e7eaf2;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.patient-summary-icon {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 12px;
+  background: #eff1fc;
+  color: #7582c7;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+.patient-summary-item small {
+  color: #8993a8;
+  display: block;
+  font-size: 11px;
+  margin-bottom: 4px;
+}
+.patient-summary-item strong {
+  color: #364265;
+  font-size: 19px;
+  font-weight: 650;
+}
+.portal-content .ant-card {
+  border-radius: 15px;
+  border-color: #e7eaf2;
+}
+.portal-content .ant-card-head-title {
+  color: #34415f;
+  font-size: 16px;
+}
+.portal-content .ant-table-wrapper {
+  overflow-x: auto;
+}
+.portal-subnav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.portal-subnav .ant-menu {
+  flex: 1;
+  background: transparent;
+  min-width: 0;
+}
+.portal-privacy-note {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  margin-top: 25px;
+  font-size: 11px;
+  color: #8c96ab;
+  text-align: center;
+}
+@media (min-width: 1450px) {
+  .patient-tile-art {
+    height: 166px;
+  }
+}
+@media (max-width: 1000px) {
+  .patient-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patient-tiles {
+    gap: 15px;
+  }
+  .patient-tile-footer {
+    padding: 12px;
+  }
+  .patient-tile-copy strong {
+    font-size: 14px;
+  }
+  .patient-dashboard {
+    padding: 26px;
+  }
+}
+@media (max-width: 760px) {
+  .portal-header {
+    height: 68px;
+    padding: 0 20px;
+  }
+  .portal-content {
+    padding: 20px 16px 28px;
+  }
+  .portal-brand span {
+    display: none;
+  }
+  .patient-account strong {
+    max-width: 110px;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .patient-dashboard {
+    padding: 24px 20px;
+    border-radius: 22px;
+  }
+  .patient-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+  .patient-welcome .ant-typography {
+    font-size: 23px;
+  }
+  .patient-id {
+    display: none;
+  }
+  .patient-tile-art {
+    height: 132px;
+  }
+  .portal-subnav {
+    flex-wrap: wrap;
+  }
+  .portal-subnav .ant-menu {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .patient-tiles {
+    grid-template-columns: 1fr;
+  }
+  .patient-tile-art {
+    height: 150px;
+  }
+  .patient-summary {
+    gap: 10px;
+  }
+  .patient-summary-item {
+    padding: 13px 10px;
+    gap: 8px;
+  }
+  .patient-summary-icon {
+    display: none;
+  }
+  .patient-summary-item strong {
+    font-size: 17px;
+  }
+  .patient-account small {
+    display: none;
+  }
+  .portal-context {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .patient-tile {
+    transition: none;
+  }
+}

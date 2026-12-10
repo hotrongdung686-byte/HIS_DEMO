@@ -1,0 +1,215 @@
+{
+  "realm": "his",
+  "enabled": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "admin"
+      },
+      {
+        "name": "reception"
+      },
+      {
+        "name": "doctor"
+      },
+      {
+        "name": "nurse"
+      },
+      {
+        "name": "cashier"
+      },
+      {
+        "name": "pharmacist"
+      },
+      {
+        "name": "technician"
+      },
+      {
+        "name": "patient"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "his-frontend",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": [
+        "http://localhost:5173/*",
+        "http://localhost:8088/*"
+      ],
+      "webOrigins": [
+        "http://localhost:5173",
+        "http://localhost:8088"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "admin",
+      "lastName": "Demo",
+      "email": "admin@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "admin"
+      ]
+    },
+    {
+      "username": "reception",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "reception",
+      "lastName": "Demo",
+      "email": "reception@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "reception"
+      ]
+    },
+    {
+      "username": "doctor",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "doctor",
+      "lastName": "Demo",
+      "email": "doctor@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "doctor"
+      ]
+    },
+    {
+      "username": "nurse",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "nurse",
+      "lastName": "Demo",
+      "email": "nurse@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "nurse"
+      ]
+    },
+    {
+      "username": "cashier",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "cashier",
+      "lastName": "Demo",
+      "email": "cashier@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "cashier"
+      ]
+    },
+    {
+      "username": "pharmacist",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "pharmacist",
+      "lastName": "Demo",
+      "email": "pharmacist@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "pharmacist"
+      ]
+    },
+    {
+      "username": "technician",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "technician",
+      "lastName": "Demo",
+      "email": "technician@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "technician"
+      ]
+    },
+    {
+      "username": "patient",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "patient",
+      "lastName": "Demo",
+      "email": "patient@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "patient"
+      ]
+    },
+    {
+      "username": "patient2",
+      "enabled": true,
+      "emailVerified": true,
+      "firstName": "patient2",
+      "lastName": "Demo",
+      "email": "patient2@demo.invalid",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "Demo@123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "patient"
+      ]
+    }
+  ]
+}

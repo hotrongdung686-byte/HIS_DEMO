@@ -1,0 +1,346 @@
+/* App-wide palette; Ant Design controls use the matching algorithm in ThemeProvider. */
+:root[data-theme="dark"] {
+  --his-ink: #e6edf8;
+  --his-muted: #a9bad2;
+  --his-line: #34465f;
+  --his-blue: #82adff;
+  background: #0c1422;
+  --theme-border-5f8ef0: #34465f;
+  --theme-border-6693ed: #34465f;
+  --theme-border-6798ef: #34465f;
+  --theme-border-769cee: #34465f;
+  --theme-border-95bfb4: #34465f;
+  --theme-border-97b2de: #34465f;
+  --theme-border-bfe3dc: #34465f;
+  --theme-border-c8dafa: #34465f;
+  --theme-border-cedef7: #34465f;
+  --theme-border-d1e0f7: #34465f;
+  --theme-border-d2deee: #34465f;
+  --theme-border-d3dff1: #34465f;
+  --theme-border-d4e1fa: #34465f;
+  --theme-border-d5e0ef: #34465f;
+  --theme-border-d7e1ee: #34465f;
+  --theme-border-d7e3f5: #34465f;
+  --theme-border-d7e9df: #34465f;
+  --theme-border-d9e3eb: #34465f;
+  --theme-border-dae5f7: #34465f;
+  --theme-border-dbe4eb: #34465f;
+  --theme-border-dbe5ed: #34465f;
+  --theme-border-dce3ea: #34465f;
+  --theme-border-dce6ed: #34465f;
+  --theme-border-deb86e: #34465f;
+  --theme-border-dee7ec: #34465f;
+  --theme-border-dee7ed: #34465f;
+  --theme-border-deebe2: #34465f;
+  --theme-border-deebe6: #34465f;
+  --theme-border-deece8: #34465f;
+  --theme-border-dfe7ec: #34465f;
+  --theme-border-dfe7ed: #34465f;
+  --theme-border-dfe7f3: #34465f;
+  --theme-border-dfe8ed: #34465f;
+  --theme-border-dfe8f5: #34465f;
+  --theme-border-e0e7f1: #34465f;
+  --theme-border-e0e8f3: #34465f;
+  --theme-border-e1e6ed: #34465f;
+  --theme-border-e1e9f3: #34465f;
+  --theme-border-e3eaf0: #34465f;
+  --theme-border-e4ebf1: #34465f;
+  --theme-border-e4ebf5: #34465f;
+  --theme-border-e5eaf0: #34465f;
+  --theme-border-e5ebf0: #34465f;
+  --theme-border-e5ebf3: #34465f;
+  --theme-border-e6edf5: #34465f;
+  --theme-border-e7ecf1: #34465f;
+  --theme-border-e7edf2: #34465f;
+  --theme-border-e7edf3: #34465f;
+  --theme-border-e8edf2: #34465f;
+  --theme-border-e8edf5: #34465f;
+  --theme-border-e8eef3: #34465f;
+  --theme-border-e9eef3: #34465f;
+  --theme-border-e9eff3: #34465f;
+  --theme-border-edf1f5: #34465f;
+  --theme-border-eff2f5: #34465f;
+  --theme-border-f1e4c9: #34465f;
+  --theme-surface-dbe9ff: #1b2b42;
+  --theme-surface-e5edf8: #1b2b42;
+  --theme-surface-e5edf9: #1b2b42;
+  --theme-surface-e5f6fb: #1b2b42;
+  --theme-surface-e7efff: #1b2b42;
+  --theme-surface-e8f0ff: #1b2b42;
+  --theme-surface-e9f6f4: #1b2b42;
+  --theme-surface-eaf1ff: #1b2b42;
+  --theme-surface-eaf2ff: #1b2b42;
+  --theme-surface-edf2f5: #1b2b42;
+  --theme-surface-edf3f6: #1b2b42;
+  --theme-surface-edf3ff: #1b2b42;
+  --theme-surface-edf5f2: #1b2b42;
+  --theme-surface-eeedff: #1b2b42;
+  --theme-surface-eef5ff: #1b2b42;
+  --theme-surface-eff5ff: #1b2b42;
+  --theme-surface-f0f4fb: #1b2b42;
+  --theme-surface-f0f5ff: #142237;
+  --theme-surface-f1f4f7: #1b2b42;
+  --theme-surface-f1f5fa: #1b2b42;
+  --theme-surface-f1f5fb: #1b2b42;
+  --theme-surface-f1f5fc: #1b2b42;
+  --theme-surface-f3f6fb: #1b2b42;
+  --theme-surface-f3f7ff: #142237;
+  --theme-surface-f3f9f5: #1b2b42;
+  --theme-surface-f4f7fd: #142237;
+  --theme-surface-f4f7ff: #142237;
+  --theme-surface-f4f8ff: #142237;
+  --theme-surface-f4f9f7: #1b2b42;
+  --theme-surface-f5f7fa: #142237;
+  --theme-surface-f6f8fa: #142237;
+  --theme-surface-f6f8fb: #142237;
+  --theme-surface-f6f9fb: #142237;
+  --theme-surface-f7f9fc: #142237;
+  --theme-surface-f7faff: #142237;
+  --theme-surface-fafcfd: #142237;
+  --theme-surface-fbfcfd: #142237;
+  --theme-surface-fff5df: #1b2b42;
+  --theme-surface-fff8e8: #1b2b42;
+  --theme-surface-fff8e9: #1b2b42;
+  --theme-surface-fffaf0: #142237;
+  --theme-surface-ffffff: #142237;
+  --theme-text-087b9b: #80d7ef;
+  --theme-text-0c2345: #85aeea;
+  --theme-text-142d52: #8cafe3;
+  --theme-text-183c77: #88ace7;
+  --theme-text-1a3154: #92b0dd;
+  --theme-text-234981: #8fb0e1;
+  --theme-text-243e63: #dce7f5;
+  --theme-text-244a80: #90b1e0;
+  --theme-text-245cda: #84a4eb;
+  --theme-text-256f69: #94dbd6;
+  --theme-text-2b495e: #dce7f5;
+  --theme-text-2f5164: #dce7f5;
+  --theme-text-304361: #dce7f5;
+  --theme-text-304457: #dce7f5;
+  --theme-text-31496a: #dce7f5;
+  --theme-text-344a5b: #dce7f5;
+  --theme-text-3468ae: #91b2de;
+  --theme-text-3468da: #86a5e9;
+  --theme-text-385366: #dce7f5;
+  --theme-text-385469: #dce7f5;
+  --theme-text-3c5a6b: #dce7f5;
+  --theme-text-41586c: #dce7f5;
+  --theme-text-4164ad: #a9bad2;
+  --theme-text-425570: #dce7f5;
+  --theme-text-426277: #a9bad2;
+  --theme-text-446083: #a9bad2;
+  --theme-text-456eac: #a9bad2;
+  --theme-text-46617f: #a9bad2;
+  --theme-text-466271: #dce7f5;
+  --theme-text-49677f: #a9bad2;
+  --theme-text-4c6386: #a9bad2;
+  --theme-text-506581: #a9bad2;
+  --theme-text-526a8b: #a9bad2;
+  --theme-text-526e80: #a9bad2;
+  --theme-text-52728a: #a9bad2;
+  --theme-text-536582: #a9bad2;
+  --theme-text-536e94: #a9bad2;
+  --theme-text-538c82: #a9bad2;
+  --theme-text-556b8c: #a9bad2;
+  --theme-text-597396: #a9bad2;
+  --theme-text-60718b: #a9bad2;
+  --theme-text-61738c: #a9bad2;
+  --theme-text-63738a: #a9bad2;
+  --theme-text-6453c8: #9d93dc;
+  --theme-text-648390: #a9bad2;
+  --theme-text-658292: #a9bad2;
+  --theme-text-687d98: #a9bad2;
+  --theme-text-68877b: #a9bad2;
+  --theme-text-6a8292: #a9bad2;
+  --theme-text-6f6246: #dce7f5;
+  --theme-text-70839d: #a9bad2;
+  --theme-text-748b9d: #a9bad2;
+  --theme-text-788998: #a9bad2;
+  --theme-text-7895aa: #a9bad2;
+  --theme-text-7a6848: #a9bad2;
+  --theme-text-7e9ba5: #a9bad2;
+  --theme-text-7f92a0: #a9bad2;
+  --theme-text-82919f: #a9bad2;
+  --theme-text-8292a7: #a9bad2;
+  --theme-text-8294a1: #a9bad2;
+  --theme-text-8b9ba8: #a9bad2;
+  --theme-text-8b9da9: #a9bad2;
+  --theme-text-8c9bad: #a9bad2;
+  --theme-text-927447: #a9bad2;
+  --theme-text-95733b: #a9bad2;
+  --theme-text-95a1ad: #a9bad2;
+  --theme-text-95a4b0: #a9bad2;
+  --theme-text-9a773e: #a9bad2;
+  --theme-text-9d8047: #a9bad2;
+  --theme-text-ad1763: #ee81b8;
+  --theme-text-b27a24: #e7c288;
+  --theme-text-dc4040: #e98686;
+}
+:root[data-theme="dark"] body,
+:root[data-theme="dark"] .care-main {
+  background: #0c1422;
+  color: #e6edf8;
+}
+:root[data-theme="dark"] .queue-tools,
+:root[data-theme="dark"] .selected-patient-header {
+  background: linear-gradient(120deg, #142237, #1b304b);
+}
+.theme-toggle {
+  flex-shrink: 0;
+}
+:root[data-theme="dark"] .reception-desk {
+  --desk-ink: #dce7f5;
+  --desk-line: #34465f;
+  --desk-teal: #6dd7d7;
+}
+.birth-year-entry {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.birth-year-entry .ant-input {
+  min-width: 64px;
+  flex: 1;
+}
+.birth-year-entry .ant-checkbox-wrapper {
+  white-space: nowrap;
+  font-size: 11px;
+  margin: 0;
+}
+.dob-input > .birth-year-entry {
+  flex: 2;
+  min-width: 0;
+}
+.dob-input {
+  grid-template-columns: minmax(35px, 1fr) 8px minmax(35px, 1fr) 8px minmax(
+      130px,
+      2.4fr
+    );
+}
+.assistant-markdown {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.assistant-markdown p {
+  white-space: normal;
+}
+.assistant-markdown pre {
+  white-space: pre-wrap;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--theme-surface-f3f6fb, #f3f6fb);
+  overflow: auto;
+}
+.assistant-markdown table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  max-width: 100%;
+}
+.assistant-markdown td,
+.assistant-markdown th {
+  padding: 6px 10px;
+  border: 1px solid var(--his-line);
+}
+.assistant-markdown ul,
+.assistant-markdown ol {
+  padding-left: 22px;
+}
+.assistant-message.assistant {
+  max-width: 100%;
+}
+.assistant-message.user {
+  white-space: pre-wrap;
+}
+.assistant-copy {
+  margin-top: 6px;
+}
+.assistant-drawer .ant-drawer-body {
+  min-height: 0;
+}
+.assistant-message time {
+  display: block;
+}
+@media (max-width: 600px) {
+  .theme-toggle > span:not(.ant-btn-icon) {
+    display: none;
+  }
+  .patient-account {
+    gap: 6px;
+  }
+  .dob-input {
+    gap: 4px;
+  }
+}
+@media print {
+  .theme-toggle,
+  .assistant-launcher {
+    display: none !important;
+  }
+}
+
+:root[data-theme="dark"] {
+  --theme-border-92c4bd: #34465f;
+  --theme-border-d7e7e4: #34465f;
+  --theme-border-d8e6ec: #34465f;
+  --theme-border-d8e9e2: #34465f;
+  --theme-border-dce5eb: #34465f;
+  --theme-border-e0e8ee: #34465f;
+  --theme-border-e2e9ee: #34465f;
+  --theme-border-e6edf2: #34465f;
+  --theme-border-e8edf1: #34465f;
+  --theme-border-e8eef0: #34465f;
+  --theme-border-edf1f4: #34465f;
+  --theme-border-f0e7ce: #34465f;
+  --theme-surface-d9eee6: #1b2b42;
+  --theme-surface-e8f0f3: #1b2b42;
+  --theme-surface-eaf5f1: #1b2b42;
+  --theme-surface-edf3f5: #1b2b42;
+  --theme-surface-edf5f4: #1b2b42;
+  --theme-surface-eef2fa: #1b2b42;
+  --theme-surface-eff7f5: #1b2b42;
+  --theme-surface-f0f4f7: #1b2b42;
+  --theme-surface-f0f9f6: #1b2b42;
+  --theme-surface-f2f8f6: #1b2b42;
+  --theme-surface-f6fbf9: #142237;
+  --theme-surface-f7f9fa: #142237;
+  --theme-surface-f7f9fb: #142237;
+  --theme-surface-f7fafc: #142237;
+  --theme-surface-f9fcfb: #142237;
+  --theme-surface-fafbfc: #142237;
+  --theme-surface-fff2ed: #1b2b42;
+  --theme-text-168c84: #84ece5;
+  --theme-text-234659: #dce7f5;
+  --theme-text-258981: #8fe1da;
+  --theme-text-2e655a: #dce7f5;
+  --theme-text-34596a: #dce7f5;
+  --theme-text-356555: #dce7f5;
+  --theme-text-397b72: #dce7f5;
+  --theme-text-3a8b73: #a9bad2;
+  --theme-text-3b8171: #a9bad2;
+  --theme-text-3f7287: #a9bad2;
+  --theme-text-567082: #a9bad2;
+  --theme-text-568a7e: #a9bad2;
+  --theme-text-578c80: #a9bad2;
+  --theme-text-5a9986: #a9bad2;
+  --theme-text-5d8d80: #a9bad2;
+  --theme-text-627c8d: #a9bad2;
+  --theme-text-6a81b5: #a9bad2;
+  --theme-text-759085: #a9bad2;
+  --theme-text-7a949f: #a9bad2;
+  --theme-text-7a96a3: #a9bad2;
+  --theme-text-7b96a7: #a9bad2;
+  --theme-text-7b9e94: #a9bad2;
+  --theme-text-7d919d: #a9bad2;
+  --theme-text-81939e: #a9bad2;
+  --theme-text-87a0aa: #a9bad2;
+  --theme-text-8b9c9a: #a9bad2;
+  --theme-text-8ba5af: #a9bad2;
+  --theme-text-91a1ae: #a9bad2;
+  --theme-text-91a3ad: #a9bad2;
+  --theme-text-91a3b0: #a9bad2;
+  --theme-text-957740: #a9bad2;
+  --theme-text-a89676: #a9bad2;
+  --theme-text-b35c4a: #a9bad2;
+}

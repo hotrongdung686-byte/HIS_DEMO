@@ -1,0 +1,32 @@
+# Environment files and secrets (NEVER commit real env/keys; keep *.example templates)
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+
+# Build outputs and dependencies
+backend/target/
+frontend/node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Local database files, dumps, backups, and runtime logs
+backend/data/
+backend/backups/
+*.mv.db
+*.trace.db
+*.dump
+*.backup
+*.log
+
+# IDE, OS, and temporary work folders
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.docx-work/
+frontend/test-results/
+frontend/playwright-report/
+frontend/artifacts/

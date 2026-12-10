@@ -1,0 +1,12 @@
+<configuration>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+  <springProfile name="!logs"><root level="INFO"><appender-ref ref="CONSOLE"/></root></springProfile>
+  <springProfile name="logs">
+    <appender name="LOGSTASH" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+      <destination>${LOGSTASH_DESTINATION:-localhost:5044}</destination>
+      <encoder class="net.logstash.logback.encoder.LogstashEncoder"><customFields>{"application":"his-backend"}</customFields></encoder>
+    </appender>
+    <root level="INFO"><appender-ref ref="CONSOLE"/><appender-ref ref="LOGSTASH"/></root>
+  </springProfile>
+</configuration>

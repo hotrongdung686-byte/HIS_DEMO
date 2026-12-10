@@ -1,0 +1,14 @@
+target/
+data/
+*.log
+.env
+
+backups/
+
+.env.postgres18
+.env.payments
+.env.monitoring
+.env.ai
+.env.staging
+infra/nginx/certs/*.pem
+infra/nginx/certs/*.key

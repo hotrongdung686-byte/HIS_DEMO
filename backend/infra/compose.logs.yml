@@ -1,0 +1,5 @@
+services:
+  backend:
+    environment:
+      SPRING_PROFILES_ACTIVE: postgres,keycloak,logs
+      LOGSTASH_DESTINATION: logstash:5044
