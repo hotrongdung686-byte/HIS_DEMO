@@ -14,7 +14,12 @@ public class AdminController {
   private final Environment env;
   private final PaymentConfig payments;
 
-  public AdminController(Access access, Store s, Environment env, PaymentConfig payments) {
+  public AdminController(
+    Access access,
+    Store s,
+    Environment env,
+    PaymentConfig payments
+  ) {
     this.access = access;
     this.s = s;
     this.env = env;
@@ -36,15 +41,24 @@ public class AdminController {
         .filter(e -> !e.status.equals("SENT"))
         .count()
     );
-    result.put("redisCache", env.getProperty("his.redis-cache-enabled", "false"));
-    result.put("rabbitPublisher", env.getProperty("his.integrations-enabled", "false"));
+    result.put(
+      "redisCache",
+      env.getProperty("his.redis-cache-enabled", "false")
+    );
+    result.put(
+      "rabbitPublisher",
+      env.getProperty("his.integrations-enabled", "false")
+    );
     result.put("sso", env.getProperty("his.sso-enabled", "false"));
     result.put(
       "geminiConfigured",
       Boolean.parseBoolean(env.getProperty("GEMINI_ENABLED", "true")) &&
-      !env.getProperty("GEMINI_API_KEY", "").isBlank()
+        !env.getProperty("GEMINI_API_KEY", "").isBlank()
     );
-    result.put("grafanaConfigured", !env.getProperty("GRAFANA_VIEWER_PASSWORD", "").isBlank());
+    result.put(
+      "grafanaConfigured",
+      !env.getProperty("GRAFANA_VIEWER_PASSWORD", "").isBlank()
+    );
     result.put("vnpayConfigured", payments.configured("VNPAY"));
     result.put("momoConfigured", payments.configured("MOMO"));
     result.put("bhxhConnected", false);

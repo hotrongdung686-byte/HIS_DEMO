@@ -49,7 +49,13 @@ class WorkflowHardeningTest {
       p.insuranceUntil = "2030-12-31";
     }
     w.store().patients.save(p);
-    return w.register(p.id, payer, "BHYT".equals(payer) ? 80 : 0, "Nội tổng hợp", false);
+    return w.register(
+      p.id,
+      payer,
+      "BHYT".equals(payer) ? 80 : 0,
+      "Nội tổng hợp",
+      false
+    );
   }
 
   @Test
@@ -62,12 +68,7 @@ class WorkflowHardeningTest {
           .contentType("application/json")
           .content(
             json.writeValueAsString(
-              Map.of(
-                "diagnosis",
-                "NB không tới khám",
-                "disposition",
-                "NO_SHOW"
-              )
+              Map.of("diagnosis", "NB không tới khám", "disposition", "NO_SHOW")
             )
           )
       )
@@ -153,7 +154,9 @@ class WorkflowHardeningTest {
         post("/api/encounters/" + e.id + "/payments")
           .with(user("cashier").roles("CASHIER"))
           .contentType("application/json")
-          .content("{\"discountPercent\":0,\"sponsor\":0,\"otherSupport\":0,\"source\":\"\",\"method\":\"CASH\"}")
+          .content(
+            "{\"discountPercent\":0,\"sponsor\":0,\"otherSupport\":0,\"source\":\"\",\"method\":\"CASH\"}"
+          )
       )
       .andExpect(status().isOk());
     mvc
@@ -226,12 +229,12 @@ class WorkflowHardeningTest {
   }
 
   @Test
-  void paginatedEndpointsAndAdminSystemAreSecuredAndAccurate() throws Exception {
+  void paginatedEndpointsAndAdminSystemAreSecuredAndAccurate()
+    throws Exception {
     var e = fresh("SELF");
     mvc
       .perform(
-        get("/api/encounters/page")
-          .with(user("patient").roles("PATIENT"))
+        get("/api/encounters/page").with(user("patient").roles("PATIENT"))
       )
       .andExpect(status().isForbidden());
 
@@ -261,8 +264,12 @@ class WorkflowHardeningTest {
       .andExpect(status().isOk())
       .andExpect(header().string("X-Content-Type-Options", "nosniff"))
       .andExpect(header().string("X-Frame-Options", "SAMEORIGIN"))
-      .andExpect(header().string("Referrer-Policy", "strict-origin-when-cross-origin"))
-      .andExpect(header().string("Permissions-Policy", containsString("camera=()")))
+      .andExpect(
+        header().string("Referrer-Policy", "strict-origin-when-cross-origin")
+      )
+      .andExpect(
+        header().string("Permissions-Policy", containsString("camera=()"))
+      )
       .andExpect(jsonPath("$.bhxhConnected").value(false))
       .andExpect(jsonPath("$.lisPacsConnected").value(false))
       .andExpect(content().string(not(containsString("GEMINI_API_KEY"))));
@@ -287,7 +294,8 @@ class WorkflowHardeningTest {
   }
 
   @Test
-  void expandedCatalogServicesDrugsAndMedicalSuppliesWorkEndToEnd() throws Exception {
+  void expandedCatalogServicesDrugsAndMedicalSuppliesWorkEndToEnd()
+    throws Exception {
     var e = fresh("SELF");
     var bio = w.order(e.id, "BIO-18");
     assertEquals("LAB", bio.kind);
@@ -308,7 +316,11 @@ class WorkflowHardeningTest {
       .andExpect(jsonPath("$.length()").value(19));
 
     mvc
-      .perform(get("/api/pharmacy/catalog").with(user("pharmacist").roles("PHARMACIST")))
+      .perform(
+        get("/api/pharmacy/catalog").with(
+          user("pharmacist").roles("PHARMACIST")
+        )
+      )
       .andExpect(status().isOk())
       .andExpect(jsonPath("$.length()").value(13));
 
@@ -317,7 +329,9 @@ class WorkflowHardeningTest {
         post("/api/encounters/" + e.id + "/prescriptions")
           .with(user("doctor").roles("DOCTOR"))
           .contentType("application/json")
-          .content("{\"drugCode\":\"PARA-500\",\"quantity\":6,\"instruction\":\"Sáng 1 tối 1\"}")
+          .content(
+            "{\"drugCode\":\"PARA-500\",\"quantity\":6,\"instruction\":\"Sáng 1 tối 1\"}"
+          )
       )
       .andExpect(status().isOk());
 
@@ -331,8 +345,9 @@ class WorkflowHardeningTest {
 
     mvc
       .perform(
-        post("/api/prescriptions/" + rx.id + "/dispense")
-          .with(user("pharmacist").roles("PHARMACIST"))
+        post("/api/prescriptions/" + rx.id + "/dispense").with(
+          user("pharmacist").roles("PHARMACIST")
+        )
       )
       .andExpect(status().isOk());
     assertEquals(24, stock.quantity);

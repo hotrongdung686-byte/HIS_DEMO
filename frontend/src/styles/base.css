@@ -1,0 +1,201 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background-color: var(--bg-canvas);
+  background-image:
+    radial-gradient(620px circle at 6% 4%, var(--mesh-1), transparent 58%),
+    radial-gradient(680px circle at 94% 94%, var(--mesh-2), transparent 58%),
+    radial-gradient(520px circle at 84% 12%, var(--mesh-3), transparent 55%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tabular,
+.ant-statistic-content-value,
+.ant-table-cell,
+.kpi-value {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.32);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.54);
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 9999;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  background: var(--brand-gradient);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--ease);
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+/* Ant Design Clinical Glass Refinements */
+.ant-btn {
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  transition: transform var(--ease), box-shadow var(--ease), background var(--ease), border-color var(--ease);
+}
+
+.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous) {
+  background: var(--brand-gradient);
+  border: none;
+  color: #fff;
+  box-shadow: var(--brand-glow);
+}
+.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover,
+.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):focus {
+  background: var(--brand-gradient);
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 26px -6px rgba(20, 184, 166, 0.5);
+}
+
+.ant-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.ant-card .ant-card-head {
+  border-bottom-color: var(--border-subtle);
+  min-height: 48px;
+  padding: 0 18px;
+}
+
+.ant-card .ant-card-head-title {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+}
+
+.ant-card .ant-card-body {
+  padding: 18px;
+}
+
+/* Crisp clinical data tables */
+.ant-table-wrapper .ant-table {
+  background: transparent;
+  font-size: 13.5px;
+}
+.ant-table-wrapper .ant-table-thead > tr > th {
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 14px;
+}
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: var(--surface-hover);
+}
+
+/* Pill tags */
+.ant-tag {
+  border-radius: var(--radius-pill);
+  font-weight: 500;
+  font-size: 12px;
+  padding: 1px 10px;
+  border-color: transparent;
+}
+
+/* Glass modals & drawers */
+.ant-modal .ant-modal-content {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-float);
+}
+.ant-modal .ant-modal-header {
+  background: transparent;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.ant-drawer .ant-drawer-content {
+  background: var(--surface);
+}
+.ant-drawer .ant-drawer-header {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: var(--radius-pill) !important;
+  border: 1px solid var(--border) !important;
+  background: var(--glass-bg) !important;
+  color: var(--text-primary) !important;
+  height: 36px;
+  padding: 0 12px;
+}
+.theme-toggle:hover {
+  border-color: var(--brand-primary) !important;
+  color: var(--brand-primary) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -109,13 +109,13 @@ export default function Workbench({
     queryKey: ["administrations"],
     queryFn: () => api<Administration[]>("/nursing/administrations"),
     enabled: page === "medications",
-    refetchInterval: 15000,
+    refetchInterval: 60000,
   });
   const system = useQuery({
     queryKey: ["system"],
     queryFn: () => api<Record<string, unknown>>("/admin/system"),
     enabled: page === "system",
-    refetchInterval: 15000,
+    refetchInterval: 60000,
   });
   const active = d.encounters.filter((v) => !v.closed),
     name = (id: number) =>

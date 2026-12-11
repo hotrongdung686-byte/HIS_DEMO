@@ -52,17 +52,13 @@ public class NursingController {
       "Cần NB nội trú và đơn đã cấp"
     );
     int used = administrations
-      .findAll()
+      .findByPrescriptionId(rx.id)
       .stream()
-      .filter(a -> a.prescriptionId.equals(rx.id))
       .mapToInt(a -> a.quantity)
       .sum();
     int returned = care
-      .findAll()
+      .findByPrescriptionIdAndType(rx.id, "DRUG_RETURN")
       .stream()
-      .filter(
-        t -> rx.id.equals(t.prescriptionId) && t.type.equals("DRUG_RETURN")
-      )
       .mapToInt(t -> t.quantity)
       .sum();
     Workflow.check(

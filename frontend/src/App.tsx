@@ -96,59 +96,18 @@ import {
   PharmacyDispenseView,
   StockManagementView,
 } from "./components/PharmacyDeskView";
+import CommandDialog from "./app/CommandDialog";
+import PatientRecordDrawer from "./app/PatientRecordDrawer";
+import {
+  emptyState,
+  fmt,
+  options,
+  rooms,
+  tag,
+  type Dialog,
+  type Field,
+} from "./app/types";
 const { Title } = Typography;
-const rooms = ["Nội tổng hợp", "Ngoại tổng hợp", "Nhi"];
-const emptyState: State = {
-  patients: [],
-  encounters: [],
-  orders: [],
-  receipts: [],
-  refunds: [],
-  prescriptions: [],
-  stock: [],
-  transfers: [],
-  appointments: [],
-  audit: [],
-  events: [],
-};
-const fmt = (s: string) => new Date(s).toLocaleString("vi-VN");
-const tag = (s: string) => (
-  <Tag
-    color={
-      ["CLOSED", "COMPLETED", "DISPENSED", "RECEIVED", "APPROVED"].includes(s)
-        ? "green"
-        : ["WAITING", "PENDING", "ORDERED", "IN_TRANSIT"].includes(s)
-          ? "gold"
-          : "blue"
-    }
-  >
-    {labels[s] || s}
-  </Tag>
-);
-const options = (xs: string[]) =>
-  xs.map((v) => ({ value: v, label: labels[v] || v }));
-type Field = {
-  name: string;
-  label: string;
-  type?:
-    | "number"
-    | "text"
-    | "textarea"
-    | "select"
-    | "switch"
-    | "datetime-local"
-    | "date";
-  options?: { value: string | number; label: string }[];
-  required?: boolean;
-  initial?: unknown;
-  min?: number;
-  max?: number;
-};
-type Dialog = {
-  title: string;
-  fields: Field[];
-  submit: (v: Record<string, any>) => Promise<unknown>;
-};
 function Login() {
   return <LoginPanel />;
 }
@@ -175,25 +134,16 @@ function StaffApp({ workspace }: { workspace: Workspace }) {
     [tab, setTab] = useState("exam"),
     [dialog, setDialog] = useState<Dialog | null>(null),
     [patientOpen, setPatientOpen] = useState(false),
-    [saving, setSaving] = useState(false),
     [receipt, setReceipt] = useState<Receipt | null>(null),
     [closeTarget, setCloseTarget] = useState<Encounter | null>(null);
   const [globalSearch, setGlobalSearch] = useState("");
   const [examDirty, setExamDirty] = useState(false),
     [examSaving, setExamSaving] = useState(false);
-  const [form] = Form.useForm();
-  useEffect(() => {
-    if (!dialog) return;
-    form.resetFields();
-    form.setFieldsValue(
-      Object.fromEntries(dialog.fields.map((f) => [f.name, f.initial])),
-    );
-  }, [dialog, form]);
   const query = useQuery({
     queryKey: ["state", auth.username],
     queryFn: () => api<State>("/state"),
     enabled: !!auth.username,
-    refetchInterval: 15000,
+    refetchInterval: 60000,
   });
   const taskQuery = useQuery({
     queryKey: ["care-tasks", auth.username],
@@ -210,7 +160,7 @@ function StaffApp({ workspace }: { workspace: Workspace }) {
         }[]
       >("/care-tasks"),
     enabled: !!auth.username,
-    refetchInterval: 10000,
+    refetchInterval: 60000,
   });
   const tasks = taskQuery.data || [];
   const d = query.data || emptyState;
@@ -224,6 +174,13 @@ function StaffApp({ workspace }: { workspace: Workspace }) {
     if (!auth.authorization) return;
     const controller = new AbortController();
     let retry: ReturnType<typeof setTimeout>;
+    let debounceTimer: ReturnType<typeof setTimeout> | undefined;
+    const scheduleRefresh = () => {
+      if (debounceTimer) clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => {
+        void refresh();
+      }, 300);
+    };
     async function stream() {
       try {
         const r = await fetch("/api/events/stream", {
@@ -240,7 +197,7 @@ function StaffApp({ workspace }: { workspace: Workspace }) {
           buffer += decoder.decode(value, { stream: true });
           const events = buffer.split("\n\n");
           buffer = events.pop() || "";
-          if (events.some((s) => s.includes("event:changed"))) refresh();
+          if (events.some((s) => s.includes("event:changed"))) scheduleRefresh();
         }
       } catch {}
       if (!controller.signal.aborted) retry = setTimeout(stream, 3000);
@@ -249,6 +206,7 @@ function StaffApp({ workspace }: { workspace: Workspace }) {
     return () => {
       controller.abort();
       clearTimeout(retry);
+      if (debounceTimer) clearTimeout(debounceTimer);
     };
   }, [auth.authorization]);
   if (!auth.username) return <Login />;
@@ -1204,683 +1162,29 @@ function StaffApp({ workspace }: { workspace: Workspace }) {
           }}
         />
       )}
-      <Modal
-        open={!!dialog}
-        title={dialog?.title}
-        onCancel={() => setDialog(null)}
-        confirmLoading={saving}
-        okText="Xác nhận"
-        onOk={() => form.submit()}
-        destroyOnHidden
-      >
-        <Form
-          form={form}
-          layout="vertical"
-          onFinish={async (v) => {
-            if (!dialog) return;
-            setSaving(true);
-            try {
-              const normalized = { ...v };
-              for (const f of dialog.fields) {
-                if (f.type === "datetime-local" && typeof normalized[f.name] === "string" && normalized[f.name]) {
-                  normalized[f.name] = new Date(normalized[f.name]).toISOString();
-                }
-              }
-              await dialog.submit(normalized);
-              setDialog(null);
-              message.success("Đã lưu thao tác");
-            } catch (err) {
-              message.error((err as Error).message);
-            } finally {
-              setSaving(false);
-            }
-          }}
-        >
-          {dialog?.fields.map((f) => (
-            <Form.Item
-              key={f.name}
-              name={f.name}
-              label={f.label}
-              valuePropName={f.type === "switch" ? "checked" : "value"}
-              rules={
-                f.required
-                  ? [{ required: true, message: "Vui lòng nhập " + f.label }]
-                  : []
-              }
-            >
-              {f.type === "select" ? (
-                <Select
-                  options={f.options}
-                  showSearch
-                  optionFilterProp="label"
-                />
-              ) : f.type === "number" ? (
-                <InputNumber
-                  min={f.min ?? 0}
-                  max={f.max}
-                  precision={0}
-                  style={{ width: "100%" }}
-                />
-              ) : f.type === "switch" ? (
-                <Switch />
-              ) : f.type === "textarea" ? (
-                <Input.TextArea rows={4} />
-              ) : (
-                <Input
-                  type={
-                    f.type === "date"
-                      ? "date"
-                      : f.type === "datetime-local"
-                        ? "datetime-local"
-                        : "text"
-                  }
-                />
-              )}
-            </Form.Item>
-          ))}
-        </Form>
-      </Modal>
-      <Drawer
-        className="patient-record"
-        open={!!e}
-        title="Hồ sơ đợt khám"
-        width="min(1240px, 100vw)"
-        zIndex={950}
-        onClose={closeRecord}
-        extra={
-          <Button disabled={examSaving} onClick={closeRecord}>
-            Trở về danh sách
-          </Button>
-        }
-        destroyOnHidden
-      >
-        {e && (
-          <>
-            <PatientContext
-              encounter={e}
-              patient={d.patients.find((p) => p.id === e.patientId)}
-              status={
-                <>
-                  {tag(e.status)}
-                  {tag(e.payer)}
-                  {e.cardHeld && <Tag color="orange">Đang giữ thẻ BHYT</Tag>}
-                </>
-              }
-            />
-            <VisitNextStepBar
-              workspace={workspace}
-              data={d}
-              encounter={e}
-              onCall={
-                can("DOCTOR", "NURSE", "RECEPTION") && e.status === "WAITING"
-                  ? () => void act("/encounters/" + e.id + "/call")
-                  : undefined
-              }
-              onOpenTab={setTab}
-              onCloseVisit={
-                can("DOCTOR") && !examDirty && !examSaving
-                  ? () => setCloseTarget(e)
-                  : undefined
-              }
-            />
-            <VisitProgress
-              data={d}
-              encounter={e}
-              onOpen={setTab}
-              tabs={
-                workspace === "admin"
-                  ? ["exam", "orders", "billing", "prescriptions"]
-                  : workspace === "doctor"
-                    ? ["exam", "orders", "prescriptions"]
-                    : workspace === "cashier"
-                      ? ["billing", "orders"]
-                      : workspace === "pharmacist"
-                        ? ["prescriptions"]
-                        : ["orders"]
-              }
-            />
-            <Tabs
-              activeKey={tab}
-              onChange={setTab}
-              items={[
-                {
-                  key: "exam",
-                  label: (
-                    <Space size={6}>
-                      <MedicineBoxOutlined />
-                      <span>Bệnh án & xử trí</span>
-                    </Space>
-                  ),
-                  children: (
-                    <>
-                      {can("DOCTOR") && !e.closed ? (
-                        <QuickExam
-                          key={e.id}
-                          encounter={e}
-                          pendingTests={
-                            orders.filter(
-                              (o) =>
-                                o.kind !== "EXAM" &&
-                                !["COMPLETED", "CANCELLED"].includes(o.status),
-                            ).length
-                          }
-                          onSaved={refresh}
-                          onDirty={setExamDirty}
-                          onBusy={setExamSaving}
-                          onOrders={() => setTab("orders")}
-                        />
-                      ) : (
-                        <Descriptions
-                          bordered
-                          size="small"
-                          column={{ xs: 1, sm: 2 }}
-                          items={[
-                            {
-                              key: "d",
-                              label: "Chẩn đoán",
-                              children: e.diagnosis || "Chưa ghi nhận",
-                            },
-                            {
-                              key: "v",
-                              label: "Sinh hiệu",
-                              children: e.vitals || "—",
-                            },
-                            {
-                              key: "n",
-                              label: "Nội dung khám",
-                              children: e.clinicalNote || "—",
-                            },
-                            {
-                              key: "f",
-                              label: "Hẹn khám",
-                              children: e.followup || "—",
-                            },
-                            {
-                              key: "dis",
-                              label: "Hướng xử trí",
-                              children: labels[e.disposition] || "—",
-                            },
-                          ]}
-                        />
-                      )}
-                      <Space className="section" wrap>
-                        <Button
-                          disabled={!can("DOCTOR", "NURSE", "RECEPTION")}
-                          onClick={() =>
-                            clinicalPdf("encounters", e.id).catch((err) =>
-                              message.error(err.message),
-                            )
-                          }
-                        >
-                          Phiếu khám PDF
-                        </Button>
-
-                        <Button
-                          disabled={
-                            !can("DOCTOR") ||
-                            e.closed ||
-                            examDirty ||
-                            examSaving
-                          }
-                          title={
-                            examDirty
-                              ? "Lưu bệnh án đang nhập trước khi chuyển bước"
-                              : undefined
-                          }
-                          onClick={() =>
-                            command(
-                              "Chuyển phòng khám",
-                              "/encounters/" + e.id + "/room",
-                              [
-                                {
-                                  name: "room",
-                                  label: "Phòng nhận",
-                                  type: "select",
-                                  options: options(rooms),
-                                  required: true,
-                                },
-                              ],
-                            )
-                          }
-                        >
-                          Chuyển phòng
-                        </Button>
-                        <Button
-                          disabled={
-                            !can("DOCTOR") ||
-                            e.closed ||
-                            examDirty ||
-                            examSaving
-                          }
-                          title={
-                            examDirty
-                              ? "Lưu bệnh án đang nhập trước khi chuyển bước"
-                              : undefined
-                          }
-                          onClick={() => setCloseTarget(e)}
-                        >
-                          Kết thúc đợt / ra viện
-                        </Button>
-                      </Space>
-                    </>
-                  ),
-                },
-                {
-                  key: "orders",
-                  label: (
-                    <Space size={6}>
-                      <ExperimentOutlined />
-                      <span>Dịch vụ & kết quả</span>
-                    </Space>
-                  ),
-                  children: (
-                    <>
-                      {can("DOCTOR") && !e.closed && (
-                        <QuickOrder
-                          key={e.id}
-                          encounterId={e.id}
-                          orders={orders}
-                          onSaved={refresh}
-                        />
-                      )}
-                      <Table
-                        rowKey="id"
-                        scroll={{ x: "max-content" }}
-                        dataSource={orders}
-                        columns={orderColumns}
-                        pagination={false}
-                        className="section"
-                      />
-                    </>
-                  ),
-                },
-                {
-                  key: "billing",
-                  label: (
-                    <Space size={6}>
-                      <WalletOutlined />
-                      <span>Viện phí / BHYT</span>
-                    </Space>
-                  ),
-                  children: (
-                    <>
-                      <Alert
-                        type="warning"
-                        showIcon
-                        message="BHYT mô phỏng: phần hỗ trợ theo giá danh mục demo và tỷ lệ đã chọn khi tiếp nhận. Chưa phải quyết toán BHYT chính thức."
-                      />
-                      <Row gutter={20} className="section">
-                        <Col xs={24} md={14}>
-                          <Title level={5}>Dịch vụ chưa thanh toán</Title>
-                          <Table
-                            rowKey="id"
-                            dataSource={pending}
-                            pagination={false}
-                            columns={orderColumns.slice(0, 3)}
-                          />
-                          <PaymentPanel
-                            key={e.id}
-                            encounter={e}
-                            orders={pending}
-                            disabled={!can("CASHIER") || e.closed}
-                            onUpdated={refresh}
-                            onPay={async (v) => {
-                              await api(
-                                "/encounters/" + e.id + "/payments",
-                                "POST",
-                                v,
-                              );
-                              await refresh();
-                            }}
-                          />
-                        </Col>
-                        <Col xs={24} md={10}>
-                          <Card title="Tạm ứng" size="small">
-                            <Statistic value={e.depositBalance} suffix="₫" />
-                            <Space wrap>
-                              <Button
-                                disabled={!can("CASHIER") || e.closed}
-                                onClick={() =>
-                                  command(
-                                    "Thu tạm ứng",
-                                    "/encounters/" + e.id + "/deposits",
-                                    [
-                                      {
-                                        name: "amount",
-                                        label: "Số tiền",
-                                        type: "number",
-                                        min: 1,
-                                        max: 1000000000,
-                                        required: true,
-                                      },
-                                      {
-                                        name: "method",
-                                        label: "Phương thức",
-                                        type: "select",
-                                        options: options(["CASH", "BANK"]),
-                                        initial: "CASH",
-                                        required: true,
-                                      },
-                                    ],
-                                  )
-                                }
-                              >
-                                Thu tạm ứng
-                              </Button>
-                              <Button
-                                disabled={
-                                  !can("CASHIER") ||
-                                  !e.depositBalance ||
-                                  e.closed
-                                }
-                                onClick={() =>
-                                  command(
-                                    "Hoàn số dư tạm ứng",
-                                    "/encounters/" + e.id + "/deposit-refund",
-                                    [reason],
-                                  )
-                                }
-                              >
-                                Hoàn tạm ứng
-                              </Button>
-                              <Button
-                                disabled={
-                                  !can("CASHIER", "RECEPTION") ||
-                                  !e.cardHeld ||
-                                  e.closed
-                                }
-                                onClick={() =>
-                                  act("/encounters/" + e.id + "/card-return")
-                                }
-                              >
-                                Trả thẻ BHYT
-                              </Button>
-                            </Space>
-                          </Card>
-                          <Title level={5} className="section">
-                            Chứng từ đợt khám
-                          </Title>
-                          {d.receipts
-                            .filter((r) => r.encounterId === e.id)
-                            .map((r) => (
-                              <Card
-                                key={r.id}
-                                size="small"
-                                className="receipt-row"
-                              >
-                                <Space>
-                                  <b>#{r.id}</b>
-                                  {labels[r.type]}
-                                  <Tag>{labels[r.method] || r.method}</Tag>
-                                  <b>{money(r.amount)}</b>
-                                  {action("Xem", () => setReceipt(r))}
-                                </Space>
-                              </Card>
-                            ))}
-                        </Col>
-                      </Row>
-                    </>
-                  ),
-                },
-                {
-                  key: "prescriptions",
-                  label: (
-                    <Space size={6}>
-                      <DatabaseOutlined />
-                      <span>Đơn thuốc & vật tư</span>
-                    </Space>
-                  ),
-                  children: (
-                    <>
-                      <Alert
-                        type="warning"
-                        showIcon
-                        message="Danh mục thuốc & vật tư y tế phục vụ thực hành đồ án; chưa tính viện phí và không thay thế đơn điều trị thật."
-                      />
-                      <Button
-                        className="section"
-                        type="primary"
-                        icon={<PlusOutlined />}
-                        disabled={!can("DOCTOR") || e.closed}
-                        onClick={() =>
-                          command(
-                            "Kê đơn thuốc / vật tư y tế",
-                            "/encounters/" + e.id + "/prescriptions",
-                            [
-                              {
-                                name: "drugCode",
-                                label: "Thuốc / Vật tư y tế",
-                                type: "select",
-                                required: true,
-                                initial: "PARA-500",
-                                options: pharmacyCatalog.map((item) => ({
-                                  value: item.code,
-                                  label: `[${labels[item.category]}] ${item.name} (${item.unit})`,
-                                })),
-                              },
-                              {
-                                name: "quantity",
-                                label: "Số lượng",
-                                type: "number",
-                                min: 1,
-                                max: 1000,
-                                initial: 10,
-                                required: true,
-                              },
-                              {
-                                name: "instruction",
-                                label: "Hướng dẫn sử dụng / ghi chú",
-                                required: true,
-                                initial: "Sáng 1, tối 1 sau ăn (mô phỏng)",
-                              },
-                            ],
-                          )
-                        }
-                      >
-                        Kê đơn thuốc / vật tư
-                      </Button>
-                      <Table
-                        rowKey="id"
-                        scroll={{ x: "max-content" }}
-                        dataSource={d.prescriptions.filter(
-                          (r) => r.encounterId === e.id,
-                        )}
-                        columns={[
-                          { title: "Thuốc", dataIndex: "name" },
-                          { title: "SL", dataIndex: "quantity" },
-                          { title: "Ghi chú", dataIndex: "instruction" },
-                          {
-                            title: "Trạng thái",
-                            render: (_, r) => tag(r.status),
-                          },
-                          {
-                            title: "",
-                            render: (_, r) =>
-                              action(
-                                "PDF",
-                                () =>
-                                  clinicalPdf("prescriptions", r.id).catch(
-                                    (err) => message.error(err.message),
-                                  ),
-                                !can("DOCTOR", "PHARMACIST", "RECEPTION"),
-                              ),
-                          },
-                        ]}
-                      />
-                    </>
-                  ),
-                },
-                {
-                  key: "inpatient",
-                  label: (
-                    <Space size={6}>
-                      <ApartmentOutlined />
-                      <span>Nội trú / Tiếp đón / hồ sơ</span>
-                    </Space>
-                  ),
-                  children: (
-                    <>
-                      <Descriptions
-                        bordered
-                        size="small"
-                        items={[
-                          {
-                            key: "file",
-                            label: "Bệnh án",
-                            children: e.admissionFile ? "Đã lập" : "Chưa lập",
-                          },
-                          {
-                            key: "bed",
-                            label: "Giường / khoa",
-                            children:
-                              (e.bed || "Chưa nhận bệnh") +
-                              " / " +
-                              (e.department || "—"),
-                          },
-                          {
-                            key: "archive",
-                            label: "Lưu trữ",
-                            children: e.archived
-                              ? "Đã lưu trữ"
-                              : "Chưa lưu trữ",
-                          },
-                        ]}
-                      />
-                      <Space wrap className="section">
-                        <Button
-                          disabled={
-                            !can("RECEPTION") || e.closed || e.admissionFile
-                          }
-                          onClick={() =>
-                            act("/encounters/" + e.id + "/admission-file")
-                          }
-                        >
-                          Tiếp đón / hồ sơ lập bệnh án
-                        </Button>
-                        <Button
-                          disabled={!can("NURSE") || e.closed || !!e.bed}
-                          onClick={() =>
-                            command(
-                              "Nhận bệnh & xếp giường",
-                              "/encounters/" + e.id + "/admit",
-                              [
-                                {
-                                  name: "bed",
-                                  label: "Giường trống",
-                                  type: "select",
-                                  required: true,
-                                  options: options(
-                                    beds.filter(
-                                      (b) => !active.some((v) => v.bed === b),
-                                    ),
-                                  ),
-                                },
-                                {
-                                  name: "department",
-                                  label: "Khoa",
-                                  type: "select",
-                                  options: options(["Nội", "Ngoại", "Nhi"]),
-                                  required: true,
-                                },
-                              ],
-                            )
-                          }
-                        >
-                          Nhận bệnh / xếp giường
-                        </Button>
-                        <Button
-                          disabled={
-                            !can("DOCTOR", "NURSE") || e.closed || !e.bed
-                          }
-                          onClick={() =>
-                            command(
-                              "Chuyển khoa / giường",
-                              "/encounters/" + e.id + "/ward-transfer",
-                              [
-                                {
-                                  name: "bed",
-                                  label: "Giường nhận",
-                                  type: "select",
-                                  required: true,
-                                  options: options(
-                                    beds.filter(
-                                      (b) => !active.some((v) => v.bed === b),
-                                    ),
-                                  ),
-                                },
-                                {
-                                  name: "department",
-                                  label: "Khoa nhận",
-                                  type: "select",
-                                  required: true,
-                                  options: options(["Nội", "Ngoại", "Nhi"]),
-                                },
-                              ],
-                            )
-                          }
-                        >
-                          Chuyển khoa
-                        </Button>
-                        <Button
-                          disabled={
-                            !can("DOCTOR", "NURSE") || e.closed || !e.bed
-                          }
-                          onClick={() =>
-                            command(
-                              "Diễn biến điều trị / chăm sóc",
-                              "/encounters/" + e.id + "/progress",
-                              [
-                                {
-                                  name: "text",
-                                  label: "Diễn biến / theo dõi / chăm sóc",
-                                  type: "textarea",
-                                  required: true,
-                                },
-                              ],
-                            )
-                          }
-                        >
-                          Ghi diễn biến
-                        </Button>
-                        <Button
-                          disabled={
-                            !can("RECEPTION") || !e.closed || e.archived
-                          }
-                          onClick={() =>
-                            act("/encounters/" + e.id + "/archive")
-                          }
-                        >
-                          Tiếp đón / hồ sơ lưu trữ BA
-                        </Button>
-                      </Space>
-                      <Card title="Diễn biến điều trị" className="section">
-                        <pre className="progress">
-                          {e.progress || "Chưa có diễn biến."}
-                        </pre>
-                      </Card>
-                    </>
-                  ),
-                },
-              ].filter((item) =>
-                workspace === "admin" || workspace === "cashier"
-                  ? ["billing", "orders"].includes(item.key) ||
-                    workspace === "admin"
-                  : workspace === "doctor"
-                    ? ["exam", "orders", "prescriptions", "inpatient"].includes(
-                        item.key,
-                      )
-                    : workspace === "reception" || workspace === "nurse"
-                      ? ["inpatient", "orders"].includes(item.key)
-                      : workspace === "technician"
-                        ? item.key === "orders"
-                        : workspace === "pharmacist"
-                          ? item.key === "prescriptions"
-                          : false,
-              )}
-            />
-          </>
-        )}
-      </Drawer>
+      <CommandDialog dialog={dialog} onClose={() => setDialog(null)} />
+      <PatientRecordDrawer
+        workspace={workspace}
+        encounter={e}
+        data={d}
+        orders={orders}
+        pending={pending}
+        active={active}
+        tab={tab}
+        setTab={setTab}
+        examDirty={examDirty}
+        examSaving={examSaving}
+        setExamDirty={setExamDirty}
+        setExamSaving={setExamSaving}
+        orderColumns={orderColumns}
+        can={can}
+        act={act}
+        command={command}
+        refresh={refresh}
+        closeRecord={closeRecord}
+        setCloseTarget={setCloseTarget}
+        setReceipt={setReceipt}
+      />
       <DischargeReadinessModal
         encounter={closeTarget}
         data={d}

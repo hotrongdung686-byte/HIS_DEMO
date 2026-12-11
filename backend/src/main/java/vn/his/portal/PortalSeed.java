@@ -6,7 +6,10 @@ import vn.his.shared.Store;
 
 @Configuration
 @Profile("!test")
-@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(name = "his.demo-data.enabled", havingValue = "true")
+@org.springframework.boot.autoconfigure.condition.ConditionalOnProperty(
+  name = "his.demo-data.enabled",
+  havingValue = "true"
+)
 public class PortalSeed {
 
   @Bean

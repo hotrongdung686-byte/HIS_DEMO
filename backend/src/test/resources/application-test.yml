@@ -6,8 +6,10 @@ spring:
   jpa:
     hibernate:
       ddl-auto: create-drop
-his:
-  migrations:
+  flyway:
     enabled: false
+his:
+  demo:
+    password: Demo@123
   rate-limit:
     enabled: false

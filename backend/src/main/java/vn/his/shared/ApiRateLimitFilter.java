@@ -27,6 +27,7 @@ public class ApiRateLimitFilter extends OncePerRequestFilter {
   private final Map<String, Window> buckets = new ConcurrentHashMap<>();
 
   private static final class Window {
+
     long minute;
     int count;
 
@@ -48,7 +49,11 @@ public class ApiRateLimitFilter extends OncePerRequestFilter {
   protected boolean shouldNotFilter(HttpServletRequest request) {
     if (!enabled) return true;
     String uri = request.getRequestURI();
-    return uri == null || !uri.startsWith("/api/") || uri.equals("/api/events/stream");
+    return (
+      uri == null ||
+      !uri.startsWith("/api/") ||
+      uri.equals("/api/events/stream")
+    );
   }
 
   @Override
@@ -64,9 +69,11 @@ public class ApiRateLimitFilter extends OncePerRequestFilter {
       response.setCharacterEncoding(StandardCharsets.UTF_8.name());
       response.setContentType("application/json;charset=UTF-8");
       response.setHeader("Retry-After", "60");
-      response.getWriter().write(
-        "{\"message\":\"Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng thử lại sau.\"}"
-      );
+      response
+        .getWriter()
+        .write(
+          "{\"message\":\"Quá nhiều yêu cầu trong thời gian ngắn. Vui lòng thử lại sau.\"}"
+        );
       return;
     }
     chain.doFilter(request, response);
@@ -76,7 +83,9 @@ public class ApiRateLimitFilter extends OncePerRequestFilter {
     if (buckets.size() > 10000) {
       buckets.entrySet().removeIf(e -> e.getValue().minute < currentMinute);
     }
-    Window window = buckets.computeIfAbsent(key, k -> new Window(currentMinute));
+    Window window = buckets.computeIfAbsent(key, k ->
+      new Window(currentMinute)
+    );
     synchronized (window) {
       if (window.minute != currentMinute) {
         window.minute = currentMinute;

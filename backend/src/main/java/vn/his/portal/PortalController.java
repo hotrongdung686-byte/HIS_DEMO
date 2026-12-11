@@ -47,11 +47,7 @@ public class PortalController {
   @GetMapping("/me")
   public Map<String, Object> me() {
     Long id = patientId();
-    var encounters = s.encounters
-      .findAll()
-      .stream()
-      .filter(e -> e.patientId.equals(id))
-      .toList();
+    var encounters = s.encounters.findByPatientIdOrderByIdDesc(id);
     var ids = encounters
       .stream()
       .map(e -> e.id)
@@ -62,34 +58,19 @@ public class PortalController {
       "encounters",
       encounters,
       "appointments",
-      s.appointments
-        .findAll()
-        .stream()
-        .filter(a -> a.patientId.equals(id))
-        .toList(),
+      s.appointments.findByPatientIdOrderByIdDesc(id),
       "results",
-      s.clinicalOrders
-        .findAll()
-        .stream()
-        .filter(
-          o ->
-            ids.contains(o.encounterId) &&
-            o.status.equals("COMPLETED") &&
-            !o.kind.equals("EXAM")
-        )
-        .toList(),
+      ids.isEmpty()
+        ? List.of()
+        : s.clinicalOrders
+            .findByEncounterIdIn(ids)
+            .stream()
+            .filter(o -> o.status.equals("COMPLETED") && !o.kind.equals("EXAM"))
+            .toList(),
       "prescriptions",
-      s.prescriptions
-        .findAll()
-        .stream()
-        .filter(rx -> ids.contains(rx.encounterId))
-        .toList(),
+      ids.isEmpty() ? List.of() : s.prescriptions.findByEncounterIdIn(ids),
       "receipts",
-      s.receipts
-        .findAll()
-        .stream()
-        .filter(r -> ids.contains(r.encounterId))
-        .toList()
+      ids.isEmpty() ? List.of() : s.receipts.findByEncounterIdIn(ids)
     );
   }
 
@@ -113,15 +94,12 @@ public class PortalController {
     );
     Workflow.check(
       s.appointments
-        .findAll()
+        .findByPatientIdAndStatus(pid, "BOOKED")
         .stream()
-        .noneMatch(
-          a ->
-            a.patientId.equals(pid) &&
-            a.status.equals("BOOKED") &&
-            java.time.OffsetDateTime.parse(a.appointmentAt)
-              .toInstant()
-              .equals(time)
+        .noneMatch(a ->
+          java.time.OffsetDateTime.parse(a.appointmentAt)
+            .toInstant()
+            .equals(time)
         ),
       "Đã có lịch trùng"
     );

@@ -15,19 +15,32 @@ public class Access {
   }
 
   public void require(String... roles) {
+    if (!hasAnyRole(roles)) throw new AccessDeniedException(
+      "Không đủ quyền thực hiện"
+    );
+  }
+
+  public boolean hasAnyRole(String... roles) {
     var a = SecurityContextHolder.getContext().getAuthentication();
-    if (
-      a == null ||
-      a
-        .getAuthorities()
-        .stream()
-        .noneMatch(
-          g ->
-            g.getAuthority().equals("ROLE_ADMIN") ||
-            Arrays.stream(roles).anyMatch(r ->
-              g.getAuthority().equals("ROLE_" + r)
-            )
-        )
-    ) throw new AccessDeniedException("Không đủ quyền thực hiện");
+    if (a == null) return false;
+    return a
+      .getAuthorities()
+      .stream()
+      .anyMatch(
+        g ->
+          g.getAuthority().equals("ROLE_ADMIN") ||
+          Arrays.stream(roles).anyMatch(r ->
+            g.getAuthority().equals("ROLE_" + r)
+          )
+      );
+  }
+
+  public boolean isAdmin() {
+    var a = SecurityContextHolder.getContext().getAuthentication();
+    if (a == null) return false;
+    return a
+      .getAuthorities()
+      .stream()
+      .anyMatch(g -> g.getAuthority().equals("ROLE_ADMIN"));
   }
 }

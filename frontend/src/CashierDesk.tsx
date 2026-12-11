@@ -33,7 +33,6 @@ import {
   type State,
 } from "./types";
 import PaymentPanel, { type PaymentSummary } from "./PaymentPanel";
-import "./cashier.css";
 import { collectionQueue } from "./workflow-utils";
 
 const date = (value?: string) =>

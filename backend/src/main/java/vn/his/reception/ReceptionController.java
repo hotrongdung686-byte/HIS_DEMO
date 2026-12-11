@@ -13,11 +13,17 @@ import vn.his.shared.model.*;
 @Transactional
 public class ReceptionController {
 
-  private final Workflow w;
+  private final ReceptionService reception;
+  private final EncounterSupport support;
   private final com.fasterxml.jackson.databind.ObjectMapper json;
 
-  public ReceptionController(Workflow w, com.fasterxml.jackson.databind.ObjectMapper json) {
-    this.w = w;
+  public ReceptionController(
+    ReceptionService reception,
+    EncounterSupport support,
+    com.fasterxml.jackson.databind.ObjectMapper json
+  ) {
+    this.reception = reception;
+    this.support = support;
     this.json = json;
   }
 
@@ -39,15 +45,15 @@ public class ReceptionController {
 
   @PostMapping("/patients")
   public Patient patient(@Valid @RequestBody PatientInput i) {
-    w.access().require("RECEPTION");
+    support.access().require("RECEPTION");
     Workflow.check(
       i.birthYear <= java.time.LocalDate.now().getYear(),
       "Năm sinh ở tương lai"
     );
     var p = new Patient();
     applyPatient(p, i);
-    w.store().patients.save(p);
-    w.audit("Tạo hồ sơ NB " + p.id, null);
+    support.store().patients.save(p);
+    support.audit("Tạo hồ sơ NB " + p.id, null);
     return p;
   }
 
@@ -87,10 +93,10 @@ public class ReceptionController {
     @PathVariable Long id,
     @Valid @RequestBody PatientInput i
   ) {
-    w.access().require("RECEPTION");
-    var p = w.store().patients.locked(id).orElseThrow();
+    support.access().require("RECEPTION");
+    var p = support.store().patients.locked(id).orElseThrow();
     applyPatient(p, i);
-    w.audit("Điều chỉnh hồ sơ hành chính NB " + id, null);
+    support.audit("Điều chỉnh hồ sơ hành chính NB " + id, null);
     return p;
   }
 
@@ -110,7 +116,7 @@ public class ReceptionController {
   @PostMapping("/encounters")
   public Encounter register(@Valid @RequestBody Registration i) {
     String details = validateDetails(i.intakeDetails);
-    var e = w.register(
+    var e = reception.register(
       i.patientId,
       i.payer,
       i.insurancePercent,
@@ -122,7 +128,10 @@ public class ReceptionController {
     e.visitType = i.visitType;
     e.vitals = i.vitals;
     e.intakeDetails = details;
-    if (hasDetailFlag(e.intakeDetails, "cardHeld")) e.cardHeld = detailFlag(e.intakeDetails, "cardHeld");
+    if (hasDetailFlag(e.intakeDetails, "cardHeld")) e.cardHeld = detailFlag(
+      e.intakeDetails,
+      "cardHeld"
+    );
     if (i.reason != null && !i.reason.isBlank()) e.clinicalNote =
       "Lý do đến khám: " + i.reason;
     return e;
@@ -137,23 +146,20 @@ public class ReceptionController {
 
   @PostMapping("/appointments")
   public Appointment book(@Valid @RequestBody Booking i) {
-    w.access().require("RECEPTION");
-    var p = w.store().patients.findById(i.patientId).orElseThrow();
+    support.access().require("RECEPTION");
+    var p = support.store().patients.findById(i.patientId).orElseThrow();
     var at = java.time.OffsetDateTime.parse(i.appointmentAt);
     Workflow.check(
       at.toInstant().isAfter(java.time.Instant.now()),
       "Lịch phải ở tương lai"
     );
     Workflow.check(
-      w
+      !support
         .store()
-        .appointments.findAll()
-        .stream()
-        .noneMatch(
-          a ->
-            a.patientId.equals(p.id) &&
-            a.appointmentAt.equals(i.appointmentAt) &&
-            a.status.equals("BOOKED")
+        .appointments.existsByPatientIdAndAppointmentAtAndStatus(
+          p.id,
+          i.appointmentAt,
+          "BOOKED"
         ),
       "Lịch trùng"
     );
@@ -163,8 +169,8 @@ public class ReceptionController {
     a.room = i.room;
     a.appointmentAt = i.appointmentAt;
     a.reason = i.reason;
-    w.store().appointments.save(a);
-    w.audit("Đặt lịch " + a.id, null);
+    support.store().appointments.save(a);
+    support.audit("Đặt lịch " + a.id, null);
     return a;
   }
 
@@ -173,8 +179,8 @@ public class ReceptionController {
     @PathVariable Long id,
     @RequestBody Map<String, String> input
   ) {
-    w.access().require("RECEPTION");
-    var a = w.store().appointments.findById(id).orElseThrow();
+    support.access().require("RECEPTION");
+    var a = support.store().appointments.findById(id).orElseThrow();
     Workflow.check(a.status.equals("BOOKED"), "Lịch đã xử lý");
     String details = validateDetails(input.get("intakeDetails"));
     String vitals = input.getOrDefault("vitals", "");
@@ -185,7 +191,7 @@ public class ReceptionController {
     } catch (NumberFormatException ex) {
       throw new IllegalArgumentException("Mức hưởng BHYT không hợp lệ");
     }
-    var e = w.register(
+    var e = reception.register(
       a.patientId,
       input.getOrDefault("payer", "SELF"),
       percent,
@@ -197,7 +203,10 @@ public class ReceptionController {
     e.visitType = input.getOrDefault("visitType", "Đặt hẹn");
     e.vitals = vitals;
     e.intakeDetails = details;
-    if (hasDetailFlag(e.intakeDetails, "cardHeld")) e.cardHeld = detailFlag(e.intakeDetails, "cardHeld");
+    if (hasDetailFlag(e.intakeDetails, "cardHeld")) e.cardHeld = detailFlag(
+      e.intakeDetails,
+      "cardHeld"
+    );
     if (e.reason != null) e.clinicalNote = "Lý do đến khám: " + e.reason;
     a.status = "CHECKED_IN";
     return e;
@@ -205,31 +214,53 @@ public class ReceptionController {
 
   private String validateDetails(String value) {
     if (value == null || value.isBlank()) return "{}";
-    Workflow.check(value.length() <= 100000, "Phiếu tiếp nhận vượt quá dung lượng cho phép");
+    Workflow.check(
+      value.length() <= 100000,
+      "Phiếu tiếp nhận vượt quá dung lượng cho phép"
+    );
     try {
       var node = json.readTree(value);
-      Workflow.check(node != null && node.isObject(), "Thông tin tiếp nhận phải là một đối tượng");
+      Workflow.check(
+        node != null && node.isObject(),
+        "Thông tin tiếp nhận phải là một đối tượng"
+      );
       if (node.has("beneficiaries")) {
         var beneficiaries = node.get("beneficiaries");
-        Workflow.check(beneficiaries.isArray() && beneficiaries.size() <= 30, "Tối đa 30 người thụ hưởng");
+        Workflow.check(
+          beneficiaries.isArray() && beneficiaries.size() <= 30,
+          "Tối đa 30 người thụ hưởng"
+        );
         for (var person : beneficiaries) {
-          Workflow.check(person.isObject() && !person.path("name").asText().isBlank() && !person.path("relation").asText().isBlank(), "Người thụ hưởng cần họ tên và mối quan hệ");
+          Workflow.check(
+            person.isObject() &&
+              !person.path("name").asText().isBlank() &&
+              !person.path("relation").asText().isBlank(),
+            "Người thụ hưởng cần họ tên và mối quan hệ"
+          );
         }
       }
       return json.writeValueAsString(node);
     } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
-      throw new IllegalArgumentException("Thông tin tiếp nhận không đúng định dạng");
+      throw new IllegalArgumentException(
+        "Thông tin tiếp nhận không đúng định dạng"
+      );
     }
   }
 
   private boolean hasDetailFlag(String value, String name) {
-    try { return json.readTree(value).has(name); }
-    catch (com.fasterxml.jackson.core.JsonProcessingException ex) { return false; }
+    try {
+      return json.readTree(value).has(name);
+    } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
+      return false;
+    }
   }
 
   private boolean detailFlag(String value, String name) {
-    try { return json.readTree(value).path(name).asBoolean(false); }
-    catch (com.fasterxml.jackson.core.JsonProcessingException ex) { return false; }
+    try {
+      return json.readTree(value).path(name).asBoolean(false);
+    } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
+      return false;
+    }
   }
 
   @PostMapping("/appointments/{id}/cancel")
@@ -237,11 +268,11 @@ public class ReceptionController {
     @PathVariable Long id,
     @RequestBody Map<String, String> i
   ) {
-    w.access().require("RECEPTION");
-    var a = w.store().appointments.findById(id).orElseThrow();
+    support.access().require("RECEPTION");
+    var a = support.store().appointments.findById(id).orElseThrow();
     Workflow.check(a.status.equals("BOOKED"), "Lịch đã xử lý");
     Workflow.check(!i.getOrDefault("reason", "").isBlank(), "Nhập lý do");
     a.status = "CANCELLED";
-    w.audit("Hủy lịch " + id + ": " + i.get("reason"), null);
+    support.audit("Hủy lịch " + id + ": " + i.get("reason"), null);
   }
 }

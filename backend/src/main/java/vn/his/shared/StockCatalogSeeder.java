@@ -21,7 +21,9 @@ public class StockCatalogSeeder {
         for (String warehouse : new String[] { "MAIN", "PHARMACY", "WARD" }) {
           boolean present = existing
             .stream()
-            .anyMatch(i -> def.code().equals(i.code) && warehouse.equals(i.warehouse));
+            .anyMatch(
+              i -> def.code().equals(i.code) && warehouse.equals(i.warehouse)
+            );
           if (present) continue;
           var item = new StockItem();
           item.code = def.code();

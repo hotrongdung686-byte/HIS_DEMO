@@ -13,10 +13,15 @@ import vn.his.shared.model.*;
 @Transactional
 public class PharmacyController {
 
-  private final Workflow w;
+  private final PharmacyService pharmacy;
+  private final EncounterSupport support;
 
-  public PharmacyController(Workflow w) {
-    this.w = w;
+  public PharmacyController(
+    PharmacyService pharmacy,
+    EncounterSupport support
+  ) {
+    this.pharmacy = pharmacy;
+    this.support = support;
   }
 
   public record Rx(
@@ -27,12 +32,12 @@ public class PharmacyController {
 
   @PostMapping("/encounters/{id}/prescriptions")
   public void prescribe(@PathVariable Long id, @Valid @RequestBody Rx i) {
-    w.prescribe(id, i.drugCode, i.quantity, i.instruction);
+    pharmacy.prescribe(id, i.drugCode, i.quantity, i.instruction);
   }
 
   @PostMapping("/prescriptions/{id}/dispense")
   public void dispense(@PathVariable Long id) {
-    w.dispense(id);
+    pharmacy.dispense(id);
   }
 
   public record Transfer(
@@ -43,40 +48,40 @@ public class PharmacyController {
 
   @PostMapping("/transfers")
   public StockTransfer transfer(@Valid @RequestBody Transfer i) {
-    w.access().require("PHARMACIST", "NURSE");
+    support.access().require("PHARMACIST", "NURSE");
     Workflow.check(!i.fromItemId.equals(i.toItemId), "Hai kho phải khác nhau");
-    var from = w.store().stockItems.findById(i.fromItemId).orElseThrow();
-    var to = w.store().stockItems.findById(i.toItemId).orElseThrow();
+    var from = support.store().stockItems.findById(i.fromItemId).orElseThrow();
+    var to = support.store().stockItems.findById(i.toItemId).orElseThrow();
     Workflow.check(from.code.equals(to.code), "Mặt hàng không khớp");
     var t = new StockTransfer();
     t.fromItemId = from.id;
     t.toItemId = to.id;
     t.quantity = i.quantity;
-    w.store().stockTransfers.save(t);
-    w.audit("Tạo phiếu lĩnh " + t.id, null);
+    support.store().stockTransfers.save(t);
+    support.audit("Tạo phiếu lĩnh " + t.id, null);
     return t;
   }
 
   @PostMapping("/transfers/{id}/approve")
   public void approve(@PathVariable Long id) {
-    w.access().require("PHARMACIST");
-    var t = w.store().stockTransfers.locked(id).orElseThrow();
+    support.access().require("PHARMACIST");
+    var t = support.store().stockTransfers.locked(id).orElseThrow();
     Workflow.check(t.status.equals("PENDING"), "Phiếu đã xử lý");
-    var from = w.store().stockItems.locked(t.fromItemId).orElseThrow();
+    var from = support.store().stockItems.locked(t.fromItemId).orElseThrow();
     Workflow.check(from.quantity >= t.quantity, "Không đủ tồn");
     from.quantity -= t.quantity;
     t.status = "IN_TRANSIT";
-    w.audit("Duyệt xuất kho " + id, null);
+    support.audit("Duyệt xuất kho " + id, null);
   }
 
   @PostMapping("/transfers/{id}/receive")
   public void receive(@PathVariable Long id) {
-    w.access().require("PHARMACIST", "NURSE");
-    var t = w.store().stockTransfers.locked(id).orElseThrow();
+    support.access().require("PHARMACIST", "NURSE");
+    var t = support.store().stockTransfers.locked(id).orElseThrow();
     Workflow.check(t.status.equals("IN_TRANSIT"), "Phiếu không đang chuyển");
-    var to = w.store().stockItems.locked(t.toItemId).orElseThrow();
+    var to = support.store().stockItems.locked(t.toItemId).orElseThrow();
     to.quantity += t.quantity;
     t.status = "RECEIVED";
-    w.audit("Xác nhận nhập kho " + id, null);
+    support.audit("Xác nhận nhập kho " + id, null);
   }
 }

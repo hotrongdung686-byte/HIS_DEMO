@@ -12,10 +12,10 @@ import vn.his.shared.model.*;
 @RequestMapping("/api")
 public class BillingController {
 
-  private final Workflow w;
+  private final BillingService billing;
 
-  public BillingController(Workflow w) {
-    this.w = w;
+  public BillingController(BillingService billing) {
+    this.billing = billing;
   }
 
   public record Deposit(
@@ -33,7 +33,7 @@ public class BillingController {
 
   @PostMapping("/encounters/{id}/deposits")
   public void deposit(@PathVariable Long id, @Valid @RequestBody Deposit i) {
-    w.deposit(id, i.amount, i.method);
+    billing.deposit(id, i.amount, i.method);
   }
 
   @PostMapping("/encounters/{id}/deposit-refund")
@@ -41,12 +41,12 @@ public class BillingController {
     @PathVariable Long id,
     @RequestBody Map<String, String> i
   ) {
-    w.returnDeposit(id, i.get("reason"));
+    billing.returnDeposit(id, i.get("reason"));
   }
 
   @PostMapping("/encounters/{id}/payments")
   public Receipt pay(@PathVariable Long id, @Valid @RequestBody Payment i) {
-    return w.pay(
+    return billing.pay(
       id,
       i.discountPercent,
       i.sponsor,
@@ -61,11 +61,11 @@ public class BillingController {
     @PathVariable Long id,
     @RequestBody Map<String, String> i
   ) {
-    return w.refund(id, i.get("reason"));
+    return billing.refund(id, i.get("reason"));
   }
 
   @PostMapping("/refunds/{id}/approve")
   public void approve(@PathVariable Long id) {
-    w.approveRefund(id);
+    billing.approveRefund(id);
   }
 }

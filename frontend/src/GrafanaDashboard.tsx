@@ -300,7 +300,7 @@ export default function GrafanaDashboard() {
     queryKey: ["state", username],
     queryFn: () => api<State>("/state"),
     enabled: !!username && session.isError,
-    refetchInterval: 15000,
+    refetchInterval: 60000,
   });
   const grafanaRange = range === "all" ? "24h" : range;
   const url =

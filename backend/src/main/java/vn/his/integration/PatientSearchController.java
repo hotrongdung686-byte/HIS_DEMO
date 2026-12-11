@@ -6,6 +6,7 @@ import java.net.http.*;
 import java.time.Duration;
 import java.util.*;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.*;
 import vn.his.shared.*;
 import vn.his.shared.model.Patient;
@@ -40,16 +41,10 @@ public class PatientSearchController {
   @GetMapping("/search")
   public List<Patient> search(@RequestParam(defaultValue = "") String q)
     throws Exception {
-    if (!enabled) return s.patients
-      .findAll()
-      .stream()
-      .filter(p ->
-        (p.id + " " + p.name + " " + p.phone)
-          .toLowerCase()
-          .contains(q.toLowerCase())
-      )
-      .limit(50)
-      .toList();
+    if (!enabled) {
+      String term = q == null || q.isBlank() ? null : q.trim();
+      return s.patients.search(term, PageRequest.of(0, 50)).getContent();
+    }
     var body = json.writeValueAsString(
       Map.of(
         "size",

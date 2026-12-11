@@ -5,17 +5,16 @@ import jakarta.validation.constraints.*;
 import java.util.*;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
-import vn.his.shared.*;
-import vn.his.shared.model.*;
+import vn.his.clinical.ClinicalOrderService;
 
 @RestController
 @RequestMapping("/api/orders")
 public class AncillaryController {
 
-  private final Workflow w;
+  private final ClinicalOrderService orders;
 
-  public AncillaryController(Workflow w) {
-    this.w = w;
+  public AncillaryController(ClinicalOrderService orders) {
+    this.orders = orders;
   }
 
   @PostMapping("/{id}/advance")
@@ -23,6 +22,6 @@ public class AncillaryController {
     @PathVariable Long id,
     @RequestBody Map<String, String> i
   ) {
-    w.advance(id, i.get("resultText"));
+    orders.advance(id, i.get("resultText"));
   }
 }

@@ -32,10 +32,8 @@ public class ClinicalPdfController {
     lines.add("Nội dung khám: " + e.clinicalNote);
     lines.add("Hướng xử trí: " + e.disposition + " | Hẹn khám: " + e.followup);
     lines.add("Kết quả điều trị: " + e.outcome);
-    for (var o : w.store().clinicalOrders.findAll())
-      if (o.encounterId.equals(id)) lines.add(
-        o.name + " | " + o.status + " | " + o.resultText
-      );
+    for (var o : w.store().clinicalOrders.findByEncounterId(id))
+      lines.add(o.name + " | " + o.status + " | " + o.resultText);
     return render(lines);
   }
 

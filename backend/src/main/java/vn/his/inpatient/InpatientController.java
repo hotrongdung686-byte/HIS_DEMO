@@ -54,11 +54,7 @@ public class InpatientController {
       "Giường/khoa không hợp lệ"
     );
     Workflow.check(
-      w
-        .store()
-        .encounters.findAll()
-        .stream()
-        .noneMatch(x -> !x.closed && bed.equals(x.bed)),
+      !w.store().encounters.existsByClosedFalseAndBed(bed),
       "Giường đang sử dụng"
     );
     Workflow.check(e.depositBalance > 0, "Cần tạm ứng nhập viện");
@@ -79,11 +75,7 @@ public class InpatientController {
     String bed = i.get("bed");
     Workflow.check(
       beds().contains(bed) &&
-        w
-          .store()
-          .encounters.findAll()
-          .stream()
-          .noneMatch(x -> !x.closed && bed.equals(x.bed)),
+        !w.store().encounters.existsByClosedFalseAndBed(bed),
       "Giường không hợp lệ/đang sử dụng"
     );
     e.bed = bed;

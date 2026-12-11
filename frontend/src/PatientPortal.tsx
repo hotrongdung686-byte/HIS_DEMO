@@ -77,7 +77,7 @@ export default function PatientPortal() {
   const query = useQuery({
     queryKey: ["portal", auth.username],
     queryFn: () => api<Portal>("/portal/me"),
-    refetchInterval: 15000,
+    refetchInterval: 60000,
   });
   const d = query.data;
   const nextAppointment = d?.appointments

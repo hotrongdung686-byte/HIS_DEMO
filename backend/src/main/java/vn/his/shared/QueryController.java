@@ -45,7 +45,13 @@ public class QueryController {
     int totalPages
   ) {
     static <T> PageView<T> of(Page<T> p) {
-      return new PageView<>(p.getContent(), p.getNumber(), p.getSize(), p.getTotalElements(), p.getTotalPages());
+      return new PageView<>(
+        p.getContent(),
+        p.getNumber(),
+        p.getSize(),
+        p.getTotalElements(),
+        p.getTotalPages()
+      );
     }
   }
 
@@ -57,10 +63,12 @@ public class QueryController {
   ) {
     String term = q.trim().isEmpty() ? null : q.trim();
     return PageView.of(
-      w.store().patients.search(
-        term,
-        PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100))
-      )
+      w
+        .store()
+        .patients.search(
+          term,
+          PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100))
+        )
     );
   }
 
@@ -75,14 +83,16 @@ public class QueryController {
     @RequestParam(defaultValue = "20") int size
   ) {
     return PageView.of(
-      w.store().encounters.search(
-        blankToNull(room),
-        blankToNull(department),
-        blankToNull(status),
-        closed,
-        blankToNull(q),
-        PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100))
-      )
+      w
+        .store()
+        .encounters.search(
+          blankToNull(room),
+          blankToNull(department),
+          blankToNull(status),
+          closed,
+          blankToNull(q),
+          PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100))
+        )
     );
   }
 
@@ -95,11 +105,13 @@ public class QueryController {
   ) {
     w.access().require("ADMIN");
     return PageView.of(
-      w.store().auditEntrys.search(
-        encounterId,
-        blankToNull(q),
-        PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100))
-      )
+      w
+        .store()
+        .auditEntrys.search(
+          encounterId,
+          blankToNull(q),
+          PageRequest.of(Math.max(0, page), Math.clamp(size, 1, 100))
+        )
     );
   }
 
@@ -134,8 +146,7 @@ public class QueryController {
         >() {}
       );
     }
-    var result = Catalog.SERVICES
-      .stream()
+    var result = Catalog.SERVICES.stream()
       .map(s ->
         Map.<String, Object>of(
           "code",
@@ -163,8 +174,7 @@ public class QueryController {
 
   @GetMapping("/pharmacy/catalog")
   public List<Map<String, Object>> pharmacyCatalog() {
-    return Catalog.STOCK_ITEMS
-      .stream()
+    return Catalog.STOCK_ITEMS.stream()
       .map(s ->
         Map.<String, Object>of(
           "code",

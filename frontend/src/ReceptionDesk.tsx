@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import {
   App,
   AutoComplete,
@@ -36,11 +37,8 @@ import {
 import { api } from "./api";
 import type { State, Patient, Encounter, Appointment } from "./types";
 import { labels } from "./types";
-import "./reception.css";
-import "./reception-workstation.css";
 import InsuranceLookup from "./InsuranceLookup";
 import ReceptionFormFields, { detailLabels } from "./ReceptionFormFields";
-import "./reception-reference.css";
 import { searchText } from "./workflow-utils";
 import {
   expandBirthYear,
@@ -170,9 +168,23 @@ export default function ReceptionDesk({
         : 0,
     );
   }, [insuranceCard, benefitCode, payer, form]);
+  const [debouncedSearch, setDebouncedSearch] = useState("");
+  useEffect(() => {
+    const t = setTimeout(() => setDebouncedSearch(search.trim()), 300);
+    return () => clearTimeout(t);
+  }, [search]);
+  const remotePatients = useQuery({
+    queryKey: ["patients-search", debouncedSearch],
+    queryFn: () =>
+      api<{ content: Patient[] }>(
+        `/patients/page?q=${encodeURIComponent(debouncedSearch)}&size=20`,
+      ).then((r) => r.content || []),
+    enabled: debouncedSearch.length >= 2,
+    staleTime: 10000,
+  });
   const active = d.encounters.filter((e) => !e.closed),
     query = searchText(search);
-  const matches = d.patients
+  const localMatches = d.patients
     .filter((p) =>
       searchText(
         p.name +
@@ -188,6 +200,15 @@ export default function ReceptionDesk({
           (p.nationalId || ""),
       ).includes(query),
     )
+    .sort((a, b) => b.id - a.id);
+  const mergedMap = new Map<number, Patient>();
+  for (const p of localMatches) mergedMap.set(p.id, p);
+  if (debouncedSearch.length >= 2 && remotePatients.data) {
+    for (const p of remotePatients.data) {
+      if (!mergedMap.has(p.id)) mergedMap.set(p.id, p);
+    }
+  }
+  const matches = Array.from(mergedMap.values())
     .sort((a, b) => b.id - a.id)
     .slice(0, 12);
   const today = new Date().toLocaleDateString("vi-VN", {
@@ -592,7 +613,9 @@ export default function ReceptionDesk({
             : []
         }
         onSelect={(value) => {
-          const p = d.patients.find((p) => p.id === Number(value));
+          const p =
+            matches.find((item) => item.id === Number(value)) ||
+            d.patients.find((item) => item.id === Number(value));
           if (p) selectPatient(p);
         }}
       >

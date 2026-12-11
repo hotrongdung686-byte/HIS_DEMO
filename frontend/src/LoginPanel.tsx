@@ -11,6 +11,7 @@ import {
   SafetyCertificateOutlined,
   AppstoreOutlined,
   HeartOutlined,
+  CheckCircleOutlined,
 } from "@ant-design/icons";
 import { api, useAuth, loginSSO } from "./api";
 import {
@@ -19,6 +20,7 @@ import {
   retiredRoutes,
   workspaces,
 } from "./workspaces";
+
 export default function LoginPanel() {
   const raw = location.pathname.split("/")[1],
     route = retiredRoutes[raw] || raw;
@@ -29,6 +31,7 @@ export default function LoginPanel() {
     [form] = Form.useForm();
   const auth = useAuth(),
     { message } = App.useApp();
+
   const roles = [
     {
       key: "doctor",
@@ -79,6 +82,7 @@ export default function LoginPanel() {
       icon: <UserOutlined />,
     },
   ];
+
   return (
     <div className="care-login">
       <header>
@@ -88,7 +92,7 @@ export default function LoginPanel() {
             HIS<span>One</span>
           </strong>
         </div>
-        <span>Hệ thống quản lý bệnh viện · Phiên bản đồ án</span>
+        <span>Hệ thống quản lý bệnh viện · Clinical Glass Workspace</span>
         <ThemeToggle />
       </header>
       <main>
@@ -99,11 +103,40 @@ export default function LoginPanel() {
             <br />
             Chăm sóc liền mạch.
           </h1>
-          <p>Chọn vai trò để mở đúng công việc bạn cần thực hiện.</p>
+          <p>
+            Một hồ sơ y tế xuyên suốt từ tiếp đón, khám ngoại trú, cận lâm sàng,
+            điều trị nội trú đến viện phí và cấp phát thuốc.
+          </p>
+          <div className="login-highlights">
+            <span className="login-highlight-pill">
+              <CheckCircleOutlined /> Phân quyền 8 vai trò
+            </span>
+            <span className="login-highlight-pill">
+              <CheckCircleOutlined /> Đồng bộ SSE realtime
+            </span>
+            <span className="login-highlight-pill">
+              <CheckCircleOutlined /> Đối soát MoMo & VNPay
+            </span>
+          </div>
+          <div className="login-stats-strip">
+            <div className="login-stat">
+              <strong>8 vai trò</strong>
+              <span>Không gian chuyên biệt</span>
+            </div>
+            <div className="login-stat">
+              <strong>100%</strong>
+              <span>Hồ sơ & chứng từ số hoá</span>
+            </div>
+            <div className="login-stat">
+              <strong>24/7</strong>
+              <span>Giám sát & cảnh báo live</span>
+            </div>
+          </div>
           <div className="login-role-grid">
             {roles.map((r) => (
               <button
                 key={r.key}
+                type="button"
                 className={r.key === role ? "selected" : ""}
                 aria-pressed={r.key === role}
                 onClick={() => {

@@ -41,8 +41,15 @@ public class ReportController {
       new Paragraph("Người bệnh: " + e.patientName + " | Đợt: " + e.id, font)
     );
     doc.add(new Paragraph("Ngày: " + r.createdAt + " | Loại: " + r.type, font));
-    doc.add(new Paragraph("Phương thức: " + java.util.Objects.toString(r.method, "Chưa ghi nhận"), font));
-    if(r.reason!=null&&!r.reason.isBlank())doc.add(new Paragraph("Nội dung / mã giao dịch: " + r.reason, font));
+    doc.add(
+      new Paragraph(
+        "Phương thức: " + java.util.Objects.toString(r.method, "Chưa ghi nhận"),
+        font
+      )
+    );
+    if (r.reason != null && !r.reason.isBlank()) doc.add(
+      new Paragraph("Nội dung / mã giao dịch: " + r.reason, font)
+    );
     for (var o : w.store().clinicalOrders.findAll())
       if (id.equals(o.receiptId)) doc.add(
         new Paragraph(

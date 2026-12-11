@@ -13,7 +13,10 @@ public class ApiErrors {
   @ExceptionHandler(IllegalArgumentException.class)
   ResponseEntity<?> bad(IllegalArgumentException e) {
     return ResponseEntity.badRequest().body(
-      java.util.Map.of("message", e.getMessage() == null ? "Yêu cầu không hợp lệ" : e.getMessage())
+      java.util.Map.of(
+        "message",
+        e.getMessage() == null ? "Yêu cầu không hợp lệ" : e.getMessage()
+      )
     );
   }
 
@@ -62,10 +65,7 @@ public class ApiErrors {
   })
   ResponseEntity<?> conflict(Exception e) {
     return ResponseEntity.status(409).body(
-      java.util.Map.of(
-        "message",
-        "Dữ liệu đã thay đổi, vui lòng tải lại"
-      )
+      java.util.Map.of("message", "Dữ liệu đã thay đổi, vui lòng tải lại")
     );
   }
 }

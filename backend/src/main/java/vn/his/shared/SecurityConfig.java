@@ -36,7 +36,17 @@ public class SecurityConfig {
 
   @Bean
   @Profile("!keycloak")
-  UserDetailsService users(PasswordEncoder enc) {
+  UserDetailsService users(
+    PasswordEncoder enc,
+    @org.springframework.beans.factory.annotation.Value(
+      "${his.demo.password:}"
+    ) String demoPassword
+  ) {
+    if (demoPassword == null || demoPassword.isBlank()) {
+      throw new IllegalStateException(
+        "HIS_DEMO_PASSWORD bắt buộc khi không dùng profile local/keycloak"
+      );
+    }
     var users = new ArrayList<UserDetails>();
     for (String role : List.of(
       "ADMIN",
@@ -50,13 +60,13 @@ public class SecurityConfig {
     ))
       users.add(
         User.withUsername(role.toLowerCase())
-          .password(enc.encode("Demo@123"))
+          .password(enc.encode(demoPassword))
           .roles(role)
           .build()
       );
     users.add(
       User.withUsername("patient2")
-        .password(enc.encode("Demo@123"))
+        .password(enc.encode(demoPassword))
         .roles("PATIENT")
         .build()
     );
@@ -91,11 +101,24 @@ public class SecurityConfig {
           .permitAll()
           .requestMatchers("/grafana", "/grafana/**")
           .permitAll()
-          .requestMatchers(org.springframework.http.HttpMethod.GET,"/api/payments/callbacks/vnpay")
+          .requestMatchers(
+            org.springframework.http.HttpMethod.GET,
+            "/api/payments/callbacks/vnpay"
+          )
           .permitAll()
-          .requestMatchers(org.springframework.http.HttpMethod.POST,"/api/payments/callbacks/momo")
+          .requestMatchers(
+            org.springframework.http.HttpMethod.POST,
+            "/api/payments/callbacks/momo"
+          )
           .permitAll()
-          .requestMatchers("/api/me", "/api/assistant/chat", "/api/assistant/config", "/api/assistant/guide", "/api/assistant/guide/stream", "/api/analytics/session")
+          .requestMatchers(
+            "/api/me",
+            "/api/assistant/chat",
+            "/api/assistant/config",
+            "/api/assistant/guide",
+            "/api/assistant/guide/stream",
+            "/api/analytics/session"
+          )
           .authenticated()
           .requestMatchers("/api/portal/**")
           .hasRole("PATIENT")

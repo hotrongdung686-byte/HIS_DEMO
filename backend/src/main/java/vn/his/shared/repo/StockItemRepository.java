@@ -12,7 +12,9 @@ public interface StockItemRepository extends JpaRepository<StockItem, Long> {
   Optional<StockItem> locked(@Param("id") Long id);
 
   @Lock(LockModeType.PESSIMISTIC_WRITE)
-  @Query("select s from StockItem s where s.code=:code and s.warehouse=:warehouse order by s.id asc")
+  @Query(
+    "select s from StockItem s where s.code=:code and s.warehouse=:warehouse order by s.id asc"
+  )
   List<StockItem> lockedByCodeAndWarehouse(
     @Param("code") String code,
     @Param("warehouse") String warehouse

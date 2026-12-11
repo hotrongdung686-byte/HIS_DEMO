@@ -58,22 +58,16 @@ public class CareController {
         "Đơn chưa cấp hoặc sai NB"
       );
       int reserved = tasks
-        .findAll()
+        .findByPrescriptionIdAndType(i.prescriptionId, "DRUG_RETURN")
         .stream()
-        .filter(
-          t ->
-            i.prescriptionId.equals(t.prescriptionId) &&
-            t.type.equals("DRUG_RETURN")
-        )
         .mapToInt(t -> t.quantity)
         .sum();
       Workflow.check(
         reserved +
           i.quantity +
           administrations
-            .findAll()
+            .findByPrescriptionId(rx.id)
             .stream()
-            .filter(a -> a.prescriptionId.equals(rx.id))
             .mapToInt(a -> a.quantity)
             .sum() <=
           rx.quantity,
@@ -106,9 +100,14 @@ public class CareController {
       Workflow.check(!note.isBlank(), "Nhập kết quả kiểm tra / xác nhận duyệt");
       t.approvalNote = note;
       if (t.type.equals("DRUG_RETURN")) {
-        String drugCode = t.prescriptionId != null
-          ? w.store().prescriptions.findById(t.prescriptionId).map(rx -> rx.drugCode).orElse("DEMO-A")
-          : "DEMO-A";
+        String drugCode =
+          t.prescriptionId != null
+            ? w
+                .store()
+                .prescriptions.findById(t.prescriptionId)
+                .map(rx -> rx.drugCode)
+                .orElse("DEMO-A")
+            : "DEMO-A";
         var item = w
           .store()
           .stockItems.lockedByCodeAndWarehouse(drugCode, "PHARMACY")

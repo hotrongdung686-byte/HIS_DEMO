@@ -41,6 +41,7 @@ public class Encounter {
 
   @Column(length = 100000)
   public String intakeDetails;
+
   public String disposition;
   public String followup;
   public long depositBalance;

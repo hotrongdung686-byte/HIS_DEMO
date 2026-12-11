@@ -1,0 +1,284 @@
+/* Split-screen Clinical Glass Login */
+.care-login {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.care-login > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 28px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.care-login > header > span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.care-login > main {
+  flex: 1;
+  width: min(1240px, 100%);
+  margin: 0 auto;
+  padding: 28px 24px 36px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Left Hero Section with Animated Mesh Gradient */
+.login-role-section {
+  position: relative;
+  border-radius: 24px;
+  padding: 32px;
+  background:
+    radial-gradient(500px circle at 12% 14%, rgba(20, 184, 166, 0.24), transparent 58%),
+    radial-gradient(520px circle at 88% 84%, rgba(139, 92, 246, 0.22), transparent 58%),
+    radial-gradient(420px circle at 76% 18%, rgba(59, 130, 246, 0.18), transparent 55%),
+    var(--glass-bg);
+  background-size: 140% 140%;
+  animation: login-mesh 20s ease-in-out infinite alternate;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--glass-ring);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+@keyframes login-mesh {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 100% 100%; }
+}
+
+.login-role-section h1 {
+  margin: 0;
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--text-primary);
+}
+
+.login-role-section > p {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 52ch;
+}
+
+.login-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.login-highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.login-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.login-stat {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+}
+.login-stat strong {
+  display: block;
+  font-size: 18px;
+  font-weight: 700;
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-variant-numeric: tabular-nums;
+}
+.login-stat span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+/* 8 Role Avatar Tiles */
+.login-role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.login-role-grid button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+}
+
+.login-role-grid button:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.login-role-grid button > span:first-child {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 11px;
+  background: var(--brand-soft);
+  color: var(--brand-primary);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  transition: background var(--ease), color var(--ease);
+}
+
+.login-role-grid button.selected {
+  border-color: transparent;
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--brand-primary), var(--brand-glow);
+}
+
+.login-role-grid button.selected > span:first-child {
+  background: var(--brand-gradient);
+  color: #fff;
+  box-shadow: var(--brand-glow);
+}
+
+.login-role-grid button strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.login-role-grid button small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 1px;
+}
+
+.role-check {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--brand-gradient);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+/* Right Glass Auth Card */
+.login-form-section {
+  border-radius: 24px;
+  padding: 32px;
+  background: var(--glass-bg-strong);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-float), 0 0 0 1px var(--glass-ring);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.login-selected-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: var(--brand-gradient);
+  color: #fff;
+  font-size: 24px;
+  display: grid;
+  place-items: center;
+  box-shadow: var(--brand-glow);
+  margin-bottom: 4px;
+}
+
+.login-form-section h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.login-form-section > p {
+  margin: 0 0 8px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+.login-sso {
+  margin-top: 6px;
+  height: 40px;
+  border-radius: var(--radius-control);
+}
+
+.care-login > footer {
+  text-align: center;
+  padding: 14px 20px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 960px) {
+  .care-login > main {
+    grid-template-columns: 1fr;
+    padding: 18px 14px 28px;
+  }
+  .care-login > header > span {
+    display: none;
+  }
+  .login-role-section,
+  .login-form-section {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .login-role-grid,
+  .login-stats-strip {
+    grid-template-columns: 1fr;
+  }
+}

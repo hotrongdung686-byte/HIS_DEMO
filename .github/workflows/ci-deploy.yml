@@ -46,8 +46,21 @@ jobs:
         run: npm ci
       - name: Run Vitest
         run: npm test
+      - name: Check Java formatting
+        run: npm run format:java:check
       - name: Build production bundle
         run: npm run build
+
+  docker-build:
+    name: Verify Docker Builds
+    needs: [ci-backend, ci-frontend]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build ./backend
+      - name: Build frontend image
+        run: docker build ./frontend
 
   deploy-staging:
     name: Deploy to Staging VPS (SSH)

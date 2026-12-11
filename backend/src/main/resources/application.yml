@@ -13,7 +13,11 @@ spring:
   jpa:
     open-in-view: false
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 0
   data:
     redis:
       repositories:
@@ -31,11 +35,11 @@ management:
       exposure:
         include: health,info,prometheus
 his:
+  demo:
+    password: ${HIS_DEMO_PASSWORD:}
   demo-data:
     enabled: false
   integrations-enabled: false
-  migrations:
-    enabled: true
   rate-limit:
     enabled: true
     max-per-minute: 300
@@ -44,9 +48,6 @@ spring:
   config:
     activate:
       on-profile: staging
-  jpa:
-    hibernate:
-      ddl-auto: validate
 springdoc:
   api-docs:
     enabled: false
@@ -61,6 +62,9 @@ spring:
     url: jdbc:h2:file:./data/his;MODE=PostgreSQL;DB_CLOSE_ON_EXIT=FALSE
     username: sa
     password: ${LOCAL_DB_PASSWORD:local-only}
+his:
+  demo:
+    password: ${HIS_DEMO_PASSWORD:Demo@123}
 ---
 spring:
   config:
