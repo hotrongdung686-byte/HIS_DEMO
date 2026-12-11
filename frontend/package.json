@@ -33,7 +33,7 @@
     "@playwright/test": "^1.51.0",
     "@types/react": "18.3.18",
     "@types/react-dom": "18.3.5",
-    "@vitejs/plugin-react": "^4.3.4",
+    "@vitejs/plugin-react": "^6.3.1",
     "openapi-typescript": "^7.6.1",
     "prettier": "^3.9.10",
     "prettier-plugin-java": "^2.11.0",
