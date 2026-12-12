@@ -1,14 +1,5 @@
 import { Button, Card, Table, Tag } from "antd";
-import {
-  ArrowRightOutlined,
-  TeamOutlined,
-  MedicineBoxOutlined,
-  ExperimentOutlined,
-  WalletOutlined,
-  ApartmentOutlined,
-  ClockCircleOutlined,
-  CheckCircleOutlined,
-} from "@ant-design/icons";
+import { ArrowRightOutlined } from "@ant-design/icons";
 import { money, labels, beds, type State } from "./types";
 import { workspaces, type Workspace } from "./workspaces";
 import GrafanaDashboard from "./GrafanaDashboard";
@@ -26,7 +17,9 @@ export default function WorkOverview({
 }) {
   const active = d.encounters.filter((e) => !e.closed),
     waiting = active.filter((e) => e.status === "WAITING"),
-    inExam = active.filter((e) => e.status === "IN_EXAM"),
+    inExam = active.filter((e) =>
+      ["IN_EXAM", "CALLED", "EXAMINED"].includes(e.status),
+    ),
     inpatients = active.filter((e) => !!e.bed),
     pendingOrders = d.orders.filter(
       (o) =>
@@ -47,84 +40,63 @@ export default function WorkOverview({
       value: active.length,
       note: `${inExam.length} đang khám · ${waiting.length} chờ`,
       page: "clinical",
-      tone: "kpi-blue",
-      icon: <TeamOutlined />,
     },
     {
-      title: "Chờ khám",
+      title: "Chờ tiếp nhận & khám",
       value: waiting.length,
-      note: "Hàng đợi tiếp nhận & phòng khám",
+      note: `${d.appointments.filter((a) => a.status === "BOOKED").length} lịch hẹn sắp tới`,
       page: "reception",
-      tone: "kpi-amber",
-      icon: <ClockCircleOutlined />,
     },
     {
       title: "Giường nội trú",
       value: `${inpatients.length} / ${beds.length}`,
       note: `Công suất ${beds.length ? Math.round((inpatients.length / beds.length) * 100) : 0}%`,
       page: "inpatient",
-      tone: "kpi-teal",
-      icon: <ApartmentOutlined />,
     },
     {
       title: "Tạm ứng còn dư",
       value: money(active.reduce((s, e) => s + e.depositBalance, 0)),
       note: `${unpaidOrders.length} chỉ định chờ thu`,
       page: "cashier",
-      tone: "kpi-violet",
-      icon: <WalletOutlined />,
     },
   ];
 
-  // Hospital end-to-end live workflow strip (inspired by ISOFH Sakura & FPT.eHospital IOC)
   const flowStages = [
     {
-      step: "01",
-      title: "Tiếp đón & Chờ khám",
+      title: "Tiếp đón & chờ khám",
       count: waiting.length,
       unit: "lượt",
       page: "reception",
-      icon: <TeamOutlined />,
     },
     {
-      step: "02",
       title: "Phòng khám bác sĩ",
       count: inExam.length,
       unit: "lượt",
       page: "clinical",
-      icon: <MedicineBoxOutlined />,
     },
     {
-      step: "03",
       title: "Cận lâm sàng",
       count: pendingOrders.length,
       unit: "chỉ định",
       page: "ancillary",
-      icon: <ExperimentOutlined />,
     },
     {
-      step: "04",
       title: "Viện phí & BHYT",
       count: unpaidOrders.length,
-      unit: "khoản chờ thu",
+      unit: "chờ thu",
       page: "cashier",
-      icon: <WalletOutlined />,
     },
     {
-      step: "05",
-      title: "Dược & Cấp phát",
+      title: "Dược & cấp phát",
       count: pendingRx.length,
-      unit: "đơn chờ cấp",
+      unit: "đơn chờ",
       page: "pharmacy",
-      icon: <CheckCircleOutlined />,
     },
     {
-      step: "06",
       title: "Điều trị nội trú",
       count: inpatients.length,
       unit: "giường",
       page: "inpatient",
-      icon: <ApartmentOutlined />,
     },
   ];
 
@@ -134,53 +106,59 @@ export default function WorkOverview({
         <div>
           <h1>
             {workspace === "admin"
-              ? "Trung tâm điều hành bệnh viện"
-              : "Không gian làm việc của bạn"}
+              ? "Trung tâm điều hành"
+              : info.title}
           </h1>
           <p>{info.subtitle}</p>
         </div>
-        <Tag color="blue">{active.length} đợt đang phục vụ</Tag>
+        <span className="care-page-meta">{active.length} đợt đang phục vụ</span>
       </div>
 
       <div className="work-summary">
-        {metrics.map((m) => (
-          <div key={m.title} className={`kpi-card ${m.tone}`}>
-            <div className="kpi-card-top">
-              <span className="kpi-icon">{m.icon}</span>
-              <span className="kpi-title">{m.title}</span>
-            </div>
-            <strong>{m.value}</strong>
-            <small className="kpi-note">{m.note}</small>
-            {allowed(m.page) && (
-              <button onClick={() => onNavigate(m.page)}>
-                Mở màn hình <ArrowRightOutlined />
-              </button>
-            )}
-          </div>
-        ))}
+        {metrics.map((m, idx) => {
+          const canOpen = allowed(m.page);
+          return (
+            <button
+              key={m.title}
+              type="button"
+              className={`kpi-card${idx === 0 ? " is-lead" : ""}`}
+              disabled={!canOpen}
+              onClick={() => canOpen && onNavigate(m.page)}
+            >
+              <div className="kpi-card-top">
+                <span className="kpi-title">{m.title}</span>
+                {canOpen && <ArrowRightOutlined className="kpi-arrow" />}
+              </div>
+              <strong>{m.value}</strong>
+              <small className="kpi-note">{m.note}</small>
+            </button>
+          );
+        })}
       </div>
 
-      <section className="his-flow-strip" aria-label="Luồng khám chữa bệnh toàn viện">
+      <section
+        className="his-flow-strip"
+        aria-label="Luồng khám chữa bệnh toàn viện"
+      >
         <div className="his-flow-head">
-          <h2>Luồng khám chữa bệnh trực tiếp</h2>
-          <span>Bấm vào từng chặng để xử lý nhanh</span>
+          <h2>Dòng chảy khám chữa bệnh</h2>
+          <span>Chọn từng chặng để mở hàng đợi tương ứng</span>
         </div>
         <div className="his-flow-grid">
           {flowStages.map((stage) => {
             const canOpen = allowed(stage.page);
             return (
               <button
-                key={stage.step}
+                key={stage.title}
                 type="button"
                 className={`his-flow-node${stage.count > 0 ? " has-work" : ""}`}
                 disabled={!canOpen}
                 onClick={() => canOpen && onNavigate(stage.page)}
               >
                 <div className="his-flow-node-top">
-                  <span className="his-flow-icon">{stage.icon}</span>
-                  <span className="his-flow-step">{stage.step}</span>
+                  <span className="his-flow-stage-label">{stage.title}</span>
+                  <span className="his-flow-dot" aria-hidden="true" />
                 </div>
-                <strong>{stage.title}</strong>
                 <div className="his-flow-metric">
                   <b>{stage.count}</b>
                   <small>{stage.unit}</small>
@@ -196,12 +174,11 @@ export default function WorkOverview({
       )}
 
       <section className="work-actions">
-        <h2>Tác vụ nhanh theo vai trò</h2>
+        <h2>Tác vụ nhanh</h2>
         <div>
-          {info.tasks.map(([key, label], i) => (
-            <button key={key} onClick={() => onNavigate(key)}>
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <strong>{label}</strong>
+          {info.tasks.map(([key, label]) => (
+            <button key={key} type="button" onClick={() => onNavigate(key)}>
+              <span>{label}</span>
               <ArrowRightOutlined />
             </button>
           ))}
@@ -224,24 +201,22 @@ export default function WorkOverview({
               { title: "Phòng khám", dataIndex: "room" },
               {
                 title: "Chờ khám",
+                align: "right",
                 render: (_, r) => (
-                  <Tag color={r.waiting > 0 ? "gold" : "default"}>
-                    {r.waiting}
-                  </Tag>
+                  <span className="mono">{r.waiting}</span>
                 ),
               },
               {
                 title: "Đang phục vụ",
+                align: "right",
                 render: (_, r) => (
-                  <Tag color={r.active > 0 ? "blue" : "default"}>
-                    {r.active}
-                  </Tag>
+                  <span className="mono">{r.active}</span>
                 ),
               },
             ]}
           />
         </Card>
-        <Card title="Thao tác gần đây">
+        <Card title="Nhật ký thao tác gần đây">
           <div className="work-audit">
             {[...d.audit]
               .sort((a, b) => b.id - a.id)
@@ -261,6 +236,7 @@ export default function WorkOverview({
           </div>
         </Card>
       </div>
+
       <Card title="Người bệnh đang phục vụ" className="section">
         <Table
           rowKey="id"
@@ -273,8 +249,8 @@ export default function WorkOverview({
               render: (_, e) => (
                 <div>
                   <strong>{e.patientName}</strong>
-                  <div className="sub">
-                    NB{String(e.patientId).padStart(5, "0")} · Đợt #{e.id}
+                  <div className="sub mono">
+                    NB{String(e.patientId).padStart(5, "0")} · #{e.id}
                   </div>
                 </div>
               ),
@@ -283,13 +259,14 @@ export default function WorkOverview({
             {
               title: "Trạng thái",
               render: (_, e) => (
-                <Tag color="blue">{labels[e.status] || e.status}</Tag>
+                <Tag>{labels[e.status] || e.status}</Tag>
               ),
             },
             {
               title: "",
+              align: "right",
               render: (_, e) => (
-                <Button type="primary" ghost onClick={() => onOpen(e.id)}>
+                <Button size="small" onClick={() => onOpen(e.id)}>
                   Mở hồ sơ
                 </Button>
               ),

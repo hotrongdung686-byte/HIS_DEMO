@@ -10,36 +10,42 @@ body,
   min-height: 100%;
   margin: 0;
   padding: 0;
+  max-width: 100%;
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   font-family: var(--font-sans);
   font-size: 14px;
+  font-weight: 400;
   line-height: 1.5;
   color: var(--text-primary);
   background-color: var(--bg-canvas);
-  background-image:
-    radial-gradient(620px circle at 6% 4%, var(--mesh-1), transparent 58%),
-    radial-gradient(680px circle at 94% 94%, var(--mesh-2), transparent 58%),
-    radial-gradient(520px circle at 84% 12%, var(--mesh-3), transparent 55%);
-  background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
+.mono,
 .tabular,
 .ant-statistic-content-value,
-.ant-table-cell,
 .kpi-value {
   font-variant-numeric: tabular-nums;
 }
 
+.mono {
+  font-family: var(--font-mono);
+}
+
 :focus-visible {
-  outline: 2px solid var(--brand-primary);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-/* Custom subtle scrollbars */
+/* Quiet scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -48,145 +54,246 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.32);
-  border-radius: 999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.54);
+  background: var(--border-strong);
+  border-radius: 4px;
 }
 
-/* Skip link */
+/* Accessibility skip link */
 .skip-link {
   position: fixed;
   top: -100px;
   left: 16px;
   z-index: 9999;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border-radius: var(--radius-control);
-  background: var(--brand-gradient);
-  color: #fff;
-  font-weight: 600;
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  font-weight: 500;
   text-decoration: none;
-  transition: top var(--ease);
 }
 .skip-link:focus {
   top: 12px;
 }
 
-/* Ant Design Clinical Glass Refinements */
+/* Ant Design disciplined overrides — zero gradients, zero glows */
 .ant-btn {
   border-radius: var(--radius-control);
   font-weight: 500;
-  transition: transform var(--ease), box-shadow var(--ease), background var(--ease), border-color var(--ease);
+  box-shadow: none !important;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
 }
 
-.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous) {
-  background: var(--brand-gradient);
-  border: none;
-  color: #fff;
-  box-shadow: var(--brand-glow);
+.ant-btn:active:not(:disabled) {
+  transform: scale(0.985);
 }
-.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):hover,
-.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):focus {
-  background: var(--brand-gradient);
-  filter: brightness(1.06);
-  transform: translateY(-1px);
-  box-shadow: 0 10px 26px -6px rgba(20, 184, 166, 0.5);
+
+.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):not(.ant-btn-background-ghost) {
+  background-color: var(--btn-primary-bg);
+  border-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  box-shadow: var(--inset-highlight) !important;
+}
+
+.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):not(.ant-btn-background-ghost):hover,
+.ant-btn-primary:not(:disabled):not(.ant-btn-dangerous):not(.ant-btn-background-ghost):focus {
+  background-color: var(--btn-primary-hover);
+  border-color: var(--btn-primary-hover);
+  color: var(--btn-primary-fg);
+}
+
+.ant-btn-default {
+  background-color: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ant-btn-default:hover:not(:disabled) {
+  background-color: var(--surface-subtle) !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text-primary) !important;
 }
 
 .ant-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .ant-card .ant-card-head {
-  border-bottom-color: var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
   min-height: 48px;
-  padding: 0 18px;
+  padding: 0 20px;
 }
 
 .ant-card .ant-card-head-title {
-  font-weight: 600;
+  font-weight: 500;
   font-size: 15px;
-  letter-spacing: -0.01em;
+  color: var(--text-primary);
 }
 
 .ant-card .ant-card-body {
-  padding: 18px;
+  padding: 20px;
 }
 
-/* Crisp clinical data tables */
+/* Tables — calm clinical ledger */
 .ant-table-wrapper .ant-table {
   background: transparent;
   font-size: 13.5px;
 }
+
 .ant-table-wrapper .ant-table-thead > tr > th {
   background: var(--surface-subtle);
   color: var(--text-secondary);
-  font-size: 11.5px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
   border-bottom: 1px solid var(--border);
-  padding: 10px 14px;
-}
-.ant-table-wrapper .ant-table-tbody > tr > td {
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.ant-table-wrapper .ant-table-tbody > tr:hover > td {
-  background: var(--surface-hover);
+  padding: 10px 16px;
 }
 
-/* Pill tags */
+.ant-table-wrapper .ant-table-thead > tr > th::before {
+  display: none !important;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr > td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.ant-table-wrapper .ant-table-tbody > tr:hover > td {
+  background: var(--surface-subtle);
+}
+
+/* Tags — crisp 6px radius, restrained semantics */
 .ant-tag {
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-xs);
   font-weight: 500;
   font-size: 12px;
-  padding: 1px 10px;
-  border-color: transparent;
+  padding: 2px 8px;
+  line-height: 1.4;
+  border: 1px solid var(--border-subtle);
 }
 
-/* Glass modals & drawers */
+/* Modals & Drawers */
 .ant-modal .ant-modal-content {
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-panel);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-float);
 }
+
 .ant-modal .ant-modal-header {
   background: transparent;
   border-bottom: 1px solid var(--border-subtle);
   padding-bottom: 12px;
   margin-bottom: 16px;
 }
+
 .ant-drawer .ant-drawer-content {
-  background: var(--surface);
-}
-.ant-drawer .ant-drawer-header {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
 }
 
-/* Theme toggle button */
+.ant-drawer .ant-drawer-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Full-width form inputs inside grids so controls match their column frame */
+.ant-form-item .ant-input-number,
+.ant-form-item .ant-picker,
+.cash-tender .ant-input-number {
+  width: 100%;
+}
+
+.ant-form-item-control-input-content > .ant-select {
+  width: 100%;
+}
+
+/* Responsive Card Headers, Tables & Modals on Tablet/Mobile */
+@media (max-width: 768px) {
+  .ant-card .ant-card-head {
+    padding: 12px 16px;
+    min-height: auto;
+  }
+  .ant-card .ant-card-head-wrapper {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .ant-card .ant-card-head-title {
+    padding: 0;
+  }
+  .ant-card .ant-card-extra {
+    margin-inline-start: 0 !important;
+    padding: 0 !important;
+    width: 100%;
+  }
+  .ant-card .ant-card-extra .ant-space {
+    width: 100%;
+  }
+  .ant-card .ant-card-extra .ant-space-item {
+    flex: 1 1 140px;
+  }
+  .ant-card .ant-card-extra .ant-input-affix-wrapper,
+  .ant-card .ant-card-extra .ant-select {
+    width: 100% !important;
+  }
+  .ant-card .ant-card-body {
+    padding: 14px;
+  }
+  .ant-table-wrapper .ant-table-thead > tr > th {
+    padding: 8px 12px;
+  }
+  .ant-table-wrapper .ant-table-tbody > tr > td {
+    padding: 10px 12px;
+  }
+  .ant-modal {
+    max-width: calc(100vw - 24px) !important;
+    margin: 12px auto !important;
+  }
+  .patient-record .ant-drawer-body {
+    padding: 14px;
+  }
+}
+
 .theme-toggle {
+  width: 32px;
+  height: 32px;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  border-radius: var(--radius-pill) !important;
-  border: 1px solid var(--border) !important;
-  background: var(--glass-bg) !important;
-  color: var(--text-primary) !important;
-  height: 36px;
-  padding: 0 12px;
+  border-radius: var(--radius-control) !important;
+  color: var(--text-secondary) !important;
 }
+
 .theme-toggle:hover {
-  border-color: var(--brand-primary) !important;
-  color: var(--brand-primary) !important;
+  background: var(--surface-raised) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Subtle content enter animation */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.care-content > * {
+  animation: page-enter 260ms var(--ease) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

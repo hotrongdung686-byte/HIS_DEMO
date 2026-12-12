@@ -32,6 +32,7 @@ import {
   MedicineBoxOutlined,
 } from "@ant-design/icons";
 
+import { HisLogoMark } from "./ClinicalShell";
 import { api, useAuth, logoutSSO } from "./api";
 import { money, labels } from "./types";
 import HisAssistant from "./HisAssistant";
@@ -171,7 +172,9 @@ export default function PatientPortal() {
             setPage("home");
           }}
         >
-          ✚ HIS One <span>Cổng người bệnh</span>
+          <HisLogoMark />
+          <strong>HIS One</strong>
+          <span>Cổng người bệnh</span>
         </a>
         <div className="patient-account">
           <ThemeToggle />
@@ -183,7 +186,7 @@ export default function PatientPortal() {
               ?.charAt(0)}
           </span>
           <div>
-            <small>TÀI KHOẢN NGƯỜI BỆNH</small>
+            <small>Tài khoản người bệnh</small>
             <strong>{d?.patient.name || auth.username}</strong>
           </div>
         </div>
@@ -245,16 +248,13 @@ export default function PatientPortal() {
                 >
                   <div className="patient-welcome">
                     <div>
-                      <span className="patient-eyebrow">
-                        HIS · ĐỒNG HÀNH CÙNG SỨC KHỎE
-                      </span>
                       <Typography.Title level={1}>
-                        Xin chào, {d.patient.name}
+                        {d.patient.name}
                       </Typography.Title>
-                      <p>Hôm nay, bạn cần chúng tôi hỗ trợ điều gì?</p>
+                      <p>Hồ sơ sức khỏe cá nhân, lịch hẹn và chứng từ khám chữa bệnh</p>
                     </div>
                     <div className="patient-id">
-                      Mã người bệnh
+                      <span>Mã người bệnh</span>
                       <strong>NB{String(d.patient.id).padStart(5, "0")}</strong>
                     </div>
                   </div>
@@ -333,28 +333,23 @@ export default function PatientPortal() {
                 <div className="patient-journey" aria-label="Quy trình khám bệnh nhanh">
                   {[
                     {
-                      icon: <CalendarOutlined />,
-                      title: "1. Đặt lịch & Tiếp đón",
+                      title: "Đặt lịch & tiếp đón",
                       note: "Chọn phòng khám hoặc lấy số tại quầy",
                     },
                     {
-                      icon: <MedicineBoxOutlined />,
-                      title: "2. Bác sĩ thăm khám",
-                      note: "Khám lâm sàng, chỉ định xét nghiệm / CĐHA",
+                      title: "Bác sĩ thăm khám",
+                      note: "Khám lâm sàng, chỉ định xét nghiệm và CĐHA",
                     },
                     {
-                      icon: <ExperimentOutlined />,
-                      title: "3. Thực hiện & Viện phí",
+                      title: "Thực hiện & viện phí",
                       note: "Thanh toán, lấy mẫu và trả kết quả tự động",
                     },
                     {
-                      icon: <SafetyCertificateOutlined />,
-                      title: "4. Nhận thuốc & Theo dõi",
+                      title: "Nhận thuốc & theo dõi",
                       note: "Xem đơn thuốc, chứng từ và lịch tái khám",
                     },
                   ].map((step) => (
                     <div className="patient-journey-step" key={step.title}>
-                      <span className="patient-journey-icon">{step.icon}</span>
                       <div>
                         <strong>{step.title}</strong>
                         <small>{step.note}</small>
@@ -368,28 +363,23 @@ export default function PatientPortal() {
                       label: "Lịch hẹn đang chờ",
                       value: d.appointments.filter((a) => a.status === "BOOKED")
                         .length,
-                      icon: <CalendarOutlined />,
                     },
                     {
                       label: "Đợt khám của tôi",
                       value: d.encounters.length,
-                      icon: <MedicineBoxOutlined />,
                     },
                     {
                       label: "Kết quả đã trả",
                       value: d.results.length,
-                      icon: <FileTextOutlined />,
                     },
                     {
                       label: "Tạm ứng còn dư",
                       value: money(
                         d.encounters.reduce((s, e) => s + e.depositBalance, 0),
                       ),
-                      icon: <WalletOutlined />,
                     },
                   ].map((stat) => (
                     <div className="patient-summary-item" key={stat.label}>
-                      <span className="patient-summary-icon">{stat.icon}</span>
                       <div>
                         <small>{stat.label}</small>
                         <strong>{stat.value}</strong>

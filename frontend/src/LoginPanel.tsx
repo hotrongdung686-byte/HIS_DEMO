@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ThemeToggle } from "./ThemeProvider";
-import { App, Button, Form, Input, Select, Alert } from "antd";
+import { App, Button, Form, Input, Select } from "antd";
 import {
   ArrowRightOutlined,
   UserOutlined,
@@ -11,9 +11,9 @@ import {
   SafetyCertificateOutlined,
   AppstoreOutlined,
   HeartOutlined,
-  CheckCircleOutlined,
 } from "@ant-design/icons";
 import { api, useAuth, loginSSO } from "./api";
+import { HisLogoMark } from "./ClinicalShell";
 import {
   defaultWorkspace,
   navigate,
@@ -78,61 +78,122 @@ export default function LoginPanel() {
     {
       key: "patient",
       label: "Người bệnh",
-      note: "Lịch khám & hồ sơ cá nhân",
+      note: "Lịch khám & hồ sơ",
       icon: <UserOutlined />,
     },
   ];
+
+  const activeRole = roles.find((r) => r.key === role);
 
   return (
     <div className="care-login">
       <header>
         <div className="care-brand">
-          <span>✚</span>
-          <strong>
-            HIS<span>One</span>
-          </strong>
+          <HisLogoMark />
+          <strong>HIS One</strong>
         </div>
-        <span>Hệ thống quản lý bệnh viện · Clinical Glass Workspace</span>
+        <span className="login-header-meta">Hệ thống quản lý bệnh viện</span>
         <ThemeToggle />
       </header>
+
       <main>
         <section className="login-role-section">
-          <span className="care-overline">KHÔNG GIAN LÀM VIỆC</span>
-          <h1>
-            Công việc rõ ràng.
-            <br />
-            Chăm sóc liền mạch.
-          </h1>
-          <p>
-            Một hồ sơ y tế xuyên suốt từ tiếp đón, khám ngoại trú, cận lâm sàng,
-            điều trị nội trú đến viện phí và cấp phát thuốc.
-          </p>
-          <div className="login-highlights">
-            <span className="login-highlight-pill">
-              <CheckCircleOutlined /> Phân quyền 8 vai trò
-            </span>
-            <span className="login-highlight-pill">
-              <CheckCircleOutlined /> Đồng bộ SSE realtime
-            </span>
-            <span className="login-highlight-pill">
-              <CheckCircleOutlined /> Đối soát MoMo & VNPay
-            </span>
+          <div className="login-hero-copy">
+            <h1>Hồ sơ bệnh án thống nhất cho toàn bệnh viện</h1>
+            <p>
+              Tiếp đón, khám ngoại trú, cận lâm sàng, nội trú, dược và viện phí
+              vận hành đồng bộ trên một hồ sơ lâm sàng duy nhất.
+            </p>
           </div>
-          <div className="login-stats-strip">
-            <div className="login-stat">
-              <strong>8 vai trò</strong>
-              <span>Không gian chuyên biệt</span>
+
+          {/* Craft Moment: Clinical Dossier & Vitals Telemetry Card */}
+          <div
+            className="clinical-dossier-preview"
+            aria-label="Mô phỏng phiếu theo dõi lâm sàng"
+          >
+            <div className="dossier-head">
+              <div className="dossier-patient">
+                <span className="dossier-code">NB00142</span>
+                <div>
+                  <div className="dossier-name">Trần Minh Khoa</div>
+                  <div className="dossier-room">Nội tổng hợp · BHYT 80%</div>
+                </div>
+              </div>
+              <span className="dossier-status">Đang theo dõi</span>
             </div>
-            <div className="login-stat">
-              <strong>100%</strong>
-              <span>Hồ sơ & chứng từ số hoá</span>
+
+            <div className="dossier-ecg-stage">
+              <div className="dossier-ecg-head">
+                <span>Lead II · Nhịp xoang đều</span>
+                <span>25 mm/s · 10 mm/mV</span>
+              </div>
+              <svg
+                className="dossier-ecg-svg"
+                viewBox="0 0 560 56"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M0 32 L48 32 L56 28 L64 32 L82 32 L87 36 L94 8 L101 46 L108 32 L124 32 L134 24 L146 32 L192 32 L200 28 L208 32 L226 32 L231 36 L238 8 L245 46 L252 32 L268 32 L278 24 L290 32 L336 32 L344 28 L352 32 L370 32 L375 36 L382 8 L389 46 L396 32 L412 32 L422 24 L434 32 L480 32 L488 28 L496 32 L514 32 L519 36 L526 8 L533 46 L540 32 L560 32"
+                  fill="none"
+                  stroke="var(--clinical-teal)"
+                  strokeWidth="1.85"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </div>
-            <div className="login-stat">
-              <strong>24/7</strong>
-              <span>Giám sát & cảnh báo live</span>
+
+            <div className="dossier-vitals-row">
+              <div className="dossier-vital">
+                <span>Huyết áp</span>
+                <strong>118/76</strong>
+                <small>mmHg</small>
+              </div>
+              <div className="dossier-vital">
+                <span>Nhịp tim</span>
+                <strong>72</strong>
+                <small>lần/phút</small>
+              </div>
+              <div className="dossier-vital">
+                <span>SpO₂</span>
+                <strong>99%</strong>
+                <small>Khí phòng</small>
+              </div>
+              <div className="dossier-vital">
+                <span>Nhiệt độ</span>
+                <strong>36.7</strong>
+                <small>°C</small>
+              </div>
+            </div>
+
+            <div className="dossier-timeline">
+              <div className="dossier-timeline-steps">
+                <span className="dossier-step done">
+                  <i /> Tiếp nhận
+                </span>
+                <span className="dossier-step done">
+                  <i /> Khám lâm sàng
+                </span>
+                <span className="dossier-step done">
+                  <i /> Cận lâm sàng
+                </span>
+                <span className="dossier-step">
+                  <i /> Quyết toán
+                </span>
+              </div>
+              <span className="mono">Đợt #1042</span>
             </div>
           </div>
-          <div className="login-role-grid">
+        </section>
+
+        <section className="login-form-section">
+          <div className="login-form-head">
+            <h2>Đăng nhập {activeRole ? `· ${activeRole.label}` : ""}</h2>
+            <p>Chọn vai trò làm việc và xác thực tài khoản</p>
+          </div>
+
+          <div className="login-role-grid" role="group" aria-label="Chọn vai trò">
             {roles.map((r) => (
               <button
                 key={r.key}
@@ -153,19 +214,13 @@ export default function LoginPanel() {
               </button>
             ))}
           </div>
-        </section>
-        <section className="login-form-section">
-          <div className="login-selected-icon">
-            {roles.find((r) => r.key === role)?.icon}
-          </div>
-          <span className="care-overline">
-            {roles.find((r) => r.key === role)?.label}
-          </span>
-          <h2>Đăng nhập HIS</h2>
-          <p>Tiếp tục công việc trong không gian của bạn.</p>
+
+          <div className="login-divider" />
+
           <Form
             form={form}
             layout="vertical"
+            requiredMark={false}
             initialValues={{
               username: initial,
               password: import.meta.env.DEV ? "Demo@123" : "",
@@ -225,28 +280,32 @@ export default function LoginPanel() {
               size="large"
               loading={busy}
             >
-              Vào không gian làm việc →
+              Vào không gian làm việc
             </Button>
           </Form>
+
           <Button
             className="login-sso"
             block
             onClick={() => loginSSO().catch((e) => message.error(e.message))}
           >
-            Đăng nhập tài khoản bệnh viện (SSO) <ArrowRightOutlined />
+            Đăng nhập bằng SSO bệnh viện <ArrowRightOutlined />
           </Button>
+
           {import.meta.env.DEV && (
-            <Alert
-              showIcon
-              type="info"
-              message="Tài khoản thực hành (chế độ phát triển)"
-              description="Mật khẩu Demo@123. Dữ liệu dùng cho đồ án, không phải hồ sơ điều trị thực tế."
-            />
+            <div className="login-dev-note">
+              Môi trường thực hành · Mật khẩu mặc định <code>Demo@123</code>. Dữ
+              liệu mô phỏng cho đồ án, không dùng cho điều trị thực tế.
+            </div>
           )}
         </section>
       </main>
+
       <footer>
-        Một hồ sơ xuyên suốt · Tiếp đón — Khám bệnh — Điều trị — Viện phí
+        <span>HIS One · Hồ sơ bệnh án điện tử</span>
+        <span className="mono">
+          Tiếp đón · Khám bệnh · Cận lâm sàng · Nội trú · Dược · Viện phí
+        </span>
       </footer>
     </div>
   );

@@ -27,6 +27,19 @@ import {
 
 type Nav = { key: string; label: string; icon: ReactNode };
 
+export function HisLogoMark() {
+  return (
+    <span className="care-brand-mark" aria-hidden="true">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path
+          d="M5.75 1.5h2.5v4.25h4.25v2.5H8.25v4.25h-2.5V8.25H1.5v-2.5h4.25V1.5Z"
+          fill="currentColor"
+        />
+      </svg>
+    </span>
+  );
+}
+
 export default function ClinicalShell({
   workspace,
   page,
@@ -157,17 +170,23 @@ export default function ClinicalShell({
           }}
           className="care-brand"
         >
-          <span>✚</span>
-          <strong>
-            HIS<span>One</span>
-          </strong>
+          <HisLogoMark />
+          <strong>HIS One</strong>
         </a>
         {!isMobile && (
-          <Tooltip title={collapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"}>
+          <Tooltip
+            title={
+              collapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"
+            }
+          >
             <button
               type="button"
               className="care-collapse-btn"
-              aria-label={collapsed ? "Mở rộng thanh điều hướng" : "Thu gọn thanh điều hướng"}
+              aria-label={
+                collapsed
+                  ? "Mở rộng thanh điều hướng"
+                  : "Thu gọn thanh điều hướng"
+              }
               onClick={() => setCollapsed((v) => !v)}
             >
               {collapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
@@ -177,7 +196,7 @@ export default function ClinicalShell({
       </div>
 
       <div className="hospital">
-        <span>KHÔNG GIAN LÀM VIỆC</span>
+        <span>Không gian làm việc</span>
         <strong>{workspaces[workspace].title}</strong>
         {isAdmin && (
           <Select
@@ -197,19 +216,19 @@ export default function ClinicalShell({
       <div className="care-nav-scroll">
         {clinicalItems.length > 0 && (
           <>
-            <div className="care-nav-label">Khám & Điều trị</div>
+            <div className="care-nav-label">Khám & điều trị</div>
             {renderMenu(clinicalItems)}
           </>
         )}
         {financePharmacyItems.length > 0 && (
           <>
-            <div className="care-nav-label">Viện phí, Dược & Hỗ trợ</div>
+            <div className="care-nav-label">Viện phí, dược & hỗ trợ</div>
             {renderMenu(financePharmacyItems)}
           </>
         )}
         {adminItems.length > 0 && (
           <>
-            <div className="care-nav-label">Quản trị & Hệ thống</div>
+            <div className="care-nav-label">Quản trị & hệ thống</div>
             {renderMenu(adminItems)}
           </>
         )}
@@ -222,19 +241,19 @@ export default function ClinicalShell({
             offline
               ? "Mất kết nối máy chủ"
               : loading
-                ? "Đang cập nhật…"
-                : "Đã đồng bộ dữ liệu"
+                ? "Đang đồng bộ"
+                : "Kết nối trực tuyến"
           }
         >
           <span className="care-connection-text">
             {offline
               ? "Mất kết nối máy chủ"
               : loading
-                ? "Đang cập nhật…"
-                : "Đã đồng bộ dữ liệu"}
+                ? "Đang đồng bộ"
+                : "Đã đồng bộ"}
           </span>
         </span>
-        <small>HIS One · Clinical Glass</small>
+        <small>HIS One · v1.0</small>
       </div>
     </>
   );
@@ -251,11 +270,18 @@ export default function ClinicalShell({
         open={mobileNav}
         onClose={() => setMobileNav(false)}
         placement="left"
-        width={285}
+        width={276}
         title="Điều hướng"
         closable={{ "aria-label": "Đóng điều hướng" }}
         className="care-mobile-nav"
-        styles={{ body: { padding: 14, display: "flex", flexDirection: "column", gap: 10 } }}
+        styles={{
+          body: {
+            padding: 16,
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+          },
+        }}
       >
         {navigation(true)}
       </Drawer>
@@ -270,7 +296,13 @@ export default function ClinicalShell({
               onClick={() => setMobileNav(true)}
             />
             <span>
-              {workspaces[workspace].title.replace("Không gian ", "")}
+              {(() => {
+                const raw = workspaces[workspace].title.replace(
+                  /^Không gian\s+/i,
+                  "",
+                );
+                return raw.charAt(0).toUpperCase() + raw.slice(1);
+              })()}
             </span>
             <span className="care-header-separator">/</span>
             <strong>{nav.find((n) => n.key === page)?.label}</strong>
@@ -297,7 +329,7 @@ export default function ClinicalShell({
               prefix={<SearchOutlined />}
               suffix={<kbd>Ctrl K</kbd>}
               aria-label="Tìm chức năng hoặc người bệnh"
-              placeholder="Tìm nhanh người bệnh, chức năng…"
+              placeholder="Tìm kiếm"
             />
           </AutoComplete>
 

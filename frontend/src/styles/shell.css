@@ -1,55 +1,43 @@
-/* Clinical Glass Application Shell */
+/* Architectural Docked Shell — Deep Moss Rail + Warm Cream Canvas */
 .care-app {
   display: flex;
   min-height: 100vh;
   width: 100%;
-  position: relative;
+  background: var(--bg-canvas);
 }
 
-/* Floating Glass Sidebar */
+/* Deep Velvety Moss Sidebar */
 .care-sidebar {
   position: sticky;
-  top: 12px;
-  height: calc(100vh - 24px);
+  top: 0;
+  height: 100vh;
   width: var(--sidebar-w);
   flex: 0 0 var(--sidebar-w);
-  margin: 12px 0 12px 12px;
-  padding: 14px 12px;
-  border-radius: var(--radius-lg);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card), 0 0 0 1px var(--glass-ring);
+  padding: 16px 12px;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--sidebar-border);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
   overflow: hidden;
-  transition: width var(--ease), flex-basis var(--ease), padding var(--ease);
   z-index: 30;
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .care-sidebar,
-  .care-topbar,
-  .glass-card {
-    background: var(--surface);
-  }
+  color: var(--sidebar-text);
 }
 
 .care-app.is-collapsed .care-sidebar {
   width: var(--sidebar-collapsed-w);
   flex: 0 0 var(--sidebar-collapsed-w);
-  padding: 14px 8px;
+  padding: 16px 8px;
 }
 
-/* Brand Header */
+/* Brand Row */
 .care-brand-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 2px 4px;
+  height: 36px;
+  padding: 0 4px;
 }
 
 .care-brand {
@@ -61,50 +49,59 @@
   min-width: 0;
 }
 
-.care-brand > span:first-child {
-  width: 36px;
-  height: 36px;
-  flex: 0 0 36px;
-  border-radius: 11px;
-  background: var(--brand-gradient);
-  color: #fff;
+.care-sidebar .care-brand,
+.care-mobile-nav .care-brand {
+  color: var(--sidebar-text);
+}
+
+.care-brand-mark {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: #faf7f2;
   display: grid;
   place-items: center;
-  font-size: 18px;
-  font-weight: 700;
-  box-shadow: var(--brand-glow);
+}
+
+.care-sidebar .care-brand-mark,
+.care-mobile-nav .care-brand-mark {
+  background: #2dd4bf;
+  color: #0b1c2e;
+}
+
+:root[data-theme="dark"] .care-brand-mark {
+  background: #2dd4bf;
+  color: #0a121d;
 }
 
 .care-brand strong {
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1;
   white-space: nowrap;
 }
 
-.care-brand strong span {
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  margin-left: 1px;
-}
-
 .care-collapse-btn {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  border: 1px solid var(--border-subtle);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
   background: transparent;
-  color: var(--text-secondary);
+  color: var(--sidebar-muted);
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background var(--ease), color var(--ease);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
 }
+
 .care-collapse-btn:hover {
-  background: var(--surface-hover);
-  color: var(--text-primary);
+  background: var(--sidebar-hover);
+  color: var(--sidebar-text);
 }
 
 .care-app.is-collapsed .care-brand strong,
@@ -116,57 +113,75 @@
 }
 
 .care-app.is-collapsed .care-brand-row {
-  flex-direction: column;
-  gap: 6px;
+  justify-content: center;
+  padding: 0;
 }
 
-/* Workspace Switcher Card */
+.care-app.is-collapsed .care-brand {
+  display: none;
+}
+
+/* Workspace Context Card inside Moss Sidebar */
 .hospital {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--brand-gradient-soft);
-  border: 1px solid var(--border-subtle);
+  padding: 12px;
+  border-radius: var(--radius-control);
+  background: var(--sidebar-surface);
+  border: 1px solid var(--sidebar-border);
   display: flex;
   flex-direction: column;
   gap: 4px;
 }
+
 .hospital > span {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--brand-primary);
-  text-transform: uppercase;
-}
-.hospital > strong {
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 400;
+  color: var(--sidebar-muted);
   line-height: 1.3;
 }
+
+.hospital > strong {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--sidebar-text);
+  line-height: 1.3;
+}
+
 .care-workspace-switch {
   margin-top: 6px;
   width: 100%;
 }
 
-/* Navigation Groups */
+.care-sidebar .care-workspace-switch .ant-select-selector {
+  background: rgba(15, 26, 21, 0.35) !important;
+  border-color: var(--sidebar-border) !important;
+  color: var(--sidebar-text) !important;
+}
+
+.care-sidebar .care-workspace-switch .ant-select-arrow {
+  color: var(--sidebar-muted) !important;
+}
+
+/* Sidebar Navigation */
 .care-nav-scroll {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
   min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
-  padding-right: 2px;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 8px;
 }
 
 .care-nav-label {
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--text-faint);
-  padding: 10px 10px 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--sidebar-muted);
+  padding: 20px 12px 6px;
+  line-height: 16px;
+}
+
+.care-nav-label:first-child {
+  padding-top: 8px;
 }
 
 .care-sidebar .ant-menu,
@@ -177,40 +192,79 @@
 
 .care-sidebar .ant-menu-item,
 .care-mobile-nav .ant-menu-item {
-  height: 38px !important;
-  line-height: 38px !important;
+  height: 36px !important;
+  line-height: 36px !important;
   margin: 2px 0 !important;
-  border-radius: 10px !important;
-  color: var(--text-secondary) !important;
-  font-weight: 500;
-  transition: background var(--ease), color var(--ease), box-shadow var(--ease);
+  padding-inline: 10px !important;
+  border-radius: var(--radius-control) !important;
+  color: var(--sidebar-secondary) !important;
+  font-size: 13.5px;
+  font-weight: 400;
+  border: 1px solid transparent;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.care-sidebar .ant-menu-item .anticon,
+.care-mobile-nav .ant-menu-item .anticon {
+  width: 18px;
+  font-size: 15px !important;
+  color: var(--sidebar-muted);
+  margin-inline-end: 10px !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .care-sidebar .ant-menu-item:hover,
 .care-mobile-nav .ant-menu-item:hover {
-  background: var(--surface-hover) !important;
-  color: var(--text-primary) !important;
+  background: var(--sidebar-hover) !important;
+  color: var(--sidebar-text) !important;
 }
 
+.care-sidebar .ant-menu-item:hover .anticon,
+.care-mobile-nav .ant-menu-item:hover .anticon {
+  color: var(--sidebar-text) !important;
+}
+
+/* Warm Cream Active Pill on Deep Moss Sidebar */
 .care-sidebar .ant-menu-item-selected,
 .care-mobile-nav .ant-menu-item-selected {
-  background: var(--brand-gradient) !important;
-  color: #ffffff !important;
-  font-weight: 600;
-  box-shadow: var(--brand-glow);
+  background: var(--sidebar-active-bg) !important;
+  color: var(--sidebar-active-fg) !important;
+  font-weight: 500;
+  box-shadow: var(--inset-highlight);
 }
 
 .care-sidebar .ant-menu-item-selected .anticon,
 .care-mobile-nav .ant-menu-item-selected .anticon {
-  color: #ffffff !important;
+  color: var(--accent) !important;
+}
+
+.care-mobile-nav .ant-drawer-content,
+.care-mobile-nav .ant-drawer-header {
+  background: var(--bg-sidebar) !important;
+  color: var(--sidebar-text) !important;
+  border-bottom-color: var(--sidebar-border) !important;
+}
+
+.care-mobile-nav .ant-drawer-title,
+.care-mobile-nav .ant-drawer-close {
+  color: var(--sidebar-text) !important;
 }
 
 .care-app.is-collapsed .care-sidebar .ant-menu-item {
-  padding: 0 !important;
+  padding-inline: 0 !important;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+
+.care-app.is-collapsed .care-sidebar .ant-menu-item .anticon {
+  margin-inline-end: 0 !important;
+}
+
 .care-app.is-collapsed .care-sidebar .ant-menu-title-content {
   display: none;
 }
@@ -218,8 +272,8 @@
 /* Sidebar Footer */
 .care-nav-bottom {
   margin-top: auto;
-  padding: 10px 10px 4px;
-  border-top: 1px solid var(--border-subtle);
+  padding: 12px 10px 0;
+  border-top: 1px solid var(--sidebar-border);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -230,36 +284,31 @@
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  font-weight: 500;
-  color: var(--status-success);
-}
-.care-connection::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  flex: 0 0 8px;
-  border-radius: 999px;
-  background: var(--status-success);
-  box-shadow: 0 0 0 3px var(--status-success-bg);
-  animation: pulse-dot 2.2s ease-in-out infinite;
-}
-.care-connection.offline {
-  color: var(--status-danger);
-}
-.care-connection.offline::before {
-  background: var(--status-danger);
-  box-shadow: 0 0 0 3px var(--status-danger-bg);
-  animation: none;
+  font-weight: 400;
+  color: var(--sidebar-secondary);
 }
 
-@keyframes pulse-dot {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.18); opacity: 0.72; }
+.care-connection::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 6px;
+  border-radius: 50%;
+  background: #2dd4bf;
+}
+
+.care-connection.offline {
+  color: #f3a6a6;
+}
+
+.care-connection.offline::before {
+  background: #e56b6f;
 }
 
 .care-nav-bottom small {
+  font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--text-faint);
+  color: var(--sidebar-muted);
 }
 
 /* Main Column */
@@ -268,28 +317,21 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  padding: 12px 16px 24px;
-  gap: 12px;
 }
 
-/* Sticky Glass Topbar */
+/* Warm Cream-Porcelain Topbar */
 .care-topbar {
   position: sticky;
-  top: 12px;
+  top: 0;
   z-index: 25;
-  min-height: var(--topbar-h);
-  padding: 10px 16px;
-  border-radius: var(--radius-card);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card), 0 0 0 1px var(--glass-ring);
+  height: var(--topbar-h);
+  padding: 0 32px;
+  background: var(--bg-topbar);
+  border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .care-header-title {
@@ -297,102 +339,118 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font-size: 14px;
-  color: var(--text-secondary);
+  font-size: 13.5px;
+  color: var(--text-muted);
 }
+
 .care-header-title strong {
   color: var(--text-primary);
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
 .care-header-separator {
-  color: var(--text-faint);
+  color: var(--border-strong);
 }
+
 .care-nav-toggle {
   display: none !important;
 }
 
-/* Centered Command Search */
+/* Command Search */
 .care-global-search {
-  width: min(420px, 34vw);
+  width: min(360px, 32vw);
   min-width: 200px;
 }
+
 .care-global-search .ant-input-affix-wrapper {
-  border-radius: var(--radius-pill);
+  height: 34px;
+  border-radius: var(--radius-control);
   background: var(--surface);
   border-color: var(--border);
-  padding-inline: 12px;
+  padding-inline: 10px;
 }
+
 .care-global-search kbd {
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-size: 11px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 6px;
+  font-weight: 500;
+  padding: 2px 5px;
+  border-radius: 4px;
   border: 1px solid var(--border);
   background: var(--surface-subtle);
   color: var(--text-muted);
+  line-height: 1;
 }
 
 .care-header-tools {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
 }
 
-/* User Chip with Gradient Ring */
 .care-user-chip {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 3px 10px 3px 4px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
+  padding: 4px 10px 4px 6px;
+  margin-left: 4px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
+  background: var(--surface);
 }
 
 .care-user-avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  background: var(--brand-gradient);
-  color: #fff;
-  font-size: 12.5px;
-  font-weight: 700;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 0 2px var(--surface), 0 0 0 3.5px rgba(20, 184, 166, 0.35);
 }
 
 .care-user-name {
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
 
-/* Open Tabs Pill Strip */
+/* Open Tabs Bar */
 .care-open-tabs {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
-  padding: 0 2px;
+  padding: 6px 28px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-canvas);
+  overflow-x: auto;
 }
 
 .care-open-tab {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
+  gap: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid transparent;
+  color: var(--text-muted);
   font-size: 12.5px;
-  transition: all var(--ease);
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
+}
+
+.care-open-tab:hover {
+  background: var(--surface-raised);
+  color: var(--text-primary);
 }
 
 .care-open-tab button {
@@ -409,58 +467,116 @@
 
 .care-open-tab.active {
   background: var(--surface);
-  border-color: var(--brand-primary);
-  color: var(--brand-primary);
-  font-weight: 600;
-  box-shadow: var(--shadow-sm);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+  font-weight: 500;
 }
 
 .care-tab-close {
-  opacity: 0.6;
+  opacity: 0.55;
   font-size: 10px;
-  margin-left: 2px;
 }
+
 .care-tab-close:hover {
   opacity: 1;
 }
 
 .care-date {
   margin-left: auto;
+  font-family: var(--font-mono);
   font-size: 12px;
-  font-weight: 500;
   color: var(--text-muted);
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--glass-bg);
-  border: 1px solid var(--border-subtle);
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-/* Main Content Area */
+/* Main Content */
 .care-content {
-  flex: 1;
-  min-width: 0;
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 20px 28px 88px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 18px;
+  flex: 1;
 }
 
-/* Responsive */
-@media (max-width: 992px) {
+@media (max-width: 1280px) {
+  .care-sidebar {
+    width: 244px;
+    flex: 0 0 244px;
+  }
+  .care-topbar {
+    padding: 0 20px;
+  }
+  .care-open-tabs {
+    padding: 6px 20px;
+  }
+  .care-content {
+    padding: 18px 20px 84px;
+  }
+}
+
+@media (max-width: 1024px) {
   .care-sidebar {
     display: none;
   }
   .care-nav-toggle {
     display: inline-flex !important;
   }
-  .care-main-column {
-    padding: 8px 10px 20px;
+  .care-topbar {
+    height: auto;
+    min-height: var(--topbar-h);
+    padding: 10px 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .care-open-tabs {
+    padding: 6px 16px;
+  }
+  .care-content {
+    padding: 16px 16px 84px;
+    gap: 16px;
   }
   .care-global-search {
     width: 100%;
+    min-width: 0;
     order: 3;
+  }
+  .care-user-chip {
+    padding: 4px;
+    margin-left: 2px;
   }
   .care-user-name {
     display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .care-topbar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+  .care-header-title > span:not(.care-header-separator),
+  .care-header-separator {
+    display: none;
+  }
+  .care-global-search kbd {
+    display: none;
+  }
+  .care-header-tools {
+    gap: 2px;
+  }
+  .care-user-chip {
+    padding: 3px;
+    margin-left: 2px;
+  }
+  .care-open-tabs {
+    padding: 6px 12px;
+  }
+  .care-content {
+    padding: 14px 12px 80px;
+    gap: 14px;
   }
 }

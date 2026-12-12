@@ -1,55 +1,117 @@
-/* Reception Workstation & Intake Form */
-.desk-commandbar {
+/* Reception Workstation & Intake Form — Precision 6-Column Clinical Grid */
+.reception-desk {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 14px 18px;
-  border-radius: var(--radius-card);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card);
+  flex-direction: column;
+  gap: 16px;
 }
 
 .desk-heading {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.desk-heading h2.ant-typography {
+  margin: 2px 0 4px !important;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.desk-heading p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
 }
 
 .desk-eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-ink);
 }
 
 .desk-shift {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
-  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .desk-online {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 10px;
-  border-radius: var(--radius-pill);
-  background: var(--status-success-bg);
-  color: var(--status-success);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--status-success);
+}
+
+.desk-online::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--status-success);
+}
+
+.desk-commandbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.desk-commandbar > .ant-btn-primary {
+  margin-left: auto;
+}
+
+.desk-commandbar kbd,
+.cashier-toolbar kbd {
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid currentColor;
+  opacity: 0.65;
 }
 
 .desk-search,
 .desk-patient-search {
-  width: min(360px, 100%);
+  position: relative;
+  width: 100%;
+}
+
+.desk-search > .anticon-search {
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.desk-search .ant-select {
+  width: 100%;
+}
+
+.desk-search .ant-input-affix-wrapper {
+  width: 100%;
+  padding-left: 32px;
 }
 
 .desk-search-option {
@@ -57,7 +119,9 @@
   flex-direction: column;
   gap: 2px;
 }
+
 .desk-search-option small {
+  font-family: var(--font-mono);
   color: var(--text-muted);
   font-size: 11.5px;
 }
@@ -65,90 +129,290 @@
 .desk-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
+}
+
+/* Top Split: Primary Registration Card + Counter Queue Panel */
+.reference-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 292px;
+  gap: 16px;
+  align-items: start;
+}
+
+.reference-registration,
+.reference-counter,
+.intake-card,
+.desk-panel.desk-lists {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .reference-registration {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.reference-top {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  padding: 14px 16px;
-  border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
   box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 16px 20px;
+  align-items: start;
 }
 
 .reference-avatar {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--brand-gradient);
-  color: #fff;
+  grid-column: 1;
+  position: relative;
+  width: 76px;
+  height: 76px;
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
   display: grid;
   place-items: center;
-  font-size: 20px;
-  font-weight: 700;
-  box-shadow: var(--brand-glow);
+  font-size: 28px;
 }
 
-.reference-counter {
+.reference-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.reference-avatar > button {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  width: 28px !important;
+  height: 28px !important;
+  min-width: 28px !important;
+  padding: 0 !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+.reference-reason-fields {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.reference-reason-fields .ant-form-item {
+  margin-bottom: 0;
+}
+
+.reference-identification {
+  grid-column: 1 / -1;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reference-identification > label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-primary);
+  display: flex;
+  align-items: baseline;
   gap: 8px;
   flex-wrap: wrap;
 }
 
+.reference-identification > label i {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.reference-two-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.reference-two-fields > .ant-form-item {
+  grid-column: auto !important;
+  margin-bottom: 0;
+}
+
+.reference-subject-fields {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.reference-subject-fields > .ant-form-item {
+  grid-column: auto !important;
+  margin-bottom: 0;
+}
+
+.reference-checks {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+}
+
+.reference-checks > div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.reference-codes {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.reference-codes > .ant-form-item {
+  grid-column: auto !important;
+  margin-bottom: 0;
+}
+
+/* Counter Calling Card (Right Panel in Top Split) */
+.reference-counter {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.reference-counter > label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
 .reference-counter-select {
-  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reference-counter-select .ant-select,
+.reference-counter-select .ant-input {
+  width: 100%;
 }
 
 .reference-counter-actions {
   display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
+.reference-counter-actions .ant-btn {
+  width: 100%;
+}
+
+.reference-counter > small {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+/* Quick Intake Mode — Hide Advanced Fields & Keep Frame Balanced */
+.intake-quick .intake-advanced,
+.intake-quick .reference-two-fields,
+.intake-quick .reference-checks,
+.intake-quick .reference-codes,
+.intake-quick #intake-extra,
+.intake-quick .reference-beneficiaries,
+.intake-quick .intake-vitals,
+.intake-quick #intake-insurance.insurance-optional,
+.intake-quick .reference-inline-check {
+  display: none;
+}
+
+.intake-quick .reference-subject-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.intake-quick .reference-columns {
+  grid-template-columns: 1fr;
+}
+
+.intake-quick .reference-columns:has(#intake-insurance.insurance-needed) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Detailed Intake Cards (6-Column Precision Field Grid) */
 .reference-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   align-items: start;
+}
+
+#intake-extra {
+  grid-column: 1 / -1;
 }
 
 .intake-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 16px 18px;
-  box-shadow: var(--shadow-card);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
-.reference-fields,
-.reference-subject-fields,
-.reference-reason-fields,
-.reference-identification,
-.reference-codes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 12px;
+.intake-card > header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
-.reference-two-fields {
+.intake-card > header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.intake-card > header > span {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.reference-fields {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px 12px;
+  align-items: start;
+}
+
+.reference-fields .ant-form-item {
+  margin-bottom: 2px;
 }
 
 .reference-wide {
@@ -157,7 +421,7 @@
 
 .reference-warning {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--status-warning-bg);
   color: var(--status-warning);
   font-size: 12.5px;
@@ -165,112 +429,221 @@
 }
 
 .reference-birth {
+  grid-column: 1 / -1;
   display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.reference-year-only,
-.reference-inline-check,
-.reference-checks {
+.intake-quick .reference-birth {
+  grid-column: span 3;
+}
+
+.intake-full .intake-birthtime-field,
+.intake-full .intake-age-field {
+  grid-column: span 2 !important;
+}
+
+.reference-birth > label {
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.57;
+}
+
+.reference-birth > label em {
+  color: var(--status-danger);
+  font-style: normal;
+}
+
+.reference-birth .ant-form-item {
+  margin-bottom: 0;
+}
+
+.reference-year-only {
+  grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
 }
 
+.reference-year-only small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.reference-inline-check {
+  grid-column: span 3;
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  align-self: end;
+  padding-bottom: 4px;
+}
+
+.reference-benefit {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .reference-vitals {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px 10px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 14px;
+  align-items: end;
+}
+
+.reference-vitals > .ant-form-item {
+  grid-column: auto !important;
+  margin-bottom: 0;
 }
 
 .reference-pressure {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.reference-pressure > label {
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.reference-pressure > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   gap: 6px;
 }
 
+.reference-pressure .ant-form-item {
+  margin-bottom: 0;
+}
+
 .reference-called {
   padding: 8px 12px;
-  border-radius: 10px;
-  background: var(--brand-soft);
-  color: var(--brand-primary);
+  border-radius: var(--radius-control);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
 
 .intake-benefit,
 .desk-insurance-feedback {
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--surface-subtle);
   border: 1px solid var(--border-subtle);
   font-size: 12.5px;
 }
 
+/* Full-Width Docked Form Action Footer — Zero Overlap Over Form Controls */
 .desk-confirmbar {
-  position: sticky;
-  bottom: 12px;
-  z-index: 15;
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
-  padding: 12px 18px;
-  margin-right: 152px;
+  padding: 14px 20px;
   border-radius: var(--radius-card);
-  background: var(--glass-bg-strong);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-float);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
 }
+
 .desk-confirmbar > div {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
 }
-.desk-confirmbar strong {
-  margin-right: 6px;
+
+.desk-confirmbar > div > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
-@media (max-width: 960px) {
-  .desk-confirmbar {
-    margin-right: 0;
-  }
+
+.desk-confirmbar strong,
+.desk-confirmbar b {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.desk-confirmbar small {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.desk-form em,
+.desk-form i {
+  font-style: normal;
+  color: var(--text-muted);
 }
 
 .desk-confirm-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--brand-gradient);
-  color: #fff;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  color: var(--accent);
   display: grid;
   place-items: center;
+  flex-shrink: 0;
 }
 
 .desk-panel.desk-lists {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  padding: 16px 18px;
-  box-shadow: var(--shadow-card);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 .desk-list-tools {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 10px;
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
 
+.desk-list-tools .ant-input-affix-wrapper {
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+}
+
+.desk-list-tools .ant-select {
+  min-width: 180px;
+}
+
 .desk-patient-cell {
   display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.desk-patient-cell > div {
+  display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+}
+
+.desk-patient-cell small {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
 .desk-number {
@@ -278,12 +651,13 @@
   align-items: center;
   justify-content: center;
   min-width: 34px;
-  height: 26px;
+  height: 24px;
   padding: 0 8px;
-  border-radius: 8px;
-  background: var(--brand-soft);
-  color: var(--brand-primary);
-  font-weight: 700;
+  border-radius: var(--radius-xs);
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 
@@ -291,7 +665,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
 }
 
 .intake-ticket,
@@ -299,7 +673,7 @@
   padding: 16px;
   border-radius: var(--radius-card);
   background: var(--surface-subtle);
-  border: 1px dashed var(--brand-primary);
+  border: 1px dashed var(--border-strong);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -308,7 +682,7 @@
 .desk-ticket-details {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 14px;
+  gap: 6px 16px;
   font-size: 13px;
 }
 
@@ -317,30 +691,137 @@
   color: var(--text-muted);
 }
 
-.dob-input,
+.dob-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.dob-input > .ant-input {
+  flex: 0 0 54px;
+  width: 54px;
+  text-align: center;
+  padding-inline: 6px;
+}
+
+.dob-input > .birth-year-entry {
+  flex: 1 1 130px;
+  width: auto;
+  min-width: 0;
+}
+
 .birth-year-entry {
   display: flex;
   align-items: center;
   gap: 8px;
+  width: 100%;
 }
 
-@media (max-width: 1024px) {
-  .reference-columns {
-    grid-template-columns: 1fr;
-  }
+.birth-year-entry .ant-input {
+  flex: 1;
+  min-width: 84px;
+}
+
+.birth-year-entry .ant-checkbox-wrapper {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 1180px) {
   .reference-top {
     grid-template-columns: 1fr;
   }
+  .reference-counter-actions {
+    flex-direction: row;
+  }
+  .reference-columns,
+  .intake-quick .reference-columns:has(#intake-insurance.insurance-needed) {
+    grid-template-columns: 1fr;
+  }
+  .reference-subject-fields,
+  .intake-quick .reference-subject-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .reference-vitals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
+  .desk-commandbar kbd,
+  .cashier-toolbar kbd {
+    display: none;
+  }
+  .desk-heading h2.ant-typography {
+    font-size: 23px !important;
+  }
+  .reference-registration {
+    grid-template-columns: 1fr;
+    padding: 14px;
+    gap: 12px;
+  }
+  .reference-avatar {
+    width: 58px;
+    height: 58px;
+    font-size: 22px;
+  }
+  .reference-reason-fields {
+    grid-column: 1;
+  }
+  .reference-counter,
+  .intake-card,
+  .desk-panel.desk-lists {
+    padding: 14px;
+  }
   .reference-fields,
   .reference-subject-fields,
-  .reference-reason-fields,
-  .reference-identification,
+  .intake-quick .reference-subject-fields,
   .reference-codes,
   .reference-two-fields,
   .reference-vitals {
     grid-template-columns: 1fr;
+  }
+  .reference-fields > *,
+  .reference-reason-fields > *,
+  .intake-quick .reference-birth,
+  .intake-full .intake-birthtime-field,
+  .intake-full .intake-age-field {
+    grid-column: 1 / -1 !important;
+  }
+  .desk-commandbar {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .desk-commandbar > .ant-btn-primary {
+    margin-left: 0;
+    flex: 1 1 160px;
+  }
+  .desk-confirmbar {
+    padding: 12px 14px;
+    gap: 12px;
+  }
+  .desk-confirmbar .ant-space {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .desk-list-tools .ant-input-affix-wrapper,
+  .desk-list-tools .ant-select {
+    max-width: none;
+    min-width: 0;
+    width: 100%;
+  }
+  .reference-counter-actions {
+    flex-direction: column;
+  }
+  .dob-input {
+    flex-wrap: wrap;
+  }
+  .dob-input > .ant-input {
+    flex: 0 0 48px;
+    width: 48px;
+  }
+  .dob-input > .birth-year-entry {
+    flex: 1 1 140px;
   }
 }

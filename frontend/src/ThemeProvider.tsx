@@ -18,7 +18,7 @@ export function ThemeToggle() {
   return (
     <Button
       className="theme-toggle"
-      shape="circle"
+      type="text"
       onClick={toggle}
       aria-label={mode === "light" ? "Bật giao diện tối" : "Bật giao diện sáng"}
       title={
@@ -76,32 +76,36 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
         theme={{
           algorithm: dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
           token: {
-            colorPrimary: dark ? "#2dd4bf" : "#0d9488",
-            colorInfo: dark ? "#60a5fa" : "#3b82f6",
-            colorSuccess: dark ? "#34d399" : "#10b981",
-            colorWarning: dark ? "#fbbf24" : "#f59e0b",
-            colorError: dark ? "#f87171" : "#ef4444",
-            colorBgLayout: "transparent",
-            colorBgContainer: dark ? "#0f172a" : "#ffffff",
-            colorBgElevated: dark ? "#111827" : "#ffffff",
-            colorText: dark ? "#e6eaf2" : "#0f172a",
-            colorTextSecondary: dark ? "#94a3b8" : "#475569",
-            colorTextPlaceholder: dark ? "#64748b" : "#94a3b8",
-            colorBorder: dark ? "rgba(148,163,184,0.22)" : "#e2e8f0",
-            colorBorderSecondary: dark ? "rgba(148,163,184,0.12)" : "#eef2f6",
+            colorPrimary: dark ? "#5b9cf0" : "#1a5fb4",
+            colorInfo: dark ? "#5b9cf0" : "#1a5fb4",
+            colorSuccess: dark ? "#34d399" : "#0d7a64",
+            colorWarning: dark ? "#f5b041" : "#b45309",
+            colorError: dark ? "#f06565" : "#c42b2b",
+            colorBgLayout: dark ? "#0e1724" : "#f2f6fa",
+            colorBgContainer: dark ? "#152132" : "#ffffff",
+            colorBgElevated: dark ? "#1a293e" : "#ffffff",
+            colorText: dark ? "#eef3f9" : "#0f1e2e",
+            colorTextSecondary: dark ? "#9fb2c8" : "#465a70",
+            colorTextPlaceholder: dark ? "#7388a1" : "#7b8fa6",
+            colorBorder: dark
+              ? "rgba(238,243,249,0.13)"
+              : "rgba(16,36,59,0.14)",
+            colorBorderSecondary: dark
+              ? "rgba(238,243,249,0.08)"
+              : "rgba(16,36,59,0.08)",
             controlHeight: 36,
             fontSize: 14,
-            borderRadius: 10,
-            borderRadiusLG: 16,
-            borderRadiusSM: 8,
+            borderRadius: 8,
+            borderRadiusLG: 12,
+            borderRadiusSM: 6,
             boxShadow: dark
-              ? "0 2px 12px rgba(0, 0, 0, 0.35)"
-              : "0 1px 2px rgba(15, 23, 42, 0.04)",
+              ? "none"
+              : "0 1px 2px rgba(16, 36, 59, 0.05)",
             boxShadowSecondary: dark
-              ? "0 14px 36px rgba(0, 0, 0, 0.55)"
-              : "0 12px 32px -12px rgba(15, 23, 42, 0.14)",
+              ? "0 10px 28px rgba(0, 0, 0, 0.52)"
+              : "0 10px 28px rgba(16, 36, 59, 0.09)",
             fontFamily:
-              '"Inter Variable", "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif',
+              '"IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
           },
           components: {
             Layout: {
@@ -110,35 +114,38 @@ export default function ThemeProvider({ children }: { children: ReactNode }) {
               siderBg: "transparent",
             },
             Card: {
-              borderRadiusLG: 16,
+              borderRadiusLG: 12,
+              paddingLG: 20,
             },
             Table: {
-              borderRadius: 12,
-              headerBg: dark ? "rgba(30,41,59,0.55)" : "#f8fafc",
-              rowHoverBg: dark ? "rgba(51,65,85,0.45)" : "#f1f5f9",
+              borderRadius: 10,
+              headerBg: dark ? "#111c2b" : "#f5f8fc",
+              rowHoverBg: dark ? "#1b2b40" : "#f8fafd",
             },
             Menu: {
-              itemBorderRadius: 10,
-              itemHeight: 38,
+              itemBorderRadius: 8,
+              itemHeight: 36,
             },
             Button: {
-              borderRadius: 10,
+              borderRadius: 8,
               controlHeight: 36,
+              primaryShadow: "none",
+              defaultShadow: "none",
             },
             Input: {
-              borderRadius: 10,
+              borderRadius: 8,
               controlHeight: 36,
             },
             Select: {
-              borderRadius: 10,
+              borderRadius: 8,
               controlHeight: 36,
             },
             Modal: {
-              borderRadiusLG: 20,
+              borderRadiusLG: 16,
             },
             Tabs: {
-              itemSelectedColor: dark ? "#2dd4bf" : "#0d9488",
-              inkBarColor: dark ? "#2dd4bf" : "#0d9488",
+              itemSelectedColor: dark ? "#5b9cf0" : "#1a5fb4",
+              inkBarColor: dark ? "#5b9cf0" : "#1a5fb4",
             },
           },
         }}

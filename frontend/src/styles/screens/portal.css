@@ -1,182 +1,248 @@
-/* Patient Portal — Clinical Glass */
+/* Patient Portal — Calm Medical Stationery */
 .portal-shell {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background: var(--bg-canvas);
 }
 
 .portal-header {
   position: sticky;
   top: 0;
   z-index: 25;
+  height: 60px;
+  line-height: normal;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  flex-wrap: wrap;
-  padding: 12px 24px;
-  background: var(--glass-bg-strong);
-  backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-sm);
+  justify-content: flex-start;
+  gap: 16px;
+  padding: 0 32px;
+  background: var(--bg-topbar);
+  border-bottom: 1px solid var(--border);
 }
 
 .portal-brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 700;
-  font-size: 17px;
+  font-weight: 600;
+  font-size: 15px;
   color: var(--text-primary);
+  text-decoration: none;
+}
+
+.portal-brand span {
+  font-weight: 400;
+  color: var(--text-muted);
+  font-size: 13.5px;
 }
 
 .portal-subnav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
-.portal-context,
-.patient-account {
+.portal-context {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-muted);
 }
-.patient-account > div,
-.patient-id,
-.patient-summary-item > div,
-.patient-journey-step > div {
+
+.portal-context b {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.patient-account {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.patient-account > div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
 }
-.patient-account > div > span,
-.patient-id > span,
-.patient-summary-item > div > span {
+
+.patient-account > div small {
   font-size: 11px;
   color: var(--text-muted);
 }
-.patient-summary-item > div > strong {
-  font-size: 20px;
-  font-weight: 700;
+
+.patient-account > div strong {
+  font-size: 13.5px;
+  font-weight: 500;
   color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-.patient-journey-step > div > span,
-.patient-journey-step > div > small {
-  font-size: 12.5px;
-  color: var(--text-secondary);
 }
 
 .portal-content {
   width: min(1160px, 100%);
   margin: 0 auto;
-  padding: 22px 20px 40px;
+  padding: 20px 32px 88px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .patient-dashboard {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
 }
 
 .patient-welcome {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
   flex-wrap: wrap;
-  padding: 24px 26px;
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(460px circle at 8% 12%, var(--mesh-1), transparent 60%),
-    radial-gradient(460px circle at 92% 88%, var(--mesh-2), transparent 60%),
-    var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card);
+  padding: 28px 28px;
+  border-radius: var(--radius-panel);
+  background: var(--moss-card-bg);
+  border: 1px solid var(--moss-card-bg);
+  box-shadow: var(--shadow-float);
+  color: var(--moss-card-fg);
 }
 
-.patient-eyebrow {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-primary);
+.patient-welcome h1.ant-typography {
+  margin: 0 !important;
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--moss-card-fg);
+}
+
+.patient-welcome p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--moss-card-muted);
+}
+
+.patient-id {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--moss-card-surface);
+  border: 1px solid rgba(247, 243, 235, 0.16);
+  font-size: 11.5px;
+  color: var(--moss-card-muted);
+}
+
+.patient-id strong {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--moss-card-fg);
 }
 
 .portal-next-visit {
-  padding: 16px 18px;
+  padding: 16px 20px;
   border-radius: var(--radius-card);
-  background: var(--brand-gradient-soft);
-  border: 1px solid rgba(20, 184, 166, 0.28);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
 }
 
 .patient-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
 .patient-summary-item {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 16px;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
   border-radius: var(--radius-card);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
-.patient-summary-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--brand-gradient);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 18px;
-  flex-shrink: 0;
-  box-shadow: var(--brand-glow);
+.patient-summary-item > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.patient-summary-item small {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.patient-summary-item strong {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
 }
 
 .patient-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
 .patient-tile {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 18px;
+  gap: 12px;
+  padding: 20px;
   border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-sm);
   text-align: left;
   cursor: pointer;
   color: var(--text-primary);
-  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
 }
 
 .patient-tile:hover {
-  transform: translateY(-2px);
-  border-color: var(--brand-primary);
-  box-shadow: var(--shadow-float);
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.patient-tile-art {
+  width: 20px;
+  height: 20px;
+  font-size: 16px;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+}
+
+.patient-tile:hover .patient-tile-art {
+  color: var(--accent);
+}
+
+.patient-tile-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
 }
 
 .patient-tile-copy {
@@ -184,59 +250,65 @@
   flex-direction: column;
   gap: 4px;
 }
+
 .patient-tile-copy strong {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--text-primary);
 }
-.patient-tile-copy span,
+
 .patient-tile-copy small {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-secondary);
 }
 
-.patient-tile-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--brand-primary);
+.patient-tile-arrow {
+  color: var(--text-muted);
+  transition: transform var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 
-.patient-tile-arrow {
-  transition: transform var(--ease);
-}
 .patient-tile:hover .patient-tile-arrow {
   transform: translateX(3px);
+  color: var(--text-primary);
 }
 
 .patient-journey {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
 }
 
 .patient-journey-step {
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  padding: 16px 20px;
+  border-right: 1px solid var(--border-subtle);
   display: flex;
-  align-items: flex-start;
-  gap: 10px;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.patient-journey-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  background: var(--brand-soft);
-  color: var(--brand-primary);
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
+.patient-journey-step:last-child {
+  border-right: none;
+}
+
+.patient-journey-step > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.patient-journey-step strong {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.patient-journey-step small {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  line-height: 1.45;
 }
 
 .portal-privacy-note {
@@ -244,4 +316,93 @@
   color: var(--text-muted);
   text-align: center;
   padding: 8px 0;
+}
+
+@media (max-width: 960px) {
+  .portal-header {
+    padding-inline: 16px;
+  }
+  .portal-content {
+    padding: 16px 16px 84px;
+    gap: 16px;
+  }
+  .patient-tiles,
+  .patient-summary,
+  .patient-journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .patient-journey-step {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .patient-journey-step:nth-child(2n) {
+    border-right: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-header {
+    height: 54px;
+    padding-inline: 12px;
+    gap: 8px;
+  }
+  .portal-brand > span:not(.care-brand-mark) {
+    display: none;
+  }
+  .patient-account {
+    gap: 8px;
+  }
+  .patient-account > div {
+    display: none;
+  }
+  .portal-content {
+    padding: 14px 12px 80px;
+    gap: 14px;
+  }
+  .portal-context {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    font-size: 12px;
+  }
+  .patient-welcome {
+    padding: 18px;
+    gap: 12px;
+  }
+  .patient-welcome h1.ant-typography {
+    font-size: 24px;
+  }
+  .patient-id {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .patient-tiles {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .patient-tile {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+  .patient-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .patient-summary-item {
+    padding: 14px;
+  }
+  .patient-summary-item strong {
+    font-size: 22px;
+  }
+  .patient-journey {
+    grid-template-columns: 1fr;
+  }
+  .patient-journey-step {
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 14px 16px;
+  }
+  .patient-journey-step:last-child {
+    border-bottom: none;
+  }
 }

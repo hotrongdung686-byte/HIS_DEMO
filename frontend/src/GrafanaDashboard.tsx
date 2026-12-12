@@ -1,16 +1,8 @@
 import { useTheme } from "./ThemeProvider";
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Button, Empty, Select, Spin, Tag, Tooltip } from "antd";
-import {
-  BarChartOutlined,
-  ExportOutlined,
-  ReloadOutlined,
-  CheckCircleOutlined,
-  WalletOutlined,
-  TeamOutlined,
-  ExperimentOutlined,
-} from "@ant-design/icons";
+import { Button, Select, Spin, Tooltip } from "antd";
+import { ExportOutlined, ReloadOutlined } from "@ant-design/icons";
 import { api, useAuth } from "./api";
 import { money, type State } from "./types";
 
@@ -38,73 +30,231 @@ function LiveHisCharts({ data, range }: { data: State; range: string }) {
     (r) => r.amount > 0 && inRange(r.createdAt, range),
   );
 
-  // 1. Visits by room
+  // 1. Visits by room (sorted for ranked breakdown)
   const rooms = ["Nội tổng hợp", "Ngoại tổng hợp", "Nhi"];
-  const roomStats = rooms.map((room) => {
-    const list = encounters.filter((e) => e.room === room);
-    return {
-      room,
-      total: list.length,
-      waiting: list.filter((e) => e.status === "WAITING").length,
-      active: list.filter((e) => !e.closed && e.status !== "WAITING").length,
-      closed: list.filter((e) => e.closed).length,
-    };
-  });
+  const roomStats = rooms
+    .map((room) => {
+      const list = encounters.filter((e) => e.room === room);
+      return {
+        room,
+        total: list.length,
+        waiting: list.filter((e) => e.status === "WAITING").length,
+        active: list.filter((e) => !e.closed && e.status !== "WAITING").length,
+        closed: list.filter((e) => e.closed).length,
+      };
+    })
+    .sort((a, b) => b.total - a.total);
   const maxRoom = Math.max(1, ...roomStats.map((r) => r.total));
 
   // 2. Revenue by payment method
   const methods = [
-    { key: "CASH", label: "Tiền mặt", color: "#2563eb" },
-    { key: "BANK", label: "Chuyển khoản", color: "#0d9488" },
-    { key: "VNPAY", label: "VNPay", color: "#7c3aed" },
-    { key: "MOMO", label: "MoMo", color: "#db2777" },
+    { key: "CASH", label: "Tiền mặt" },
+    { key: "BANK", label: "Chuyển khoản" },
+    { key: "VNPAY", label: "VNPay" },
+    { key: "MOMO", label: "MoMo" },
   ];
-  const methodStats = methods.map((m) => ({
-    ...m,
-    amount: receipts
-      .filter((r) => (r.method || "").toUpperCase() === m.key)
-      .reduce((s, r) => s + r.amount, 0),
-  }));
+  const methodStats = methods
+    .map((m) => ({
+      ...m,
+      amount: receipts
+        .filter((r) => (r.method || "").toUpperCase() === m.key)
+        .reduce((s, r) => s + r.amount, 0),
+    }))
+    .sort((a, b) => b.amount - a.amount);
   const totalRevenue = methodStats.reduce((s, m) => s + m.amount, 0);
   const maxMethod = Math.max(1, ...methodStats.map((m) => m.amount));
 
-  // 3. Clinical orders completion donut
+  // 3. Clinical funnel data for the 2/3 Hero Visualization
   const completedOrders = orders.filter((o) => o.status === "COMPLETED").length;
-  const processingOrders = orders.filter((o) =>
-    ["SAMPLE_COLLECTED", "PROCESSING"].includes(o.status),
-  ).length;
-  const orderedOrders = orders.filter((o) => o.status === "ORDERED").length;
-  const totalOrders = orders.length;
-  const completedPct = totalOrders
-    ? Math.round((completedOrders / totalOrders) * 100)
-    : 0;
-  const processingPct = totalOrders
-    ? Math.round((processingOrders / totalOrders) * 100)
-    : 0;
-
-  // 4. Payer & care-type split
   const bhytCount = encounters.filter((e) => e.payer === "BHYT").length;
-  const selfCount = encounters.length - bhytCount;
-  const inpatientCount = encounters.filter((e) => !!e.bed).length;
-  const outpatientCount = encounters.length - inpatientCount;
+  const paidOrders = orders.filter((o) => !!o.receiptId).length;
+  const dispensedRx = data.prescriptions.filter(
+    (p) => encounterIds.has(p.encounterId) && p.status === "DISPENSED",
+  ).length;
+
+  const series = [
+    { label: "Tiếp nhận", value: encounters.length, secondary: bhytCount },
+    {
+      label: "Đang khám",
+      value: encounters.filter((e) => !e.closed).length,
+      secondary: encounters.filter((e) => !!e.bed).length,
+    },
+    { label: "Chỉ định CLS", value: orders.length, secondary: completedOrders },
+    { label: "Đã thu phí", value: paidOrders, secondary: receipts.length },
+    {
+      label: "Cấp thuốc",
+      value: data.prescriptions.filter((p) => encounterIds.has(p.encounterId))
+        .length,
+      secondary: dispensedRx,
+    },
+    {
+      label: "Hoàn tất",
+      value: encounters.filter((e) => e.closed).length,
+      secondary: encounters.filter((e) => e.archived).length,
+    },
+  ];
+
+  const maxY = Math.max(4, ...series.map((s) => Math.max(s.value, s.secondary)));
+  const chartW = 640;
+  const chartH = 220;
+  const padL = 36;
+  const padR = 20;
+  const padT = 18;
+  const padB = 30;
+  const plotW = chartW - padL - padR;
+  const plotH = chartH - padT - padB;
+  const stepX = plotW / (series.length - 1);
+
+  const pts = series.map((s, i) => ({
+    x: padL + i * stepX,
+    y: padT + plotH - (s.value / maxY) * plotH,
+    y2: padT + plotH - (s.secondary / maxY) * plotH,
+    ...s,
+  }));
+
+  const smoothPath = (points: { x: number; y: number }[]) =>
+    points.reduce((acc, p, i, arr) => {
+      if (i === 0) return `M ${p.x} ${p.y}`;
+      const prev = arr[i - 1];
+      const cx = (prev.x + p.x) / 2;
+      return `${acc} C ${cx} ${prev.y}, ${cx} ${p.y}, ${p.x} ${p.y}`;
+    }, "");
+
+  const leadLine = smoothPath(pts);
+  const leadArea = `${leadLine} L ${pts[pts.length - 1].x} ${padT + plotH} L ${pts[0].x} ${padT + plotH} Z`;
+  const gridTicks = [0, 0.25, 0.5, 0.75, 1];
 
   return (
-    <div className="live-charts-grid">
-      <div className="live-chart-card">
-        <div className="live-chart-head">
-          <span>
-            <TeamOutlined /> Lượt khám theo phòng / khoa
-          </span>
-          <strong>{encounters.length} lượt</strong>
+    <div className="analytics-asymmetric">
+      {/* Left 2/3 — Dominant Bespoke Clinical Operations Chart */}
+      <div className="hero-chart-panel">
+        <div className="hero-chart-header">
+          <div>
+            <div className="hero-chart-title">
+              Thực thu viện phí & lưu lượng xử lý
+            </div>
+            <div className="hero-chart-figure">{money(totalRevenue)}</div>
+            <div className="hero-chart-sub">
+              {encounters.length} đợt khám · {completedOrders}/{orders.length}{" "}
+              dịch vụ hoàn tất · {bhytCount} lượt BHYT
+            </div>
+          </div>
+          <div className="hero-chart-legend">
+            <span>
+              <i style={{ background: "var(--accent)" }} /> Tổng phát sinh
+            </span>
+            <span>
+              <i style={{ background: "var(--warm-accent)" }} /> Đã hoàn tất /
+              BHYT
+            </span>
+          </div>
         </div>
-        {encounters.length === 0 ? (
-          <Empty
-            image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="Chưa có dữ liệu trong khoảng thời gian này"
-          />
-        ) : (
+
+        <div className="hero-svg-wrap">
+          <svg
+            viewBox={`0 0 ${chartW} ${chartH}`}
+            preserveAspectRatio="xMidYMid meet"
+            role="img"
+            aria-label="Biểu đồ lưu lượng xử lý theo từng chặng khám chữa bệnh"
+          >
+            <defs>
+              <linearGradient id="hisLeadFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.18" />
+                <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+
+            {/* Quiet hairline grid */}
+            {gridTicks.map((t) => {
+              const y = padT + plotH * (1 - t);
+              const val = Math.round(maxY * t);
+              return (
+                <g key={t}>
+                  <line
+                    x1={padL}
+                    x2={chartW - padR}
+                    y1={y}
+                    y2={y}
+                    stroke="var(--border)"
+                    strokeWidth="1"
+                  />
+                  <text
+                    x={padL - 8}
+                    y={y + 3}
+                    textAnchor="end"
+                    fontSize="10.5"
+                    fontFamily="var(--font-mono)"
+                    fill="var(--text-muted)"
+                  >
+                    {val}
+                  </text>
+                </g>
+              );
+            })}
+
+            {/* Warm ochre comparison bars */}
+            {pts.map((p) => {
+              const barH = Math.max(2, padT + plotH - p.y2);
+              return (
+                <rect
+                  key={p.label}
+                  x={p.x - 10}
+                  y={p.y2}
+                  width="20"
+                  height={barH}
+                  rx="3"
+                  fill="var(--warm-accent)"
+                  fillOpacity="0.32"
+                />
+              );
+            })}
+
+            {/* Lead surgical-teal curve & subtle tint */}
+            <path d={leadArea} fill="url(#hisLeadFade)" />
+            <path
+              d={leadLine}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+
+            {/* Data nodes & mono x-axis labels */}
+            {pts.map((p) => (
+              <g key={p.label}>
+                <circle
+                  cx={p.x}
+                  cy={p.y}
+                  r="3.5"
+                  fill="var(--surface)"
+                  stroke="var(--accent)"
+                  strokeWidth="2"
+                />
+                <text
+                  x={p.x}
+                  y={chartH - 8}
+                  textAnchor="middle"
+                  fontSize="11"
+                  fontFamily="var(--font-mono)"
+                  fill="var(--text-muted)"
+                >
+                  {p.label}
+                </text>
+              </g>
+            ))}
+          </svg>
+        </div>
+      </div>
+
+      {/* Right 1/3 — Quiet Ranked Lists (Rooms & Payment Methods) */}
+      <div className="breakdown-stack">
+        <div className="breakdown-card">
+          <div className="breakdown-head">
+            <span>Lượt khám theo phòng</span>
+            <strong>{encounters.length} lượt</strong>
+          </div>
           <div className="live-bar-list">
-            {roomStats.map((r) => (
+            {roomStats.map((r, idx) => (
               <div className="live-bar-row" key={r.room}>
                 <div className="live-bar-label">
                   <span>{r.room}</span>
@@ -112,34 +262,27 @@ function LiveHisCharts({ data, range }: { data: State; range: string }) {
                 </div>
                 <div className="live-bar-track">
                   <div
-                    className="live-bar-fill fill-blue"
-                    style={{ width: `${Math.round((r.total / maxRoom) * 100)}%` }}
+                    className={`live-bar-fill${idx === 0 && r.total > 0 ? " lead" : ""}`}
+                    style={{
+                      width: `${Math.round((r.total / maxRoom) * 100)}%`,
+                    }}
                   />
                 </div>
                 <small>
-                  Chờ: {r.waiting} · Đang xử lý: {r.active} · Xong: {r.closed}
+                  Chờ {r.waiting} · Xử lý {r.active} · Xong {r.closed}
                 </small>
               </div>
             ))}
           </div>
-        )}
-      </div>
-
-      <div className="live-chart-card">
-        <div className="live-chart-head">
-          <span>
-            <WalletOutlined /> Thực thu theo phương thức
-          </span>
-          <strong>{money(totalRevenue)}</strong>
         </div>
-        {totalRevenue === 0 ? (
-          <Empty
-            image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="Chưa có giao dịch thu trong khoảng thời gian này"
-          />
-        ) : (
+
+        <div className="breakdown-card">
+          <div className="breakdown-head">
+            <span>Thực thu theo phương thức</span>
+            <strong>{money(totalRevenue)}</strong>
+          </div>
           <div className="live-bar-list">
-            {methodStats.map((m) => (
+            {methodStats.map((m, idx) => (
               <div className="live-bar-row" key={m.key}>
                 <div className="live-bar-label">
                   <span>{m.label}</span>
@@ -147,134 +290,16 @@ function LiveHisCharts({ data, range }: { data: State; range: string }) {
                 </div>
                 <div className="live-bar-track">
                   <div
-                    className="live-bar-fill"
+                    className={`live-bar-fill${idx === 0 && m.amount > 0 ? " warm" : ""}`}
                     style={{
                       width: `${Math.round((m.amount / maxMethod) * 100)}%`,
-                      background: m.color,
                     }}
                   />
                 </div>
               </div>
             ))}
           </div>
-        )}
-      </div>
-
-      <div className="live-chart-card">
-        <div className="live-chart-head">
-          <span>
-            <ExperimentOutlined /> Tiến độ dịch vụ & cận lâm sàng
-          </span>
-          <strong>{totalOrders} chỉ định</strong>
         </div>
-        {totalOrders === 0 ? (
-          <Empty
-            image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="Chưa có chỉ định dịch vụ trong khoảng thời gian này"
-          />
-        ) : (
-          <div className="live-donut-wrap">
-            <div
-              className="live-donut"
-              style={{
-                background: `conic-gradient(#0d9488 0% ${completedPct}%, #f59e0b ${completedPct}% ${completedPct + processingPct}%, #3b82f6 ${completedPct + processingPct}% 100%)`,
-              }}
-            >
-              <div className="live-donut-hole">
-                <b>{completedPct}%</b>
-                <small>Hoàn tất</small>
-              </div>
-            </div>
-            <div className="live-legend">
-              <div>
-                <i style={{ background: "#0d9488" }} />
-                <span>Hoàn tất</span>
-                <b>{completedOrders}</b>
-              </div>
-              <div>
-                <i style={{ background: "#f59e0b" }} />
-                <span>Đang thực hiện</span>
-                <b>{processingOrders}</b>
-              </div>
-              <div>
-                <i style={{ background: "#3b82f6" }} />
-                <span>Chờ thực hiện</span>
-                <b>{orderedOrders}</b>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-
-      <div className="live-chart-card">
-        <div className="live-chart-head">
-          <span>
-            <CheckCircleOutlined /> Cơ cấu đối tượng & điều trị
-          </span>
-          <strong>{encounters.length} hồ sơ</strong>
-        </div>
-        {encounters.length === 0 ? (
-          <Empty
-            image={Empty.PRESENTED_IMAGE_SIMPLE}
-            description="Chưa có dữ liệu trong khoảng thời gian này"
-          />
-        ) : (
-          <div className="live-bar-list">
-            <div className="live-bar-row">
-              <div className="live-bar-label">
-                <span>BHYT mô phỏng vs Tự chi trả</span>
-                <b>
-                  {bhytCount} / {selfCount}
-                </b>
-              </div>
-              <div className="live-split-track">
-                <div
-                  style={{
-                    width: `${Math.round((bhytCount / encounters.length) * 100)}%`,
-                    background: "#0d9488",
-                  }}
-                />
-                <div
-                  style={{
-                    width: `${Math.round((selfCount / encounters.length) * 100)}%`,
-                    background: "#6366f1",
-                  }}
-                />
-              </div>
-              <small>
-                BHYT: {Math.round((bhytCount / encounters.length) * 100)}% · Tự
-                chi trả: {Math.round((selfCount / encounters.length) * 100)}%
-              </small>
-            </div>
-            <div className="live-bar-row">
-              <div className="live-bar-label">
-                <span>Ngoại trú vs Nội trú</span>
-                <b>
-                  {outpatientCount} / {inpatientCount}
-                </b>
-              </div>
-              <div className="live-split-track">
-                <div
-                  style={{
-                    width: `${Math.round((outpatientCount / encounters.length) * 100)}%`,
-                    background: "#2563eb",
-                  }}
-                />
-                <div
-                  style={{
-                    width: `${Math.round((inpatientCount / encounters.length) * 100)}%`,
-                    background: "#f59e0b",
-                  }}
-                />
-              </div>
-              <small>
-                Ngoại trú:{" "}
-                {Math.round((outpatientCount / encounters.length) * 100)}% · Nội
-                trú: {Math.round((inpatientCount / encounters.length) * 100)}%
-              </small>
-            </div>
-          </div>
-        )}
       </div>
     </div>
   );
@@ -306,28 +331,33 @@ export default function GrafanaDashboard() {
   const url =
     session.data?.url +
     `?orgId=1&from=now-${grafanaRange}&to=now&refresh=10s&theme=${mode}&kiosk&revision=${revision}`;
+
   return (
-    <section className="grafana-section" aria-label="Biểu đồ vận hành bệnh viện">
+    <section
+      className="grafana-section"
+      aria-label="Biểu đồ vận hành bệnh viện"
+    >
       <div className="grafana-heading">
         <div>
-          <span className="eyebrow">
-            <BarChartOutlined /> TRUNG TÂM ĐIỀU HÀNH
-          </span>
           <h2>Nhịp hoạt động bệnh viện</h2>
           <p>
             {session.isError
-              ? "Số liệu trực tiếp từ cơ sở dữ liệu HIS · tự làm mới mỗi 15 giây"
-              : "Số liệu từ HIS qua Grafana · biểu đồ tự làm mới mỗi 10 giây"}
+              ? "Số liệu tổng hợp trực tiếp từ cơ sở dữ liệu HIS"
+              : "Số liệu trực tiếp từ HIS qua Grafana · tự làm mới mỗi 10 giây"}
           </p>
         </div>
         <div className="grafana-controls">
-          {session.isError ? (
-            <Tooltip title="Môi trường hiện tại không chạy máy chủ Grafana riêng; đang hiển thị biểu đồ thời gian thực trực tiếp từ HIS.">
-              <Tag color="cyan">Biểu đồ trực tiếp HIS</Tag>
-            </Tooltip>
-          ) : (
-            <Tag color="blue">Grafana</Tag>
-          )}
+          <Tooltip
+            title={
+              session.isError
+                ? "Đang hiển thị biểu đồ thời gian thực trực tiếp từ HIS."
+                : "Kết nối trực tiếp máy chủ Grafana."
+            }
+          >
+            <span className="grafana-source-meta">
+              {session.isError ? "HIS Live" : "Grafana"}
+            </span>
+          </Tooltip>
           <Select
             aria-label="Khoảng thời gian biểu đồ"
             value={range}
@@ -359,6 +389,7 @@ export default function GrafanaDashboard() {
           )}
         </div>
       </div>
+
       {session.isPending ? (
         <div className="grafana-loading">
           <Spin tip="Đang tải biểu đồ vận hành" />
@@ -379,10 +410,11 @@ export default function GrafanaDashboard() {
           className="grafana-frame"
         />
       )}
+
       <p className="grafana-footnote">
         {session.isError
-          ? "Hiển thị chỉ số tổng hợp trực tiếp từ HIS (không chứa định danh người bệnh). Khi triển khai kèm Docker Grafana, biểu đồ Grafana sẽ tự động kết nối."
-          : "Chỉ số tổng hợp, không đưa thông tin định danh người bệnh vào Grafana. Xem “Độ trễ dữ liệu” trong biểu đồ để kiểm tra thời điểm cập nhật."}
+          ? "Chỉ số tổng hợp không chứa định danh người bệnh. Khi triển khai kèm Grafana, bảng điều khiển giám sát sẽ tự động kết nối."
+          : "Chỉ số tổng hợp, không đưa thông tin định danh người bệnh vào Grafana."}
       </p>
     </section>
   );

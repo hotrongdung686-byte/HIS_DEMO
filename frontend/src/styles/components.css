@@ -1,28 +1,19 @@
-/* Shared Clinical Glass Components */
-.glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card), 0 0 0 1px var(--glass-ring);
-  padding: 18px;
-}
-
+/* Shared Clinical Components — Swiss Discipline */
+.glass-card,
 .surface-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
 }
 
 .section {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .loading {
-  min-height: 260px;
+  min-height: 240px;
   display: grid;
   place-items: center;
 }
@@ -33,6 +24,7 @@
   font-size: 12.5px;
 }
 
+/* Quiet sentence-case metadata labels (no uppercase tracking) */
 .care-overline,
 .eyebrow,
 .card-kicker,
@@ -40,11 +32,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-primary);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--accent-ink);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Page Heading & Toolbars */
@@ -54,20 +46,44 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 4px;
 }
 
 .care-page-heading h1,
-.care-page-heading h2,
-.section-heading h2,
-.section-heading h3 {
-  margin: 2px 0 0;
-  font-size: 20px;
-  font-weight: 700;
+.section-heading h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2.8vw, 30px);
+  font-weight: 400;
   letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--text-primary);
+}
+
+.care-page-heading p,
+.section-heading p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.care-page-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.care-page-meta::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .workflow-toolbar,
@@ -76,44 +92,123 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
-  padding: 12px 14px;
+  padding: 12px 16px;
   border-radius: var(--radius-card);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.workflow-toolbar h2 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.workflow-toolbar > div > span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.work-toolbar .ant-input-search {
+  width: min(320px, 100%);
 }
 
 .search {
-  max-width: 340px;
+  max-width: 320px;
 }
 
-/* KPI Grid & Cards */
+/* Compact Stat Cards — Pure numbers, zero decoration */
 .stats,
-.metric-grid {
+.metric-grid,
+.work-summary {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
 }
 
-.kpi-card {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
+.kpi-card,
+.metric-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card), 0 0 0 1px var(--glass-ring);
-  padding: 16px 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: transform var(--ease), box-shadow var(--ease);
+  text-align: left;
+  cursor: pointer;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
 }
-.kpi-card:hover {
-  transform: translateY(-2px);
+
+.kpi-card:hover,
+.metric-card:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-subtle);
+}
+
+.metric-card strong {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-card .metric-top {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.metric-card .metric-top i {
+  font-style: normal;
+  color: var(--text-muted);
+}
+
+.metric-card .metric-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Lead Hero Stat Card in Deep Moss Green */
+.kpi-card.is-lead {
+  background: var(--moss-card-bg);
+  border-color: var(--moss-card-bg);
+  color: var(--moss-card-fg);
   box-shadow: var(--shadow-float);
+}
+
+.kpi-card.is-lead:hover {
+  background: var(--moss-card-surface);
+  border-color: var(--moss-card-surface);
+}
+
+.kpi-card.is-lead .kpi-title,
+.kpi-card.is-lead .kpi-note {
+  color: var(--moss-card-muted);
+}
+
+.kpi-card.is-lead strong {
+  color: var(--moss-card-fg);
+}
+
+.kpi-card.is-lead .kpi-arrow {
+  color: var(--moss-card-accent);
+  opacity: 0.9;
+}
+
+.kpi-card[disabled] {
+  cursor: default;
 }
 
 .kpi-card-top,
@@ -121,164 +216,292 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-}
-
-.kpi-icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: var(--brand-gradient);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  font-size: 17px;
-  box-shadow: var(--brand-glow);
+  gap: 8px;
 }
 
 .kpi-title {
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 400;
   color: var(--text-secondary);
 }
 
+.kpi-arrow {
+  font-size: 12px;
+  color: var(--text-muted);
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.kpi-card:hover .kpi-arrow {
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+.kpi-card strong,
 .kpi-value {
-  font-size: 26px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--text-primary);
-  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
 }
 
 .kpi-note,
 .metric-bottom {
+  font-family: var(--font-mono);
   font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Horizontal Clinical Flow Ledger — Single architectural bar */
+.his-flow-strip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.his-flow-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.his-flow-head h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.his-flow-head span {
+  font-size: 12.5px;
   color: var(--text-muted);
 }
 
-.kpi-card button,
-.metric-grid button {
-  margin-top: 4px;
-  padding: 7px 12px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-primary);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all var(--ease);
-}
-.kpi-card button:hover,
-.metric-grid button:hover {
-  border-color: var(--brand-primary);
-  color: var(--brand-primary);
-  background: var(--brand-soft);
+.his-flow-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-/* Status Pill */
-.status-pill {
-  display: inline-flex;
-  align-items: center;
+.his-flow-node {
+  padding: 16px 20px;
+  border: none;
+  border-right: 1px solid var(--border-subtle);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
   gap: 6px;
-  padding: 2px 10px;
-  border-radius: var(--radius-pill);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1.5;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) var(--ease);
 }
-.status-pill.success {
-  background: var(--status-success-bg);
-  color: var(--status-success);
+
+.his-flow-node:last-child {
+  border-right: none;
 }
-.status-pill.warning {
-  background: var(--status-warning-bg);
-  color: var(--status-warning);
+
+.his-flow-node:hover:not(:disabled) {
+  background: var(--surface-subtle);
 }
-.status-pill.danger {
-  background: var(--status-danger-bg);
-  color: var(--status-danger);
+
+.his-flow-node:disabled {
+  cursor: default;
+  opacity: 0.65;
 }
-.status-pill.info {
-  background: var(--status-info-bg);
-  color: var(--status-info);
+
+.his-flow-node-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.his-flow-stage-label {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.his-flow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: transparent;
+}
+
+.his-flow-node.has-work .his-flow-dot {
+  background: var(--clinical-teal);
+}
+
+.his-flow-metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.his-flow-metric b {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.his-flow-node.has-work .his-flow-metric b {
+  color: var(--accent-ink);
+}
+
+.his-flow-metric small {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
 /* Patient Banner & Context */
 .patient-banner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: 16px;
   flex-wrap: wrap;
-  padding: 14px 18px;
-  border-radius: var(--radius-card);
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-card);
-}
-
-.patient-avatar,
-.care-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 14px;
-  background: var(--brand-gradient);
-  color: #fff;
-  font-weight: 700;
-  font-size: 16px;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  box-shadow: var(--brand-glow);
-}
-
-.patient-id {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--brand-primary);
-  font-variant-numeric: tabular-nums;
-}
-
-.patient-context-details {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-
-/* Visit Progress & Next Step Bar */
-.visit-progress {
-  padding: 14px 18px;
+  padding: 16px 20px;
   border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--border);
   margin-bottom: 14px;
 }
 
+.patient-banner > div:nth-child(2) {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.patient-banner h4.ant-typography {
+  margin: 0 !important;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.patient-banner .status {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.patient-avatar,
+.care-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.patient-id {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.patient-context-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Visit Progress & Next Step Bar — Equal-Column Clinical Status Grid */
+.visit-progress {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 10px;
+  padding: 14px 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.visit-progress > .ant-btn {
+  width: 100%;
+  height: auto !important;
+  padding: 12px 14px !important;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start !important;
+  justify-content: flex-start;
+  gap: 5px;
+  text-align: left;
+  white-space: normal;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+}
+
+.visit-progress > .ant-btn:hover {
+  border-color: var(--accent-border) !important;
+  background: var(--surface-subtle) !important;
+}
+
+.visit-progress > .ant-btn > span:not(.visit-progress-head):not(.ant-tag) {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
 .visit-progress-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 10px;
+  justify-content: flex-start;
+  gap: 7px;
+  width: 100%;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.visit-progress-head .anticon {
+  color: var(--accent);
 }
 
 .next-step-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 16px;
   flex-wrap: wrap;
   padding: 12px 16px;
   border-radius: var(--radius-card);
-  background: var(--brand-gradient-soft);
-  border: 1px solid rgba(20, 184, 166, 0.28);
-  margin-bottom: 14px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  margin-bottom: 16px;
 }
 
 .next-step-bar-copy {
@@ -286,96 +509,30 @@
   flex-direction: column;
   gap: 2px;
 }
+
 .next-step-bar-copy strong {
   color: var(--text-primary);
   font-size: 14px;
+  font-weight: 500;
 }
+
 .next-step-bar-copy span {
   color: var(--text-secondary);
-  font-size: 12.5px;
-}
-
-/* HIS Flow Strip */
-.his-flow-strip {
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-card);
-  box-shadow: var(--shadow-card);
-  padding: 16px 18px;
-}
-
-.his-flow-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 12px;
-}
-
-.his-flow-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-}
-
-.his-flow-step {
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  cursor: pointer;
-  text-align: left;
-  transition: transform var(--ease), border-color var(--ease);
-}
-.his-flow-step:hover {
-  transform: translateY(-2px);
-  border-color: var(--brand-primary);
-}
-.his-flow-node-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.his-flow-icon {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
-  background: var(--brand-soft);
-  color: var(--brand-primary);
-  display: grid;
-  place-items: center;
-}
-.his-flow-metric {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 5px;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text-primary);
-  font-variant-numeric: tabular-nums;
-}
-.his-flow-metric small,
-.his-flow-metric span {
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--text-secondary);
+  font-size: 13px;
 }
 
 /* Ward Beds */
 .ward-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 12px;
 }
+
 .ward-bed {
-  padding: 14px;
+  padding: 16px;
   border-radius: var(--radius-card);
   background: var(--surface);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -385,13 +542,13 @@
 .progress {
   white-space: pre-wrap;
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 13.5px;
   line-height: 1.6;
   margin: 0;
   color: var(--text-primary);
   background: var(--surface-subtle);
-  padding: 12px;
-  border-radius: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-subtle);
 }
 
@@ -409,7 +566,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 12px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--surface-subtle);
   border: 1px solid var(--border-subtle);
   margin-bottom: 8px;
@@ -417,65 +574,286 @@
 
 .table-person {
   display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.table-person > span {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-xs);
+  background: var(--surface-raised);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.table-person > div {
+  display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 1px;
+}
+
+.table-person small {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
 }
 
 .bill-summary {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px;
-  border-radius: 12px;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: var(--radius-card);
   background: var(--surface-subtle);
   border: 1px solid var(--border);
 }
 
-.total {
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--brand-primary);
+.bill-summary p {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.bill-summary p b {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 
-.ledger {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+.bill-summary .total,
+.total {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
 }
+
+.bill-summary p.total {
+  padding-top: 10px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.bill-summary p.total b {
+  font-size: 18px;
+  color: var(--accent-ink);
+}
+
+/* Native Clinical Ledger Table (TanStack Table) */
+table.ledger {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+table.ledger thead th {
+  text-align: left;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+table.ledger thead th button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+table.ledger tbody td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+table.ledger tbody tr:hover td {
+  background: var(--surface-subtle);
+}
+
 .ledger-scroll {
+  width: 100%;
   overflow-x: auto;
+  margin-top: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--surface);
 }
 
 .workflow-help {
-  padding: 14px 16px;
+  padding: 16px;
   border-radius: var(--radius-card);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: var(--surface);
+  border: 1px solid var(--border);
 }
 
 .role-actions,
 .work-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.work-actions h2 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.work-actions > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.work-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color var(--dur-fast) var(--ease),
+    background-color var(--dur-fast) var(--ease);
+}
+
+.work-actions button:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-subtle);
+}
+
+.work-actions button .anticon {
+  color: var(--text-muted);
 }
 
 .priority-indicator {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 1px 8px;
-  border-radius: var(--radius-pill);
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
   background: var(--status-danger-bg);
   color: var(--status-danger);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.5px;
+  font-weight: 500;
 }
 
 .care-counts {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1100px) {
+  .stats,
+  .metric-grid,
+  .work-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .his-flow-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .his-flow-node {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 640px) {
+  .stats,
+  .metric-grid,
+  .work-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .kpi-card,
+  .metric-card {
+    padding: 14px;
+    gap: 6px;
+  }
+  .kpi-card strong,
+  .kpi-value,
+  .metric-card strong {
+    font-size: 21px;
+  }
+  .his-flow-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 12px 14px;
+  }
+  .his-flow-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .his-flow-node {
+    padding: 12px 14px;
+    border-right: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .his-flow-node:nth-child(2n) {
+    border-right: none;
+  }
+  .patient-banner {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .patient-banner .status {
+    margin-left: 0;
+    width: 100%;
+  }
+  .visit-progress {
+    grid-template-columns: 1fr;
+    padding: 12px 14px;
+  }
+  .next-step-bar {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .work-actions > div {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 360px) {
+  .stats,
+  .metric-grid,
+  .work-summary,
+  .his-flow-grid {
+    grid-template-columns: 1fr;
+  }
+  .his-flow-node {
+    border-right: none;
+  }
 }

@@ -481,8 +481,19 @@ export default function ReceptionFormFields({
                 </Form.Item>
               )}
             </div>
-            {extra("birthTime", <Input type="time" step={1} />, 1)}
-            <Form.Item label="Tuổi" style={{ gridColumn: "span 1" }}>
+            <Form.Item
+              className="intake-advanced intake-birthtime-field"
+              name={["details", "birthTime"]}
+              label={detailLabels.birthTime}
+              style={{ gridColumn: "span 1" }}
+            >
+              <Input type="time" step={1} />
+            </Form.Item>
+            <Form.Item
+              className="intake-age-field"
+              label="Tuổi"
+              style={{ gridColumn: "span 1" }}
+            >
               <Input
                 readOnly
                 value={

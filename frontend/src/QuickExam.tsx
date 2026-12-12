@@ -99,44 +99,20 @@ export default function QuickExam({
         disabled={saving}
       >
         <div className="quick-exam-grid">
-          {disposition === "NO_SHOW" && (
-        <Alert
-          type="warning"
-          showIcon
-          message="Người bệnh không tới khám"
-          description="Lưu bệnh án sẽ đánh dấu trạng thái Không tới và không hoàn tất dịch vụ khám. Sau khi lưu, có thể hủy các chỉ định chưa thu (hoặc hoàn dịch vụ đã thu tại thu ngân) trước khi đóng đợt."
-        />
-      )}
-      <Form.Item name="clinicalNote" label="Nội dung khám / tiền sử">
+          <Form.Item name="clinicalNote" label="Nội dung khám / tiền sử">
             <Input.TextArea
               autoSize={{ minRows: 4, maxRows: 10 }}
               maxLength={8000}
             />
           </Form.Item>
           <div>
-            {disposition === "NO_SHOW" && (
-        <Alert
-          type="warning"
-          showIcon
-          message="Người bệnh không tới khám"
-          description="Lưu bệnh án sẽ đánh dấu trạng thái Không tới và không hoàn tất dịch vụ khám. Sau khi lưu, có thể hủy các chỉ định chưa thu (hoặc hoàn dịch vụ đã thu tại thu ngân) trước khi đóng đợt."
-        />
-      )}
-      <Form.Item name="vitals" label="Sinh hiệu đã tiếp nhận">
+            <Form.Item name="vitals" label="Sinh hiệu đã tiếp nhận">
               <Input.TextArea
                 autoSize={{ minRows: 2, maxRows: 4 }}
                 maxLength={1000}
               />
             </Form.Item>
-            {disposition === "NO_SHOW" && (
-        <Alert
-          type="warning"
-          showIcon
-          message="Người bệnh không tới khám"
-          description="Lưu bệnh án sẽ đánh dấu trạng thái Không tới và không hoàn tất dịch vụ khám. Sau khi lưu, có thể hủy các chỉ định chưa thu (hoặc hoàn dịch vụ đã thu tại thu ngân) trước khi đóng đợt."
-        />
-      )}
-      <Form.Item
+            <Form.Item
               name="diagnosis"
               label="Chẩn đoán / ICD nhập tay"
               rules={[
@@ -146,15 +122,7 @@ export default function QuickExam({
               <Input maxLength={250} />
             </Form.Item>
           </div>
-          {disposition === "NO_SHOW" && (
-        <Alert
-          type="warning"
-          showIcon
-          message="Người bệnh không tới khám"
-          description="Lưu bệnh án sẽ đánh dấu trạng thái Không tới và không hoàn tất dịch vụ khám. Sau khi lưu, có thể hủy các chỉ định chưa thu (hoặc hoàn dịch vụ đã thu tại thu ngân) trước khi đóng đợt."
-        />
-      )}
-      <Form.Item
+          <Form.Item
             name="disposition"
             label="Hướng xử trí"
             rules={[{ required: true, message: "Chọn hướng xử trí" }]}
@@ -171,15 +139,7 @@ export default function QuickExam({
               ].map((value) => ({ value, label: labels[value] || value }))}
             />
           </Form.Item>
-          {disposition === "NO_SHOW" && (
-        <Alert
-          type="warning"
-          showIcon
-          message="Người bệnh không tới khám"
-          description="Lưu bệnh án sẽ đánh dấu trạng thái Không tới và không hoàn tất dịch vụ khám. Sau khi lưu, có thể hủy các chỉ định chưa thu (hoặc hoàn dịch vụ đã thu tại thu ngân) trước khi đóng đợt."
-        />
-      )}
-      <Form.Item name="followup" label="Hẹn khám / hướng điều trị">
+          <Form.Item name="followup" label="Hẹn khám / hướng điều trị">
             <Input maxLength={250} />
           </Form.Item>
         </div>

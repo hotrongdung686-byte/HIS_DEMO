@@ -1,284 +1,498 @@
-/* Split-screen Clinical Glass Login */
+/* Editorial Asymmetric Split Login — Swiss Clinical Craft */
 .care-login {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  position: relative;
-  overflow-x: hidden;
+  background: var(--bg-canvas);
 }
 
 .care-login > header {
+  height: 60px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 28px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  border-bottom: 1px solid var(--glass-border);
-  position: sticky;
-  top: 0;
-  z-index: 20;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-topbar);
 }
 
-.care-login > header > span {
-  font-size: 13px;
-  color: var(--text-secondary);
+.login-header-meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-muted);
 }
 
 .care-login > main {
   flex: 1;
-  width: min(1240px, 100%);
+  width: min(1280px, 100%);
   margin: 0 auto;
-  padding: 28px 24px 36px;
+  padding: 40px 32px 48px;
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(360px, 0.85fr);
-  gap: 28px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.2fr) minmax(380px, 0.85fr);
+  gap: 48px;
+  align-items: center;
 }
 
-/* Left Hero Section with Animated Mesh Gradient */
+/* Left Editorial Column + Clinical Dossier Moment */
 .login-role-section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.login-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.login-hero-copy h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.2vw, 52px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  color: var(--text-primary);
+  max-width: 16ch;
+}
+
+.login-hero-copy p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  max-width: 46ch;
+}
+
+/* Bespoke Moment: Coded Clinical Dossier & ECG Telemetry Card */
+.clinical-dossier-preview {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-float);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.dossier-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--sidebar-border);
+  background: var(--moss-card-bg);
+  color: var(--moss-card-fg);
+}
+
+.dossier-patient {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dossier-code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  background: var(--moss-card-surface);
+  color: var(--moss-card-fg);
+  border: 1px solid rgba(247, 243, 235, 0.16);
+}
+
+.dossier-name {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--moss-card-fg);
+}
+
+.dossier-room {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--moss-card-muted);
+}
+
+.dossier-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--moss-card-accent);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dossier-status::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--moss-card-accent);
+}
+
+/* Telemetry Waveform Strip on Warm Linen Grid */
+.dossier-ecg-stage {
   position: relative;
-  border-radius: 24px;
-  padding: 32px;
-  background:
-    radial-gradient(500px circle at 12% 14%, rgba(20, 184, 166, 0.24), transparent 58%),
-    radial-gradient(520px circle at 88% 84%, rgba(139, 92, 246, 0.22), transparent 58%),
-    radial-gradient(420px circle at 76% 18%, rgba(59, 130, 246, 0.18), transparent 55%),
-    var(--glass-bg);
-  background-size: 140% 140%;
-  animation: login-mesh 20s ease-in-out infinite alternate;
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-float), 0 0 0 1px var(--glass-ring);
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  background-color: var(--surface-subtle);
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.dossier-ecg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.dossier-ecg-svg {
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+
+.dossier-vitals-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.dossier-vital {
+  padding: 12px 16px;
+  border-right: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dossier-vital:last-child {
+  border-right: none;
+}
+
+.dossier-vital span {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.dossier-vital strong {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.dossier-vital small {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.dossier-timeline {
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.dossier-timeline > :last-child {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dossier-timeline-steps {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dossier-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dossier-step i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--border-strong);
+  display: inline-block;
+}
+
+.dossier-step.done i {
+  background: var(--accent);
+}
+
+.dossier-step.done {
+  color: var(--text-primary);
+}
+
+/* Right Auth Card */
+.login-form-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-@keyframes login-mesh {
-  0% { background-position: 0% 0%; }
-  100% { background-position: 100% 100%; }
-}
-
-.login-role-section h1 {
-  margin: 0;
-  font-size: clamp(28px, 3.2vw, 40px);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-  color: var(--text-primary);
-}
-
-.login-role-section > p {
-  margin: 0;
-  font-size: 15px;
-  color: var(--text-secondary);
-  max-width: 52ch;
-}
-
-.login-highlights {
+.login-form-head {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 4px;
 }
 
-.login-highlight-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  font-size: 12.5px;
+.login-form-head h2 {
+  margin: 0;
+  font-size: 20px;
   font-weight: 500;
+  letter-spacing: -0.015em;
   color: var(--text-primary);
 }
 
-.login-stats-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+.login-form-head p {
+  margin: 0;
+  font-size: 13.5px;
+  color: var(--text-secondary);
 }
 
-.login-stat {
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border-subtle);
-}
-.login-stat strong {
-  display: block;
-  font-size: 18px;
-  font-weight: 700;
-  background: var(--brand-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  font-variant-numeric: tabular-nums;
-}
-.login-stat span {
-  font-size: 11.5px;
-  color: var(--text-muted);
-}
-
-/* 8 Role Avatar Tiles */
+/* Compact Disciplined Role Grid */
 .login-role-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 4px;
+  gap: 6px;
 }
 
 .login-role-grid button {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 11px 12px;
-  border-radius: 14px;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border);
   background: var(--surface);
-  color: var(--text-primary);
+  color: var(--text-secondary);
   text-align: left;
   cursor: pointer;
-  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+  transition:
+    background-color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease);
 }
 
 .login-role-grid button:hover {
-  transform: translateY(-2px);
-  border-color: var(--brand-primary);
-  box-shadow: var(--shadow-card);
-}
-
-.login-role-grid button > span:first-child {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  border-radius: 11px;
-  background: var(--brand-soft);
-  color: var(--brand-primary);
-  display: grid;
-  place-items: center;
-  font-size: 17px;
-  transition: background var(--ease), color var(--ease);
-}
-
-.login-role-grid button.selected {
-  border-color: transparent;
-  background: var(--surface);
-  box-shadow: 0 0 0 2px var(--brand-primary), var(--brand-glow);
-}
-
-.login-role-grid button.selected > span:first-child {
-  background: var(--brand-gradient);
-  color: #fff;
-  box-shadow: var(--brand-glow);
-}
-
-.login-role-grid button strong {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.25;
-}
-.login-role-grid button small {
-  display: block;
-  font-size: 11.5px;
-  color: var(--text-muted);
-  margin-top: 1px;
-}
-
-.role-check {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: var(--brand-gradient);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 700;
-  display: grid;
-  place-items: center;
-}
-
-/* Right Glass Auth Card */
-.login-form-section {
-  border-radius: 24px;
-  padding: 32px;
-  background: var(--glass-bg-strong);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  box-shadow: var(--shadow-float), 0 0 0 1px var(--glass-ring);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-}
-
-.login-selected-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--brand-gradient);
-  color: #fff;
-  font-size: 24px;
-  display: grid;
-  place-items: center;
-  box-shadow: var(--brand-glow);
-  margin-bottom: 4px;
-}
-
-.login-form-section h2 {
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  background: var(--surface-subtle);
+  border-color: var(--border-strong);
   color: var(--text-primary);
 }
 
-.login-form-section > p {
-  margin: 0 0 8px;
-  color: var(--text-secondary);
-  font-size: 13.5px;
-}
-
-.login-sso {
-  margin-top: 6px;
-  height: 40px;
-  border-radius: var(--radius-control);
-}
-
-.care-login > footer {
-  text-align: center;
-  padding: 14px 20px;
-  font-size: 12.5px;
+.login-role-grid button > span:first-child {
+  width: 18px;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
   color: var(--text-muted);
 }
 
-@media (max-width: 960px) {
+.login-role-grid button.selected {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+  box-shadow: var(--inset-highlight);
+}
+
+.login-role-grid button.selected > span:first-child {
+  color: var(--accent);
+}
+
+.login-role-grid button > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-role-grid button strong {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.login-role-grid button small {
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.role-check {
+  margin-left: auto;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  font-size: 0;
+  flex-shrink: 0;
+}
+
+.login-divider {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 2px 0;
+}
+
+.login-sso {
+  height: 36px;
+  color: var(--text-secondary);
+}
+
+.login-dev-note {
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.login-dev-note code {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.care-login > footer {
+  padding: 16px 32px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
   .care-login > main {
+    width: min(680px, 100%);
     grid-template-columns: 1fr;
-    padding: 18px 14px 28px;
+    gap: 24px;
+    padding: 24px 20px 36px;
   }
-  .care-login > header > span {
+  .care-login > header {
+    padding: 0 20px;
+  }
+  .login-header-meta {
     display: none;
   }
-  .login-role-section,
-  .login-form-section {
-    padding: 22px;
+  .login-hero-copy h1 {
+    max-width: none;
+  }
+  .dossier-vitals-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .dossier-vital {
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .dossier-vital:nth-child(2n) {
+    border-right: none;
   }
 }
 
 @media (max-width: 520px) {
-  .login-role-grid,
-  .login-stats-strip {
+  .care-login > header {
+    height: 54px;
+    padding: 0 14px;
+  }
+  .care-login > main {
+    padding: 18px 14px 28px;
+    gap: 20px;
+  }
+  .login-hero-copy h1 {
+    font-size: 30px;
+  }
+  .login-hero-copy p {
+    font-size: 14.5px;
+  }
+  .dossier-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    padding: 14px 16px;
+  }
+  .dossier-ecg-stage {
+    padding: 12px 14px;
+  }
+  .dossier-ecg-head {
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 10.5px;
+  }
+  .dossier-vital {
+    padding: 10px 14px;
+  }
+  .dossier-timeline {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .login-form-section {
+    padding: 18px 16px;
+  }
+  .login-role-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .login-role-grid button {
+    padding: 0 9px;
+    gap: 8px;
+    height: 42px;
+  }
+  .login-role-grid button small {
+    display: none;
+  }
+  .care-login > footer {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+    padding: 14px;
+  }
+}
+
+@media (max-width: 340px) {
+  .login-role-grid {
     grid-template-columns: 1fr;
   }
 }

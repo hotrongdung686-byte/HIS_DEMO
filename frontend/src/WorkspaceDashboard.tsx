@@ -303,7 +303,7 @@ export default function WorkspaceDashboard({
           <p>
             {workspace === "admin"
               ? "Nắm bắt hoạt động, kết nối các bộ phận và theo dõi từng hành trình chăm sóc."
-              : `Chào bạn, đây là tổng quan công việc tại ${info.title.replace("Không gian ", "").toLowerCase()}.`}
+              : `Tổng quan công việc tại ${info.title.replace("Không gian ", "").toLowerCase()}`}
           </p>
           <Button
             type="primary"
@@ -434,7 +434,7 @@ export default function WorkspaceDashboard({
       <section className="quick-section">
         <div className="section-heading">
           <div>
-            <span className="card-kicker">KHÔNG GIAN CỦA BẠN</span>
+            <span className="card-kicker">Không gian của bạn</span>
             <h2>Truy cập nhanh</h2>
           </div>
           <span>{info.tasks.length} nhóm công việc</span>

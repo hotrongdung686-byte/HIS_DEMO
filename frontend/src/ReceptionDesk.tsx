@@ -854,7 +854,7 @@ export default function ReceptionDesk({
       )}
       <div className="desk-heading">
         <div>
-          <div className="desk-eyebrow">PATIENT SERVICES / TIẾP NHẬN</div>
+          <div className="desk-eyebrow">Tiếp nhận người bệnh</div>
           <Typography.Title level={2}>
             Quầy tiếp đón <span>01</span>
           </Typography.Title>

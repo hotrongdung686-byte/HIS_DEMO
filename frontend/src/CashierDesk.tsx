@@ -261,7 +261,7 @@ export default function CashierDesk({
     <div className="cashier-desk">
       <div className="cashier-heading">
         <div>
-          <span className="cashier-eyebrow">VIỆN PHÍ / QUẦY THU NGÂN 01</span>
+          <span className="cashier-eyebrow">Viện phí · Quầy thu ngân 01</span>
           <h1>Thu ngân & BHYT</h1>
         </div>
         <Space wrap>
