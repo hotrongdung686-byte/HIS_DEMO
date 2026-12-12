@@ -119,6 +119,11 @@ public class QueryController {
     return value == null || value.trim().isEmpty() ? null : value.trim();
   }
 
+  @GetMapping("/health")
+  public Map<String, String> health() {
+    return Map.of("status", "UP");
+  }
+
   @GetMapping("/me")
   public Map<String, Object> me() {
     var a = SecurityContextHolder.getContext().getAuthentication();

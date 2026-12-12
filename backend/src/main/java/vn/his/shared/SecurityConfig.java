@@ -31,7 +31,70 @@ public class SecurityConfig {
 
   @Bean
   PasswordEncoder encoder() {
-    return new BCryptPasswordEncoder();
+    return new CachedBcryptPasswordEncoder(new BCryptPasswordEncoder());
+  }
+
+  /**
+   * Keeps full BCrypt verification on first login and every failed attempt while
+   * avoiding repeated ~400-600ms BCrypt CPU cost on subsequent stateless Basic
+   * Auth requests in low-CPU containers. Never stores plaintext passwords; keys
+   * are HMAC-SHA256 digests bound to a per-JVM random secret.
+   */
+  static final class CachedBcryptPasswordEncoder implements PasswordEncoder {
+
+    private static final int MAX_ENTRIES = 64;
+    private final PasswordEncoder delegate;
+    private final javax.crypto.SecretKey key;
+    private final Set<String> verified = Collections.newSetFromMap(
+      new java.util.concurrent.ConcurrentHashMap<>()
+    );
+
+    CachedBcryptPasswordEncoder(PasswordEncoder delegate) {
+      this.delegate = delegate;
+      byte[] raw = new byte[32];
+      new java.security.SecureRandom().nextBytes(raw);
+      this.key = new javax.crypto.spec.SecretKeySpec(raw, "HmacSHA256");
+    }
+
+    @Override
+    public String encode(CharSequence rawPassword) {
+      return delegate.encode(rawPassword);
+    }
+
+    @Override
+    public boolean matches(CharSequence rawPassword, String encodedPassword) {
+      if (rawPassword == null || encodedPassword == null) return false;
+      String token = fingerprint(rawPassword, encodedPassword);
+      if (verified.contains(token)) return true;
+      boolean ok = delegate.matches(rawPassword, encodedPassword);
+      if (ok) {
+        if (verified.size() >= MAX_ENTRIES) verified.clear();
+        verified.add(token);
+      }
+      return ok;
+    }
+
+    private String fingerprint(
+      CharSequence rawPassword,
+      String encodedPassword
+    ) {
+      try {
+        var mac = javax.crypto.Mac.getInstance("HmacSHA256");
+        mac.init(key);
+        mac.update(
+          rawPassword
+            .toString()
+            .getBytes(java.nio.charset.StandardCharsets.UTF_8)
+        );
+        mac.update((byte) 0);
+        mac.update(
+          encodedPassword.getBytes(java.nio.charset.StandardCharsets.UTF_8)
+        );
+        return Base64.getEncoder().encodeToString(mac.doFinal());
+      } catch (java.security.GeneralSecurityException e) {
+        throw new IllegalStateException(e);
+      }
+    }
   }
 
   @Bean
@@ -47,6 +110,8 @@ public class SecurityConfig {
         "HIS_DEMO_PASSWORD bắt buộc khi không dùng profile local/keycloak"
       );
     }
+    // Hash once at startup instead of 9x to shave seconds off low-CPU cold starts
+    String encodedDemoPassword = enc.encode(demoPassword);
     var users = new ArrayList<UserDetails>();
     for (String role : List.of(
       "ADMIN",
@@ -60,13 +125,13 @@ public class SecurityConfig {
     ))
       users.add(
         User.withUsername(role.toLowerCase())
-          .password(enc.encode(demoPassword))
+          .password(encodedDemoPassword)
           .roles(role)
           .build()
       );
     users.add(
       User.withUsername("patient2")
-        .password(enc.encode(demoPassword))
+        .password(encodedDemoPassword)
         .roles("PATIENT")
         .build()
     );
@@ -97,7 +162,7 @@ public class SecurityConfig {
       )
       .authorizeHttpRequests(a ->
         a
-          .requestMatchers("/actuator/health")
+          .requestMatchers("/actuator/health", "/api/health")
           .permitAll()
           .requestMatchers("/grafana", "/grafana/**")
           .permitAll()

@@ -134,4 +134,27 @@ class EndpointAuthorizationTest {
       .andExpect(status().isOk())
       .andExpect(jsonPath("$.events[*].eventType", hasItem("TEST_EVENT")));
   }
+
+  @Test
+  void publicHealthPingWorksAndCachedAuthRejectsWrongPassword()
+    throws Exception {
+    mvc
+      .perform(get("/api/health"))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.status").value("UP"));
+
+    mvc
+      .perform(get("/api/me").with(httpBasic("admin", "Demo@123")))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.username").value("admin"));
+
+    mvc
+      .perform(get("/api/me").with(httpBasic("admin", "Demo@123")))
+      .andExpect(status().isOk())
+      .andExpect(jsonPath("$.username").value("admin"));
+
+    mvc
+      .perform(get("/api/me").with(httpBasic("admin", "WrongPass!")))
+      .andExpect(status().isUnauthorized());
+  }
 }

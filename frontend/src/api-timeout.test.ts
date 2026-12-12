@@ -47,3 +47,26 @@ test("surfaces clear Vietnamese errors for backend outage and 401 responses", as
   );
   await expect(api("/me")).rejects.toThrow("Sai tài khoản hoặc phiên đã hết hạn");
 });
+
+test("retries idempotent GET /me transparently on transient cold-start 504", async () => {
+  vi.stubGlobal("location", { search: "" });
+  const fetchMock = vi
+    .fn()
+    .mockResolvedValueOnce(new Response("", { status: 504 }))
+    .mockResolvedValueOnce(
+      new Response(JSON.stringify({ username: "admin", roles: ["ROLE_ADMIN"] }), {
+        status: 200,
+        headers: { "Content-Type": "application/json" },
+      }),
+    );
+  vi.stubGlobal("fetch", fetchMock);
+  const { api } = await import("./api");
+  const me = await api<{ username: string; roles: string[] }>(
+    "/me",
+    "GET",
+    undefined,
+    { timeoutMs: 5000, retries: 2, retryDelayMs: 10 },
+  );
+  expect(me.username).toBe("admin");
+  expect(fetchMock).toHaveBeenCalledTimes(2);
+});

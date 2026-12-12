@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ThemeToggle } from "./ThemeProvider";
 import { App, Button, Form, Input, Select } from "antd";
 import {
@@ -12,7 +12,7 @@ import {
   AppstoreOutlined,
   HeartOutlined,
 } from "@ant-design/icons";
-import { api, useAuth, loginSSO } from "./api";
+import { api, useAuth, loginSSO, pingBackendHealth } from "./api";
 import { HisLogoMark } from "./ClinicalShell";
 import {
   defaultWorkspace,
@@ -28,9 +28,39 @@ export default function LoginPanel() {
     route === "client" ? "patient" : route in workspaces ? route : "admin";
   const [role, setRole] = useState(initial),
     [busy, setBusy] = useState(false),
+    [slowLogin, setSlowLogin] = useState(false),
+    [serverState, setServerState] = useState<"idle" | "waking" | "ready">(
+      "idle",
+    ),
     [form] = Form.useForm();
   const auth = useAuth(),
     { message } = App.useApp();
+
+  // Wake cold-started free-tier backend immediately when user lands on login screen
+  useEffect(() => {
+    let cancelled = false;
+    const slowTimer = setTimeout(() => {
+      if (!cancelled) setServerState((s) => (s === "idle" ? "waking" : s));
+    }, 1500);
+    (async () => {
+      for (let attempt = 0; attempt < 4 && !cancelled; attempt++) {
+        const up = await pingBackendHealth(18000);
+        if (up) {
+          if (!cancelled) {
+            clearTimeout(slowTimer);
+            setServerState((s) => (s === "waking" ? "ready" : "idle"));
+          }
+          return;
+        }
+        if (!cancelled) setServerState("waking");
+        await new Promise((r) => setTimeout(r, 1500));
+      }
+    })();
+    return () => {
+      cancelled = true;
+      clearTimeout(slowTimer);
+    };
+  }, []);
 
   const roles = [
     {
@@ -227,6 +257,8 @@ export default function LoginPanel() {
             }}
             onFinish={async (v) => {
               setBusy(true);
+              setSlowLogin(false);
+              const slowHint = setTimeout(() => setSlowLogin(true), 2500);
               try {
                 auth.set(
                   "",
@@ -235,6 +267,9 @@ export default function LoginPanel() {
                 );
                 const me = await api<{ username: string; roles: string[] }>(
                   "/me",
+                  "GET",
+                  undefined,
+                  { timeoutMs: 25000, retries: 2, retryDelayMs: 1500 },
                 );
                 auth.set(
                   me.username,
@@ -243,9 +278,11 @@ export default function LoginPanel() {
                 );
                 navigate("/" + defaultWorkspace(me.roles));
               } catch (e) {
-                auth.logout();
+                auth.set("", [], "");
                 message.error((e as Error).message);
               } finally {
+                clearTimeout(slowHint);
+                setSlowLogin(false);
                 setBusy(false);
               }
             }}
@@ -280,9 +317,22 @@ export default function LoginPanel() {
               size="large"
               loading={busy}
             >
-              Vào không gian làm việc
+              {busy && slowLogin
+                ? "Đang khởi động máy chủ, vui lòng chờ…"
+                : "Vào không gian làm việc"}
             </Button>
           </Form>
+
+          {serverState !== "idle" && (
+            <div className={`login-server-status ${serverState}`}>
+              <span className="login-server-dot" aria-hidden="true" />
+              <span>
+                {serverState === "ready"
+                  ? "Máy chủ đã sẵn sàng"
+                  : "Đang đánh thức máy chủ thực hành (~15–30s)…"}
+              </span>
+            </div>
+          )}
 
           <Button
             className="login-sso"
